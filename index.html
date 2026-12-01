@@ -145,9 +145,9 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.86em;line-height:1.08}
 .fr>span{display:block;padding:0 2px;min-width:.6em}
 .fr>span:first-child{border-bottom:1.5px solid currentColor}
-.sq{display:inline-flex;align-items:stretch;vertical-align:middle}
-.rd{margin-right:-1px}
-.ar{border-top:1.5px solid currentColor;padding:0 2px 0 1px;line-height:1.15}
+.sq{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 1px}
+.rd{width:.62em;flex:none;display:block;overflow:visible}
+.ar{border-top:1.5px solid currentColor;padding:1px 2px 0 2px;line-height:1.15}
 .ex{display:inline-block;font-size:.66em;vertical-align:.8em;line-height:1}
 .ix{display:inline-block;font-size:.6em;vertical-align:.9em;margin-right:-.25em;line-height:1}
 .lsb{display:inline-block;font-size:.66em;vertical-align:-.4em;line-height:1}
@@ -437,7 +437,7 @@ function fmtDec(x){
 }
 const dg=n=>ab(n).toString().length;
 const frH=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
-const sqH=k=>`<span class="sq"><span class="rd">√</span><span class="ar">${k}</span></span>`;
+const sqH=k=>`<span class="sq"><svg class="rd" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 12.5 2.6 11.2 5.2 19.3 9.6 .4H10.4" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="ar">${k}</span></span>`;
 function qHTML(q,mixed){
   if(q.d===1n){if(dg(q.n)>10)return null;return(q.n<0n?MI:'')+nfmt(String(ab(q.n)))}
   if(dg(q.n)+dg(q.d)>10)return null;

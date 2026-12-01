@@ -231,7 +231,7 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
       </div>
       <div class="row">
         <label title="Kalkulatoren krymper automatisk hvis vinduet er for lite">Største størrelse <input type="range" id="zoom" min="0.7" max="1.8" step="0.05" value="1"></label>
-        <label>Avspillingsfart <select id="spd"><option value="1300">Rolig</option><option value="850" selected>Normal</option><option value="450">Rask</option></select></label>
+        <label>Avspillingsfart <select id="spd"><option value="1800">Rolig</option><option value="1250" selected>Normal</option><option value="750">Rask</option></select></label>
       </div>
       <div class="row">
         <button class="b" id="recBtn">Opptaksmodus</button>
@@ -989,7 +989,18 @@ function demoList(){
 }
 demoList();
 $('#cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;gSel=b.textContent;try{localStorage.setItem('fx82grp',gSel)}catch(x){}demoList()};
-$('#dl').onclick=e=>{const b=e.target.closest('.dr');if(!b)return;document.querySelectorAll('.dr.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');play(EX[+b.dataset.i][1],null)};
+/* Start avspillingen først når kalkulatoren er synlig på skjermen (ruller dit først på mobil) */
+let waitObs=null;
+function whenVisible(fn){
+  if(waitObs){waitObs.disconnect();waitObs=null}
+  const c=$('#calc'),r=c.getBoundingClientRect(),vh=window.visualViewport?visualViewport.height:innerHeight;
+  const vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.min(r.height,vh);
+  if(vis>0.85){fn();return}
+  c.scrollIntoView({behavior:'smooth',block:'center'});
+  waitObs=new IntersectionObserver(es=>{if(es.some(e=>e.intersectionRatio>=0.85||e.intersectionRect.height>=vh*0.85)){waitObs.disconnect();waitObs=null;setTimeout(fn,250)}},{threshold:[0.5,0.7,0.85,1]});
+  waitObs.observe(c);
+}
+$('#dl').onclick=e=>{const b=e.target.closest('.dr');if(!b)return;stopPlay();document.querySelectorAll('.dr.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const keys=EX[+b.dataset.i][1];whenVisible(()=>{if(b.classList.contains('on'))play(keys,null);b.classList.add('on')})};
 $('#replay').onclick=()=>{if(!seq.length)return;play(seq.slice(),start)};
 $('#stop').onclick=stopPlay;
 $('#recBtn').onclick=()=>document.body.classList.add('rec');

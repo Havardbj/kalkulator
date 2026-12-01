@@ -872,7 +872,7 @@ const EX=[ // [navn, taster, gruppe, forklaring]
   ['Desimalsvar som standard',D('ok settings ok ok down ok ac frac 3 down 4 right exe'),'Innstillinger','MathI/DecimalO – 3/4 blir 0,75'],
   ['Små tall uten tierpotens',D('ok 1 div 2 0 0 shift exe settings ok down down ok down down ok 2 ac 1 div 2 0 0 shift exe'),'Innstillinger','Norm 2 – 0,005 i stedet for 5×10⁻³'],
   ['Avrunde til to desimaler',D('ok settings ok down down ok ok 2 ac 2 div 3 exe shift exe'),'Innstillinger','Fix 2'],
-  ['Tilbake til vanlig visning',D('ok settings ok down down ok ok 2 ac 2 div 3 shift exe settings ok down down ok down down ok 1 ac 2 div 3 shift exe'),'Innstillinger','Norm 1'],
+  ['Slå av avrunding (FIX)',D('2 div 3 shift exe settings ok down down ok down down ok 1 ac 2 div 3 shift exe'),'Innstillinger','Står det FIX i displayet? Velg Norm 1',{nf:{t:'fix',n:2}}],
   ['Komma som desimaltegn',D('ok settings ok down down down down ok down ok ac 1 dot 2 5 mul 2 exe shift exe'),'Innstillinger','Decimal Mark → Comma'],
   ['Svar som blandet tall',D('ok settings ok down down down ok ok ac frac 1 1 down 4 right exe'),'Innstillinger','Fraction Result → Mixed'],
   ['Nullstille innstillingene',D('settings down down ok ok ok'),'Innstillinger','Reset → Settings & Data'],
@@ -960,7 +960,7 @@ function whenVisible(fn){
   waitObs=new IntersectionObserver(es=>{if(es.some(e=>e.intersectionRatio>=0.85||e.intersectionRect.height>=vh*0.85)){waitObs.disconnect();waitObs=null;setTimeout(fn,250)}},{threshold:[0.5,0.7,0.85,1]});
   waitObs.observe(c);
 }
-$('#dl').onclick=e=>{const b=e.target.closest('.dr');if(!b)return;stopPlay();document.querySelectorAll('.dr.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const keys=EX[+b.dataset.i][1];whenVisible(()=>{if(b.classList.contains('on'))play(keys,null);b.classList.add('on')})};
+$('#dl').onclick=e=>{const b=e.target.closest('.dr');if(!b)return;stopPlay();document.querySelectorAll('.dr.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const ex=EX[+b.dataset.i],keys=ex[1],fra=ex[4]?{app:CALC,angle:'D',io:'math',fr:'d/c',dm:'.',ds:false,nf:{t:'norm',n:1},...ex[4]}:null;whenVisible(()=>{if(b.classList.contains('on'))play(keys,fra);b.classList.add('on')})};
 $('#replay').onclick=()=>{if(!seq.length)return;play(seq.slice(),start)};
 $('#stop').onclick=stopPlay;
 const setClean=on=>document.body.classList.toggle('clean',on);

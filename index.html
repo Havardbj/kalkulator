@@ -60,11 +60,11 @@ details ul{margin:8px 0 0;padding-left:20px;font-size:15px}
 kbd{font:600 13px Geist,system-ui,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg)}
 .rec .side>*:not(.logc),.rec .hideRec{display:none}
 .clean .side,.clean #exitRec{display:none!important}
-.clean .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;min-height:100vh}
+.clean .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;min-height:100vh;min-height:100dvh}
 #showPanel{position:fixed;right:12px;bottom:12px;display:none;opacity:.18;transition:opacity .2s}#showPanel:hover,#showPanel:focus-visible{opacity:1}
 .clean #showPanel{display:block}
 #exitRec{position:fixed;right:12px;bottom:12px;display:none;opacity:.5}.rec #exitRec{display:block}
-.rec .wrap{grid-template-columns:auto minmax(0,460px);justify-content:center;align-items:center;min-height:100vh}
+.rec .wrap{grid-template-columns:auto minmax(0,460px);justify-content:center;align-items:center;min-height:100vh;min-height:100dvh}
 @media(max-width:900px){.wrap,.rec .wrap{grid-template-columns:minmax(0,1fr)}.side{max-width:none}}
 
 /* ---------- kalkulatoren (oppsett etter ekte fx-82CW) ---------- */
@@ -924,8 +924,8 @@ function fit(){
   const px=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),py=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),gap=parseFloat(cs.columnGap)||0;
   let aw=w.clientWidth-px;
   if(!b.contains('clean')&&innerWidth>900)aw-=gap+(b.contains('rec')?300:340);
-  const ah=innerHeight-py;
-  const z=Math.max(0.3,Math.min(+$('#zoom').value,aw/r.width,ah/r.height));
+  const ah=(window.visualViewport?visualViewport.height:innerHeight)-py;
+  const z=Math.max(0.3,Math.min(+$('#zoom').value,aw/r.width,0.98*ah/r.height));
   c.style.setProperty('--z',z.toFixed(3));
 }
 let fitRaf;const refit=()=>{cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fit)};

@@ -1014,6 +1014,19 @@ $('#cleanBtn').onclick=()=>setClean(true);$('#showPanel').onclick=()=>setClean(f
 setClean(true);try{localStorage.removeItem('fx82clean')}catch(x){}
 $('#exitRec').onclick=()=>document.body.classList.remove('rec');
 try{const z=localStorage.getItem('fx82z');if(z){$('#zoom').value=z}$('#zoom').addEventListener('change',e=>{try{localStorage.setItem('fx82z',e.target.value)}catch(x){}})}catch(x){}
+/* Hold skjermen våken mens kalkulatoren er i bruk. Slipper etter like lang tid uten tastetrykk
+   som «Auto Power Off» i System Settings (10 eller 60 min), som på den ekte kalkulatoren. */
+let wl=null,wlT=null,wlSist=Date.now();
+async function vaaken(){
+  wlSist=Date.now();clearTimeout(wlT);wlT=setTimeout(slipp,st.apo*60000);
+  if(wl||!('wakeLock'in navigator)||document.visibilityState!=='visible')return;
+  try{wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}catch(e){wl=null}
+}
+function slipp(){clearTimeout(wlT);if(wl){wl.release().catch(()=>{});wl=null}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-wlSist<st.apo*60000)vaaken()});
+document.addEventListener('pointerdown',vaaken,{passive:true});
+document.addEventListener('keydown',vaaken);
+vaaken();
 fit();
 window.__emu={press,st,resetAll,lcd:()=>$('#lcd').innerText};
 }

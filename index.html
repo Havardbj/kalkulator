@@ -101,6 +101,11 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
 .sl.m::after{content:"";position:absolute;left:calc(50% - 22px);bottom:-5px;width:4px;height:5px;border-left:1.3px solid currentColor;border-bottom:1.3px solid currentColor}
 .g5 .sl.m::after{left:calc(50% - 27px)}
 .sl sup,.sl sub{font-size:7px}
+/* SHIFT er på: SHIFT-tasten lyser og de blå SHIFT-funksjonene blir tydeligere, til neste tastetrykk */
+.sl,.kl.sb{transition:color .15s,text-shadow .15s}
+.shon .k.shf{box-shadow:0 0 0 3px #9cc2ff,0 0 16px 2px #5b8eff}
+.shon .kl.sb,.shon .sl:not(.v){color:#e4eeff;text-shadow:0 0 6px #5b8eff,0 0 2px #5b8eff}
+.shon .sl.v{opacity:.45}
 .k.fn{width:42px;height:32px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#e6e8eb,#c4c7cb);color:#17181a;box-shadow:0 3px 0 #000c,inset 0 -2px 0 #0002;font-size:14px;font-weight:600}
 .k.nm{width:52px;height:42px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#e6e8eb,#c4c7cb);color:#17181a;font-size:21px;font-weight:600;box-shadow:0 3px 0 #000c,inset 0 -2px 0 #0002}
 .k.nm.w{font-size:15px}
@@ -840,7 +845,8 @@ function build(){
   for(const[id,face,lab,x,y,cls]of TOPK){if(lab)h+=`<span class="kl${id==='shift'?' sb':''}" style="left:${x}px;top:${y-(cls.includes('tiny')?27:30)}px">${lab}</span>`;h+=`<button class="k ${cls}" data-k="${id}" aria-label="${lf(id)}" style="left:${x}px;top:${y}px"><span>${face}</span></button>`}
   h+=`<div class="pg"><button class="k" data-k="pgup" aria-label="side opp" style="top:0">${SV.pu}</button><button class="k" data-k="pgdn" aria-label="side ned" style="top:43px">${SV.pd}</button></div>`;
   c.innerHTML=h;
-  const cell=([id,face,sl,cls],big)=>`<div class="cell"><div class="sl${sl?' m':''}">${sl?`<span>${sl}</span>`:''}</div><button class="k ${big?'nm':'fn'} ${cls||''}" data-k="${id}" aria-label="${lf(id)}"><span>${face}</span></button></div>`;
+  const VL=new Set(['4','5','6','1','2','3','0','dot','e10']);
+  const cell=([id,face,sl,cls],big)=>`<div class="cell"><div class="sl${sl?' m':''}${VL.has(id)?' v':''}">${sl?`<span>${sl}</span>`:''}</div><button class="k ${big?'nm':'fn'} ${cls||''}" data-k="${id}" aria-label="${lf(id)}"><span>${face}</span></button></div>`;
   $('#g6').innerHTML=R6.map(r=>cell(r,false)).join('');
   $('#g5').innerHTML=R5.map(r=>cell(r,true)).join('');
 }
@@ -858,12 +864,12 @@ function logKey(id,sk){
   logEl.scrollTop=logEl.scrollHeight;
 }
 let tT;
-function toast(id,sk){if(!$('#tst').checked)return;const t=$('#toast');t.textContent=id==='shift'?'SHIFT':sk?`SHIFT + ${lf(id)} = ${LS[sk]}`:lf(id);t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),1300)}
+function toast(id,sk,hold){if(!$('#tst').checked)return;const t=$('#toast');t.textContent=id==='shift'?'SHIFT – velg en blå funksjon':sk?`SHIFT + ${lf(id)} = ${LS[sk]}`:lf(id);t.classList.add('on');clearTimeout(tT);if(!hold)tT=setTimeout(()=>t.classList.remove('on'),1300)}
 function flash(id){document.querySelectorAll(`[data-k="${id}"]`).forEach(b=>{b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),230)})}
 
 function press(id){
   flash(id);
-  if(id==='shift'){logKey(id);toast(id);if(st.on)st.shift=!st.shift;render();return}
+  if(id==='shift'){logKey(id);if(st.on)st.shift=!st.shift;if(st.shift)toast(id,null,true);else $('#toast').classList.remove('on');render();return}
   let k=id,sk=null;
   if(st.shift&&SH[id]){k=SH[id];sk=k}
   st.shift=false;logKey(id,sk);toast(id,sk);
@@ -881,7 +887,7 @@ function statusH(){const t=top();let s='';if(st.shift)s+='<b class="iv">S</b>';s
   if(st.nf.t==='fix')s+='<span>FIX</span>';if(st.nf.t==='sci')s+='<span>SCI</span>';
   let r='';if(t===CALC&&CALC.show&&!CALC.err){if(CALC.hi>0)r+='▲';if(CALC.hi<st.hist.length-1)r+='▼'}
   return`<div class="sbar"><div>${s}</div><div>${r}<span class="bat"></span></div></div>`}
-function render(){const l=$('#lcd');if(!st.on){l.innerHTML='';l.classList.add('off');return}l.classList.remove('off');l.classList.toggle('sm',st.font==='s');l.style.setProperty('--op',(0.46+st.ct*0.06).toFixed(2));
+function render(){$('#calc').classList.toggle('shon',st.shift&&st.on);const l=$('#lcd');if(!st.on){l.innerHTML='';l.classList.add('off');return}l.classList.remove('off');l.classList.toggle('sm',st.font==='s');l.style.setProperty('--op',(0.46+st.ct*0.06).toFixed(2));
   let body;try{body=top().html()}catch(e){console.error(e);body=errH('Math ERROR')}
   l.innerHTML=statusH()+`<div class="scr">${body}</div>`}
 

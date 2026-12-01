@@ -62,7 +62,7 @@ kbd{font:600 13px Geist,system-ui,sans-serif;border:1px solid var(--line);border
 .clean .side,.clean #exitRec{display:none!important}
 .clean .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;height:100vh;height:100dvh;min-height:0;padding:10px;overflow:hidden}
 html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:none}
-#showPanel{position:fixed;right:12px;bottom:12px;display:none;opacity:.18;transition:opacity .2s}#showPanel:hover,#showPanel:focus-visible{opacity:1}
+#showPanel{position:absolute;right:22px;top:36px;display:none;opacity:.55;transition:opacity .2s;min-height:30px;font-size:12px;padding:0 10px;z-index:2;background:transparent;color:#c3c7ce;border-color:#4a4d53}#showPanel:hover,#showPanel:focus-visible{opacity:1}
 .clean #showPanel{display:block}
 #exitRec{position:fixed;right:12px;bottom:12px;display:none;opacity:.5}.rec #exitRec{display:block}
 .rec .wrap{grid-template-columns:auto minmax(0,460px);justify-content:center;align-items:center;min-height:100vh;min-height:100dvh}
@@ -186,6 +186,7 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
   <section class="stage">
     <div class="calc ring" id="calc">
       <div id="toast"></div>
+      <button class="b" id="showPanel" title="Vis panelet igjen (tast p)">Vis panel</button>
       <div class="brand"><b>CASINO</b><small>fx-82CW</small></div>
       <div class="bez"><div class="lcd" id="lcd"></div><div class="cw">CLASSWIZ</div></div>
       <div class="ctl" id="ctl"></div>
@@ -264,7 +265,6 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
   </aside>
 </main>
 <button class="b" id="exitRec">Avslutt opptaksmodus</button>
-<button class="b" id="showPanel" title="Vis panelet igjen (tast p)">Vis panel</button>
 
 <script>
 {

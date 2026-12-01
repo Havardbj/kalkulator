@@ -2,7 +2,7 @@
 // Gjør at emulatoren kan installeres og virker uten nett.
 // Henter alltid nyeste versjon når det er nett, og bruker lagret kopi når det ikke er det.
 // Øk versjonsnummeret når filene endres.
-const VERSJON = "fx82cw-1.1.3";
+const VERSJON = "fx82cw-1.1.4";
 const FILER = [
   "./",
   "./index.html",

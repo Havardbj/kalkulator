@@ -941,14 +941,26 @@ const EX=[ // [navn, taster, gruppe, forklaring]
   ['Omkrets av sirkel',D('ok 2 mul shift 7 mul 3 dot 5 exe shift exe'),'Geometri','2 · π · 3,5'],
   ['Målestokk',D('ok 3 dot 4 mul 5 0 0 0 0 exe div 1 0 0 0 0 0 exe shift exe'),'Geometri','3,4 cm på kart 1 : 50 000'],
   ['Volum av sylinder',D('ok shift 7 mul 2 sq mul 1 0 exe shift exe'),'Geometri','π · 2² · 10'],
+  /* --- Trigonometri --- */
+  ['Sjekk at vinkelmålet er grader',D('ok settings ok down ok ok'),'Trigonometri','Angle Unit → Degree (D i displayet)'],
+  ['Motstående katet med sin',D('ok 5 mul sin 3 2 rp exe'),'Trigonometri','Hypotenus 5, vinkel 32°: 5 · sin 32°'],
+  ['Hosliggende katet med cos',D('ok 8 mul cos 4 0 rp exe'),'Trigonometri','Hypotenus 8, vinkel 40°: 8 · cos 40°'],
+  ['Motstående katet med tan',D('ok 6 mul tan 2 5 rp exe'),'Trigonometri','Hosliggende 6, vinkel 25°: 6 · tan 25°'],
+  ['Finne hypotenusen',D('ok frac 4 down sin 3 5 rp right exe'),'Trigonometri','Motstående 4, vinkel 35°: 4 / sin 35°'],
+  ['Finne vinkel med sin⁻¹',D('ok shift sin frac 3 down 5 right rp exe'),'Trigonometri','Motstående 3, hypotenus 5'],
+  ['Finne vinkel med cos⁻¹',D('ok shift cos frac 4 dot 2 down 6 right rp exe'),'Trigonometri','Hosliggende 4,2, hypotenus 6'],
+  ['Finne vinkel med tan⁻¹',D('ok shift tan 0 dot 7 5 rp exe format down down down down down ok'),'Trigonometri','tan⁻¹(0,75), også i grader og minutter'],
+  ['Takvinkel',D('ok shift tan frac 2 dot 4 down 4 dot 5 right rp exe'),'Trigonometri','Takhøyde 2,4 m, halv bredde 4,5 m'],
+  ['Fall i prosent til vinkel',D('ok shift tan 2 div 1 0 0 rp exe'),'Trigonometri','2 % fall: tan⁻¹(2/100)'],
+  ['Vinkel til stigning i prosent',D('ok tan 3 0 rp mul 1 0 0 exe shift exe'),'Trigonometri','30°: tan 30° · 100 %'],
+  ['Stige mot vegg',D('ok 5 mul sin 7 0 rp exe'),'Trigonometri','5 m stige, 70° mot bakken: høyde'],
+  ['Eksakte verdier',D('ok sin 3 0 rp exe cos 3 0 rp exe tan 4 5 rp exe'),'Trigonometri','sin 30°, cos 30° og tan 45°'],
   /* --- Statistikk og funksjoner --- */
   ['Gjennomsnitt, median, kvartiler',D('right ok ok 4 exe 7 exe 5 exe 9 exe 5 exe 6 exe tools ok down down down down down down down down down'),'Statistikk og funksjoner','1-Variable'],
   ['Standardavvik',D('right ok ok 1 2 exe 1 5 exe 9 exe 1 8 exe 1 1 exe tools ok down down down down'),'Statistikk og funksjoner','σx og sx'],
   ['Lineær regresjon',D('right ok down ok 1 exe 2 exe 3 exe 4 exe 5 exe right up up up up up 3 dot 1 exe 4 dot 9 exe 7 dot 2 exe 8 dot 8 exe 1 1 dot 1 exe tools down ok'),'Statistikk og funksjoner','2-Variable, y = a + bx'],
   ['Verditabell',D('right right ok func ok 2 x add 1 exe tools ok ac 0 exe ac 5 exe ac 1 exe right down down'),'Statistikk og funksjoner','f(x) = 2x + 1'],
-  ['Funksjonsverdi',D('ok func down down ok 0 dot 5 x sq sub 2 x add 3 exe func ok 6 rp exe'),'Statistikk og funksjoner','f(6) for 0,5x² − 2x + 3'],
-  /* --- Annet --- */
-  ['Trigonometri',D('ok sin 3 0 rp exe shift tan 0 dot 7 5 rp exe'),'Annet','sin 30° og tan⁻¹(0,75)']];
+  ['Funksjonsverdi',D('ok func down down ok 0 dot 5 x sq sub 2 x add 3 exe func ok 6 rp exe'),'Statistikk og funksjoner','f(6) for 0,5x² − 2x + 3']];
 
 /* ================= oppkobling ================= */
 build();resetAll();render();

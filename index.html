@@ -60,7 +60,8 @@ details ul{margin:8px 0 0;padding-left:20px;font-size:15px}
 kbd{font:600 13px Geist,system-ui,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg)}
 .rec .side>*:not(.logc),.rec .hideRec{display:none}
 .clean .side,.clean #exitRec{display:none!important}
-.clean .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;min-height:100vh;min-height:100dvh}
+.clean .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;height:100vh;height:100dvh;min-height:0;padding:10px;overflow:hidden}
+html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:none}
 #showPanel{position:fixed;right:12px;bottom:12px;display:none;opacity:.18;transition:opacity .2s}#showPanel:hover,#showPanel:focus-visible{opacity:1}
 .clean #showPanel{display:block}
 #exitRec{position:fixed;right:12px;bottom:12px;display:none;opacity:.5}.rec #exitRec{display:block}
@@ -924,7 +925,7 @@ function fit(){
   const px=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),py=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),gap=parseFloat(cs.columnGap)||0;
   let aw=w.clientWidth-px;
   if(!b.contains('clean')&&innerWidth>900)aw-=gap+(b.contains('rec')?300:340);
-  const ah=(window.visualViewport?visualViewport.height:innerHeight)-py;
+  const ah=(b.contains('clean')?w.clientHeight:(window.visualViewport?visualViewport.height:innerHeight))-py;
   const z=Math.max(0.3,Math.min(+$('#zoom').value,aw/r.width,0.98*ah/r.height));
   c.style.setProperty('--z',z.toFixed(3));
 }
@@ -932,6 +933,8 @@ let fitRaf;const refit=()=>{cancelAnimationFrame(fitRaf);fitRaf=requestAnimation
 addEventListener('resize',refit);
 if(window.visualViewport)visualViewport.addEventListener('resize',refit);
 new MutationObserver(refit).observe(document.body,{attributes:true,attributeFilter:['class']});
+if(window.ResizeObserver)new ResizeObserver(refit).observe($('.wrap'));
+addEventListener('pageshow',refit);addEventListener('orientationchange',()=>setTimeout(refit,300));
 try{document.fonts.ready.then(refit)}catch(x){}
 $('#zoom').oninput=refit;
 $('#rng').onchange=e=>$('#calc').classList.toggle('ring',e.target.checked);

@@ -52,6 +52,16 @@ label{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
 input[type=range]{accent-color:var(--acc);width:150px}
 select{font:15px Geist,system-ui,sans-serif;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cat{font:500 14px Geist,system-ui,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.cat[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dl{display:grid;gap:6px;margin-top:10px}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;text-align:left;width:100%;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.dr:hover{border-color:var(--ink)}
+.dr b{font-size:15px;font-weight:600;line-height:1.3}
+.dr small{grid-column:1;font-size:13px;color:var(--mut);line-height:1.3}
+.dr i{grid-row:1/3;grid-column:2;font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-size:12px}
+.dr.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 details summary{cursor:pointer;font-weight:700}
 details table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
 details td{padding:4px 6px;border-bottom:1px solid var(--line)}
@@ -224,16 +234,15 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
         <label>Avspillingsfart <select id="spd"><option value="1300">Rolig</option><option value="850" selected>Normal</option><option value="450">Rask</option></select></label>
       </div>
       <div class="row">
-        <select id="ex" aria-label="Velg eksempel">
-          <option value="">Velg et ferdig eksempel …</option>
-        </select>
-        <button class="b pri" id="playEx">Spill av</button>
-        <button class="b" id="stop" disabled>Stopp</button>
-      </div>
-      <div class="row">
         <button class="b" id="recBtn">Opptaksmodus</button>
         <button class="b" id="reset">Nullstill kalkulatoren</button>
       </div>
+    </div>
+
+    <div class="card hideRec">
+      <div class="hd"><h2>Ferdige demonstrasjoner</h2><button class="b" id="stop" disabled>Stopp</button></div>
+      <div class="cats" id="cats" role="tablist" aria-label="Tema"></div>
+      <div class="dl" id="dl"></div>
     </div>
 
     <details class="card">
@@ -892,54 +901,54 @@ function render(){$('#calc').classList.toggle('shon',st.shift&&st.on);const l=$(
   l.innerHTML=statusH()+`<div class="scr">${body}</div>`}
 
 let timer=null;
-function stopPlay(){clearTimeout(timer);timer=null;$('#stop').disabled=true}
+function stopPlay(){clearTimeout(timer);timer=null;$('#stop').disabled=true;document.querySelectorAll('.dr.on').forEach(x=>x.classList.remove('on'))}
 function play(keys,from){stopPlay();resetAll();
   if(from){Object.assign(st,{angle:from.angle,io:from.io,nf:{...from.nf},fr:from.fr,dm:from.dm,ds:from.ds});st.stack=[from.app];if(from.app===TABLE)TABLE.enter();if(from.app===STAT)STAT.res=null}
   clearLog();render();let i=0;$('#stop').disabled=false;
   const step=()=>{if(i>=keys.length){stopPlay();return}press(keys[i++]);timer=setTimeout(step,+$('#spd').value)};
   timer=setTimeout(step,600)}
 const D=s=>s.split(' ');
-const EX=[ // [navn, taster, gruppe]
+const EX=[ // [navn, taster, gruppe, forklaring]
   /* --- Innstillinger --- */
-  ['Desimalsvar som standard (MathI/DecimalO)',D('ok settings ok ok down ok ac frac 3 down 4 right exe'),'Innstillinger i SETTINGS'],
-  ['Unngå tierpotens for små tall (Norm 2)',D('ok 1 div 2 0 0 shift exe settings ok down down ok down down ok 2 ac 1 div 2 0 0 shift exe'),'Innstillinger i SETTINGS'],
-  ['Avrunding til to desimaler (Fix 2)',D('ok settings ok down down ok ok 2 ac 2 div 3 exe shift exe'),'Innstillinger i SETTINGS'],
-  ['Tilbake til vanlig visning (Norm 1)',D('ok settings ok down down ok ok 2 ac 2 div 3 shift exe settings ok down down ok down down ok 1 ac 2 div 3 shift exe'),'Innstillinger i SETTINGS'],
-  ['Komma som desimaltegn',D('ok settings ok down down down down ok down ok ac 1 dot 2 5 mul 2 exe shift exe'),'Innstillinger i SETTINGS'],
-  ['Svar som blandet tall (Fraction Result)',D('ok settings ok down down down ok ok ac frac 1 1 down 4 right exe'),'Innstillinger i SETTINGS'],
-  ['Nullstille alle innstillinger (Reset)',D('settings down down ok ok ok'),'Innstillinger i SETTINGS'],
+  ['Desimalsvar som standard',D('ok settings ok ok down ok ac frac 3 down 4 right exe'),'Innstillinger','MathI/DecimalO – 3/4 blir 0,75'],
+  ['Små tall uten tierpotens',D('ok 1 div 2 0 0 shift exe settings ok down down ok down down ok 2 ac 1 div 2 0 0 shift exe'),'Innstillinger','Norm 2 – 0,005 i stedet for 5×10⁻³'],
+  ['Avrunde til to desimaler',D('ok settings ok down down ok ok 2 ac 2 div 3 exe shift exe'),'Innstillinger','Fix 2'],
+  ['Tilbake til vanlig visning',D('ok settings ok down down ok ok 2 ac 2 div 3 shift exe settings ok down down ok down down ok 1 ac 2 div 3 shift exe'),'Innstillinger','Norm 1'],
+  ['Komma som desimaltegn',D('ok settings ok down down down down ok down ok ac 1 dot 2 5 mul 2 exe shift exe'),'Innstillinger','Decimal Mark → Comma'],
+  ['Svar som blandet tall',D('ok settings ok down down down ok ok ac frac 1 1 down 4 right exe'),'Innstillinger','Fraction Result → Mixed'],
+  ['Nullstille innstillingene',D('settings down down ok ok ok'),'Innstillinger','Reset → Settings & Data'],
   /* --- Tall og brøk --- */
-  ['Brøk: 3/4 + 2/5, så desimaltall med FORMAT',D('ok frac 3 down 4 right add frac 2 down 5 right exe format down ok'),'Tall og brøk'],
-  ['Brøkdel av en mengde: 3/5 av 240',D('ok frac 3 down 5 right mul 2 4 0 exe'),'Tall og brøk'],
-  ['Blandet tall: 2 1/3 · 3/4',D('ok shift frac 2 right 1 right 3 right mul frac 3 down 4 right exe format down down down ok'),'Tall og brøk'],
-  ['Kvadratrot: √72 eksakt og som desimal (≈)',D('ok sqrt 7 2 right exe shift exe'),'Tall og brøk'],
-  ['Standardform: 3,2·10⁵ · 4·10⁷',D('ok 3 dot 2 e10 5 right mul 4 e10 7 right exe'),'Tall og brøk'],
-  ['Fra standardform til vanlig tall: 4,5·10⁴',D('ok 4 dot 5 e10 4 right exe'),'Tall og brøk'],
-  ['Bruke Ans: 1250 · 0,8, så − 150',D('ok 1 2 5 0 mul 0 dot 8 exe sub 1 5 0 exe'),'Tall og brøk'],
-  ['Timer til timer og minutter: 2,75 t (FORMAT → Sexagesimal)',D('ok 2 dot 7 5 exe format down down down down down ok'),'Tall og brøk'],
+  ['Legge sammen brøker',D('ok frac 3 down 4 right add frac 2 down 5 right exe format down ok'),'Tall og brøk','3/4 + 2/5, så desimal med FORMAT'],
+  ['Brøkdel av en mengde',D('ok frac 3 down 5 right mul 2 4 0 exe'),'Tall og brøk','3/5 av 240'],
+  ['Blandet tall',D('ok shift frac 2 right 1 right 3 right mul frac 3 down 4 right exe format down down down ok'),'Tall og brøk','2 1/3 · 3/4'],
+  ['Kvadratrot',D('ok sqrt 7 2 right exe shift exe'),'Tall og brøk','√72 eksakt og med ≈'],
+  ['Regne med standardform',D('ok 3 dot 2 e10 5 right mul 4 e10 7 right exe'),'Tall og brøk','3,2·10⁵ · 4·10⁷'],
+  ['Standardform til vanlig tall',D('ok 4 dot 5 e10 4 right exe'),'Tall og brøk','4,5·10⁴'],
+  ['Bruke Ans',D('ok 1 2 5 0 mul 0 dot 8 exe sub 1 5 0 exe'),'Tall og brøk','1250 · 0,8, så − 150'],
+  ['Timer og minutter',D('ok 2 dot 7 5 exe format down down down down down ok'),'Tall og brøk','2,75 t = 2 t 45 min'],
   /* --- Prosent og vekst --- */
-  ['Prosent med CATALOG: 15 % av 840',D('ok 8 4 0 mul 1 5 catalog down down down ok exe'),'Prosent og vekst'],
-  ['Prosentvis endring: fra 400 til 520',D('ok frac 5 2 0 sub 4 0 0 down 4 0 0 right mul 1 0 0 exe'),'Prosent og vekst'],
-  ['Pris uten mva: 1250 kr inkl. 25 % mva',D('ok frac 1 2 5 0 down 1 dot 2 5 right exe'),'Prosent og vekst'],
-  ['Pris etter flere endringer: 899 · 1,2 · 0,85',D('ok 8 9 9 mul 1 dot 2 mul 0 dot 8 5 exe shift exe'),'Prosent og vekst'],
-  ['Vekstfaktor over år: 840 · 1,15³',D('ok 8 4 0 mul 1 dot 1 5 pow 3 right exe format down ok'),'Prosent og vekst'],
-  ['Sparing med renters rente: 25 000 · 1,035¹⁰',D('ok 2 5 0 0 0 mul 1 dot 0 3 5 pow 1 0 right exe'),'Prosent og vekst'],
-  ['Finne vekstfaktor: fra 400 til 520 på 5 år (n-te rot)',D('ok shift sqrt 5 right frac 5 2 0 down 4 0 0 right right exe sub 1 exe'),'Prosent og vekst'],
-  ['Verdifall: 300 000 · 0,85ˣ for x = 1–5 (Table)',D('right right ok func ok 3 0 0 0 0 0 mul 0 dot 8 5 pow x right exe tools ok ac 1 exe ac 5 exe ac 1 exe right down down down down'),'Prosent og vekst'],
+  ['Prosent av et tall',D('ok 8 4 0 mul 1 5 catalog down down down ok exe'),'Prosent og vekst','15 % av 840 med CATALOG'],
+  ['Prosentvis endring',D('ok frac 5 2 0 sub 4 0 0 down 4 0 0 right mul 1 0 0 exe'),'Prosent og vekst','Fra 400 til 520'],
+  ['Pris uten mva',D('ok frac 1 2 5 0 down 1 dot 2 5 right exe'),'Prosent og vekst','1250 kr med 25 % mva'],
+  ['Flere prosentendringer',D('ok 8 9 9 mul 1 dot 2 mul 0 dot 8 5 exe shift exe'),'Prosent og vekst','899 · 1,2 · 0,85'],
+  ['Vekst over flere år',D('ok 8 4 0 mul 1 dot 1 5 pow 3 right exe format down ok'),'Prosent og vekst','840 · 1,15³'],
+  ['Renters rente',D('ok 2 5 0 0 0 mul 1 dot 0 3 5 pow 1 0 right exe'),'Prosent og vekst','25 000 · 1,035¹⁰'],
+  ['Finne vekstfaktoren',D('ok shift sqrt 5 right frac 5 2 0 down 4 0 0 right right exe sub 1 exe'),'Prosent og vekst','Fra 400 til 520 på 5 år'],
+  ['Verdifall i tabell',D('right right ok func ok 3 0 0 0 0 0 mul 0 dot 8 5 pow x right exe tools ok ac 1 exe ac 5 exe ac 1 exe right down down down down'),'Prosent og vekst','300 000 · 0,85ˣ, x = 1–5'],
   /* --- Geometri og måling --- */
-  ['Pytagoras: √(5,2² + 7,1²), så ≈',D('ok sqrt 5 dot 2 sq add 7 dot 1 sq right exe shift exe'),'Geometri og måling'],
-  ['Sirkel: areal π · 4² (eksakt og ≈)',D('ok shift 7 mul 4 sq exe shift exe'),'Geometri og måling'],
-  ['Omkrets av sirkel: 2 · π · 3,5',D('ok 2 mul shift 7 mul 3 dot 5 exe shift exe'),'Geometri og måling'],
-  ['Målestokk 1 : 50 000 – 3,4 cm på kartet i km',D('ok 3 dot 4 mul 5 0 0 0 0 exe div 1 0 0 0 0 0 exe shift exe'),'Geometri og måling'],
-  ['Volum av sylinder: π · 2² · 10, så ≈',D('ok shift 7 mul 2 sq mul 1 0 exe shift exe'),'Geometri og måling'],
+  ['Pytagoras',D('ok sqrt 5 dot 2 sq add 7 dot 1 sq right exe shift exe'),'Geometri','√(5,2² + 7,1²)'],
+  ['Areal av sirkel',D('ok shift 7 mul 4 sq exe shift exe'),'Geometri','π · 4²'],
+  ['Omkrets av sirkel',D('ok 2 mul shift 7 mul 3 dot 5 exe shift exe'),'Geometri','2 · π · 3,5'],
+  ['Målestokk',D('ok 3 dot 4 mul 5 0 0 0 0 exe div 1 0 0 0 0 0 exe shift exe'),'Geometri','3,4 cm på kart 1 : 50 000'],
+  ['Volum av sylinder',D('ok shift 7 mul 2 sq mul 1 0 exe shift exe'),'Geometri','π · 2² · 10'],
   /* --- Statistikk og funksjoner --- */
-  ['Statistikk: gjennomsnitt, median og kvartiler',D('right ok ok 4 exe 7 exe 5 exe 9 exe 5 exe 6 exe tools ok down down down down down down down down down'),'Statistikk og funksjoner'],
-  ['Standardavvik σx og sx (1-Variable)',D('right ok ok 1 2 exe 1 5 exe 9 exe 1 8 exe 1 1 exe tools ok down down down down'),'Statistikk og funksjoner'],
-  ['Lineær regresjon: y = a + bx (2-Variable)',D('right ok down ok 1 exe 2 exe 3 exe 4 exe 5 exe right up up up up up 3 dot 1 exe 4 dot 9 exe 7 dot 2 exe 8 dot 8 exe 1 1 dot 1 exe tools down ok'),'Statistikk og funksjoner'],
-  ['Verditabell for f(x) = 2x + 1',D('right right ok func ok 2 x add 1 exe tools ok ac 0 exe ac 5 exe ac 1 exe right down down'),'Statistikk og funksjoner'],
-  ['Funksjonsverdi: f(x) = 0,5x² − 2x + 3 for x = 6',D('ok func down down ok 0 dot 5 x sq sub 2 x add 3 exe func ok 6 rp exe'),'Statistikk og funksjoner'],
+  ['Gjennomsnitt, median, kvartiler',D('right ok ok 4 exe 7 exe 5 exe 9 exe 5 exe 6 exe tools ok down down down down down down down down down'),'Statistikk og funksjoner','1-Variable'],
+  ['Standardavvik',D('right ok ok 1 2 exe 1 5 exe 9 exe 1 8 exe 1 1 exe tools ok down down down down'),'Statistikk og funksjoner','σx og sx'],
+  ['Lineær regresjon',D('right ok down ok 1 exe 2 exe 3 exe 4 exe 5 exe right up up up up up 3 dot 1 exe 4 dot 9 exe 7 dot 2 exe 8 dot 8 exe 1 1 dot 1 exe tools down ok'),'Statistikk og funksjoner','2-Variable, y = a + bx'],
+  ['Verditabell',D('right right ok func ok 2 x add 1 exe tools ok ac 0 exe ac 5 exe ac 1 exe right down down'),'Statistikk og funksjoner','f(x) = 2x + 1'],
+  ['Funksjonsverdi',D('ok func down down ok 0 dot 5 x sq sub 2 x add 3 exe func ok 6 rp exe'),'Statistikk og funksjoner','f(6) for 0,5x² − 2x + 3'],
   /* --- Annet --- */
-  ['Trigonometri: sin 30° og tan⁻¹(0,75)',D('ok sin 3 0 rp exe shift tan 0 dot 7 5 rp exe'),'Annet']];
+  ['Trigonometri',D('ok sin 3 0 rp exe shift tan 0 dot 7 5 rp exe'),'Annet','sin 30° og tan⁻¹(0,75)']];
 
 /* ================= oppkobling ================= */
 build();resetAll();render();
@@ -973,8 +982,14 @@ addEventListener('pageshow',refit);addEventListener('orientationchange',()=>setT
 try{document.fonts.ready.then(refit)}catch(x){}
 $('#zoom').oninput=refit;
 $('#rng').onchange=e=>$('#calc').classList.toggle('ring',e.target.checked);
-$('#ex').innerHTML+=[...new Set(EX.map(x=>x[2]))].map(g=>`<optgroup label="${g}">`+EX.map((x,i)=>x[2]===g?`<option value="${i}">${x[0]}</option>`:'').join('')+'</optgroup>').join('');
-$('#playEx').onclick=()=>{const v=$('#ex').value;if(v==='')return;play(EX[+v][1],null)};
+const GR=[...new Set(EX.map(x=>x[2]))];let gSel=GR[0];try{const g=localStorage.getItem('fx82grp');if(GR.includes(g))gSel=g}catch(x){}
+function demoList(){
+  $('#cats').innerHTML=GR.map(g=>`<button class="cat" role="tab" aria-selected="${g===gSel}">${g}</button>`).join('');
+  $('#dl').innerHTML=EX.map((x,i)=>x[2]===gSel?`<button class="dr" data-i="${i}"><b>${x[0]}</b><small>${x[3]}</small><i aria-hidden="true">▶</i></button>`:'').join('');
+}
+demoList();
+$('#cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;gSel=b.textContent;try{localStorage.setItem('fx82grp',gSel)}catch(x){}demoList()};
+$('#dl').onclick=e=>{const b=e.target.closest('.dr');if(!b)return;document.querySelectorAll('.dr.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');play(EX[+b.dataset.i][1],null)};
 $('#replay').onclick=()=>{if(!seq.length)return;play(seq.slice(),start)};
 $('#stop').onclick=stopPlay;
 $('#recBtn').onclick=()=>document.body.classList.add('rec');

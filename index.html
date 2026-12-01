@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>fx-82CW-emulator</title>
+<meta name="description" content="Emulator av Casio fx-82CW (ClassWiz) for undervisning og instruksjonsvideoer.">
+<meta name="theme-color" content="#1b1c1f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="fx-82CW">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rolig verktøy for klasserommet, presist som et instrument
+   IDEA: selve kalkulatoren på pulten, med en tastelogg ved siden av
+   PICTURE: en tro fx-82CW som virker, stor, øverst
+   COLOUR and TYPE: aluminium, sort, oransje markør; Geist + Noto Sans på LCD
+   LAYOUT: kalkulator til venstre, logg og valg til høyre; stables under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#eceef1);--mut:light-dark(#5b5f66,#a3a8b0);--card:light-dark(#fff,#1e2023);--line:light-dark(#d3d5d9,#30333a);--acc:#ff4f00;--blue:#2f63d6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,40px) max(4vw,16px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.stage{display:flex;justify-content:center}
+.side{display:grid;gap:16px;max-width:620px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0;text-wrap:balance;font-weight:800}
+.lede{margin:0;color:var(--mut);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h2{font-size:17px;margin:0}
+button.b{font:500 15px Geist,system-ui;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.big{margin-top:16px;font:700 18px Geist,system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:pointer;box-shadow:0 3px 0 #b33700}
+.big:hover{filter:brightness(1.07)}.big:active{transform:translateY(2px);box-shadow:0 1px 0 #b33700}
+.hint{margin:8px 0 0;font-size:14px;color:var(--mut)}
+button.b:hover{border-color:var(--ink)}button.b.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:96px;max-height:300px;overflow:auto;margin-top:10px;padding:2px}
+.chip{font:600 15px Geist,system-ui,sans-serif;padding:4px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.chip small{font-weight:400;color:var(--mut);margin-left:4px}
+.chip.s{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chip.n{background:light-dark(#fff,#2a2c30)}
+.chip.new{animation:pop .35s}
+@keyframes pop{from{transform:scale(1.25);border-color:var(--acc)}}
+.brk{flex-basis:100%;height:0}
+.empty{color:var(--mut);margin:0;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px}
+label{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+input[type=range]{accent-color:var(--acc);width:150px}
+select{font:15px Geist,system-ui,sans-serif;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+details summary{cursor:pointer;font-weight:700}
+details table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+details td{padding:4px 6px;border-bottom:1px solid var(--line)}
+details td:first-child{white-space:nowrap;font-weight:600;width:7em}
+details ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+kbd{font:600 13px Geist,system-ui,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg)}
+.rec .side>*:not(.logc),.rec .hideRec{display:none}
+.clean .side,.clean #exitRec{display:none!important}
+.clean .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;min-height:100vh}
+#showPanel{position:fixed;right:12px;bottom:12px;display:none;opacity:.18;transition:opacity .2s}#showPanel:hover,#showPanel:focus-visible{opacity:1}
+.clean #showPanel{display:block}
+#exitRec{position:fixed;right:12px;bottom:12px;display:none;opacity:.5}.rec #exitRec{display:block}
+.rec .wrap{grid-template-columns:auto minmax(0,460px);justify-content:center;align-items:center;min-height:100vh}
+@media(max-width:900px){.wrap,.rec .wrap{grid-template-columns:minmax(0,1fr)}.side{max-width:none}}
+
+/* ---------- kalkulatoren (oppsett etter ekte fx-82CW) ---------- */
+.calc{--z:1;zoom:var(--z);width:370px;padding:32px 0 34px;border-radius:28px;background:linear-gradient(180deg,#2a2b2e,#202124);box-shadow:0 34px 60px -24px #000a,inset 0 0 0 3px #131416,inset 0 3px 0 #ffffff12;position:relative;color:#eef0f3;user-select:none;-webkit-user-select:none;font-family:Geist,system-ui,sans-serif;touch-action:manipulation}
+.brand{margin:4px 0 18px 30px;line-height:1}
+.brand b{display:block;font:800 22px/1 Geist,system-ui,sans-serif;letter-spacing:.07em}
+.brand small{display:block;margin-top:6px;font-size:11px;font-weight:600;color:#c3c7ce;letter-spacing:.04em}
+.bez{background:#121315;border-radius:12px;margin:0 16px;padding:12px 0 6px;box-shadow:inset 0 0 0 1px #000}
+.lcd{width:300px;height:126px;margin:0 auto;background:#d3dbd6;color:#1f241e;border-radius:3px;position:relative;overflow:hidden;font:17px/1.25 'Noto Sans',system-ui,sans-serif;box-shadow:inset 0 2px 6px #0004;padding:0 7px}
+.lcd.off{background:#a9b0ab}
+.cw{text-align:right;font-size:10px;letter-spacing:.42em;color:#c9ccd2;margin:6px 16px 0;font-weight:500}
+#toast{position:absolute;top:14px;right:18px;background:var(--acc);color:#fff;font:600 15px/1 Geist,system-ui,sans-serif;padding:7px 12px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1}
+.ctl{position:relative;height:166px;margin-top:10px}
+.k{border:0;cursor:pointer;font:inherit;color:#eef0f3;display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent}
+.ctl .k{position:absolute;transform:translate(-50%,-50%)}
+.k.sm{width:34px;height:32px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#3a3c41,#1f2023);box-shadow:0 2px 0 #000,inset 0 0 0 1.5px #4a4d53;font-size:11px}
+.k.tiny{width:28px;height:28px}
+.k.shf{background:radial-gradient(circle at 50% 30%,#3f6fe6,#1d43b0);box-shadow:0 2px 0 #000,inset 0 0 0 1.5px #5a82ea}
+.k.lt{width:38px;height:33px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#e6e8eb,#c4c7cb);color:#17181a;box-shadow:0 2px 0 #000c,inset 0 -2px 0 #0002;font-size:13px}
+.k.dk{width:36px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#3a3c41,#1f2023);box-shadow:0 2px 0 #000,inset 0 0 0 1.5px #4a4d53;color:#e6e8ec;font-size:12px;font-weight:600}
+.kl{position:absolute;z-index:1;transform:translateX(-50%);font-size:9px;font-weight:700;letter-spacing:.02em;color:#e3e6ea;white-space:nowrap;pointer-events:none}
+.kl.sb{color:#5b8eff}
+.dpx{position:absolute;background:#141517;border-radius:18px;box-shadow:0 2px 0 #000}
+.pg{position:absolute;left:323px;top:66px;width:36px;height:86px;transform:translate(-50%,-50%);border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#35373c,#1f2023);box-shadow:0 2px 0 #000,inset 0 0 0 1.5px #4a4d53;overflow:hidden}
+.pg .k{position:absolute;left:0;width:36px;height:43px;transform:none;background:transparent}
+.grid{display:grid;row-gap:1px}
+.g6{grid-template-columns:repeat(6,minmax(0,1fr));padding:0 18px}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:4px;padding:0 15px}
+.cell{display:flex;flex-direction:column;align-items:center}
+.sl{align-self:stretch;height:15px;font-size:10px;font-weight:600;color:#5b8eff;display:flex;align-items:flex-end;padding-left:calc(50% - 25px);white-space:nowrap;line-height:1;position:relative}
+.g5 .sl{padding-left:calc(50% - 30px);font-size:11px}
+.sl.m::after{content:"";position:absolute;left:calc(50% - 22px);bottom:-5px;width:4px;height:5px;border-left:1.3px solid currentColor;border-bottom:1.3px solid currentColor}
+.g5 .sl.m::after{left:calc(50% - 27px)}
+.sl sup,.sl sub{font-size:7px}
+.k.fn{width:42px;height:32px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#e6e8eb,#c4c7cb);color:#17181a;box-shadow:0 3px 0 #000c,inset 0 -2px 0 #0002;font-size:14px;font-weight:600}
+.k.nm{width:52px;height:42px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#e6e8eb,#c4c7cb);color:#17181a;font-size:21px;font-weight:600;box-shadow:0 3px 0 #000c,inset 0 -2px 0 #0002}
+.k.nm.w{font-size:15px}
+.k sup{font-size:.6em}.k sub{font-size:.6em}
+.gb{display:inline-block;width:6px;height:8px;border:1.2px solid currentColor;vertical-align:middle;margin:0 1px}
+.gf{display:inline-block;width:7px;height:9px;background:currentColor;vertical-align:middle;margin:0 1px}
+.k sup .gb{width:6px;height:7px;vertical-align:baseline;position:relative;top:1px;margin:0 0 0 1px;border-width:1.3px}
+.k:active,.k.hit{filter:brightness(.82)}
+.ctl .k.hit{transform:translate(-50%,-50%) scale(.9)}
+.pg .k.hit{transform:scale(.9)}
+.cell .k.hit{transform:scale(.9)}
+.ring .k.hit{outline:3px solid var(--acc);outline-offset:3px}
+
+/* ---------- LCD-innhold ---------- */
+.sbar{height:15px;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:600}
+.sbar>div{display:flex;gap:3px;align-items:center}
+.iv{background:#1f241e;color:#cdd3ca;padding:0 2px;line-height:12px}
+.bat{display:inline-block;width:15px;height:8px;border:1.3px solid #1f241e;border-radius:1px;position:relative;margin-left:4px}
+.bat::after{content:"";position:absolute;inset:1px 2px 1px 1px;background:#1f241e}
+.scr{position:absolute;inset:16px 7px 3px}
+.in{font-size:19px;line-height:1.5;overflow-wrap:anywhere;max-height:66px;overflow:hidden}
+.out{position:absolute;right:0;bottom:0;font-size:24px;white-space:nowrap;line-height:1.2}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.86em;line-height:1.08}
+.fr>span{display:block;padding:0 2px;min-width:.6em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.sq{display:inline-flex;align-items:stretch;vertical-align:middle}
+.rd{margin-right:-1px}
+.ar{border-top:1.5px solid currentColor;padding:0 2px 0 1px;line-height:1.15}
+.ex{display:inline-block;font-size:.66em;vertical-align:.8em;line-height:1}
+.ix{display:inline-block;font-size:.6em;vertical-align:.9em;margin-right:-.25em;line-height:1}
+.lsb{display:inline-block;font-size:.66em;vertical-align:-.4em;line-height:1}
+.out sup{font-size:.62em}
+.bx{display:inline-block;min-width:.62em;height:.95em;border:1px dotted currentColor;vertical-align:middle;line-height:.9}
+.cu{display:inline-block;width:2px;height:1.05em;background:currentColor;vertical-align:middle;margin:0 -1px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.ng{font-size:.8em}
+.mn{margin-top:1px}
+.ml{display:flex;justify-content:space-between;height:26px;line-height:26px;padding:0 5px;font-size:16px;white-space:nowrap}
+.ml.on{background:#1f241e;color:#cdd3ca}
+.mn{position:relative;padding-right:7px}
+.mt{line-height:26px;font-size:16px;padding:0 5px;white-space:nowrap}
+.rb{display:inline-block;width:11px;height:11px;border:1.5px solid currentColor;border-radius:50%;margin-right:4px;vertical-align:-1px;position:relative}
+.rb.x::after{content:"";position:absolute;inset:1.5px;border-radius:50%;background:currentColor}
+.ar2{font-size:10px;margin-left:5px;opacity:.8}
+.sbr{position:absolute;right:0;top:1px;bottom:1px;width:3px}
+.sbr i{position:absolute;left:0;width:3px;background:#1f241e}
+.ctbar{display:flex;margin:10px 4px 0;border:1.5px solid #1f241e;height:30px}.ctbar i{flex:1}
+.ctl2{display:flex;justify-content:space-between;margin:10px 4px 0;font-size:17px;line-height:1.15}.ctl2 span:last-child{text-align:right}.ctl2 .lt{opacity:.7}
+.lcd.sm .in{font-size:15px}.lcd.sm .out{font-size:19px}
+.ctb{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:10px;font-size:13px}
+.cbar{display:flex;gap:2px}.cbar i{width:12px;height:14px;background:#1f241e}.cbar i.e{background:transparent;border:1px solid #1f241e}
+.lcd .sbar,.lcd .scr{opacity:var(--op,.92)}
+.scl{position:absolute;right:-6px;top:0;font-size:9px;line-height:1}
+.hm{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 2px;padding-top:2px}
+.ap{text-align:center;font-size:13px;padding:3px 0 2px;line-height:1.15}
+.ap svg{display:block;margin:0 auto 1px;height:21px;width:30px}
+.ap.on{background:#1f241e;color:#cdd3ca}
+.er{text-align:center;padding-top:6px}
+.er b{display:block;font-size:19px;margin-bottom:6px}
+.er div{display:inline-block;text-align:left;font-size:14px;line-height:1.4}
+.msgb{text-align:center;padding-top:14px;font-size:16px;line-height:1.4}
+.msgb small{font-size:13px}
+.tb{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.tb th,.tb td{border:1px solid #1f241e;height:19px;padding:0 3px;text-align:right;overflow:hidden;white-space:nowrap}
+.tb th{font-weight:500;text-align:center}
+.tb td.i{width:22px;font-size:10px;text-align:left}
+.tb .on{background:#1f241e;color:#cdd3ca}
+.bl{position:absolute;left:0;right:0;bottom:0;text-align:right;font-size:18px;white-space:nowrap;overflow:hidden;line-height:1.3}
+.bl .in{display:inline}
+.se{border-collapse:collapse;font-size:13px;table-layout:fixed;width:100%;margin-top:-1px}
+.se th,.se td{height:17px;line-height:17px;padding:0 3px;text-align:right;border-left:1.5px solid #1f241e;white-space:nowrap;overflow:hidden}
+.se th{font-weight:400;text-align:center}.se .i{border-left:0;width:20px;font-size:12px}.se .c{width:76px}
+.dia{font-size:11px;margin-right:2px}
+.se td.on{background:#1f241e;color:#cdd3ca;background-clip:content-box}
+.rl{display:flex;justify-content:space-between;height:25px;line-height:25px;font-size:16px;padding:0 3px}
+.ov{text-decoration:overline}
+.rg{display:flex;justify-content:space-between;height:27px;line-height:27px;padding:0 4px;font-size:17px}
+.rg.on{outline:1.5px solid #1f241e}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="stage">
+    <div class="calc ring" id="calc">
+      <div id="toast"></div>
+      <div class="brand"><b>CASINO</b><small>fx-82CW</small></div>
+      <div class="bez"><div class="lcd" id="lcd"></div><div class="cw">CLASSWIZ</div></div>
+      <div class="ctl" id="ctl"></div>
+      <div class="grid g6" id="g6"></div><div class="grid g5" id="g5"></div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div>
+      <h1>fx-82CW i nettleseren</h1>
+      <p class="lede">Trykk på tastene med musa eller bruk tastaturet. Hvert tastetrykk vises i loggen og over kalkulatoren, slik at elevene ser nøyaktig hva du gjør i videoen.</p>
+      <button class="big" id="cleanBtn">Vis bare kalkulatoren</button>
+      <p class="hint">Skjuler alt på høyre side. Få det tilbake med <kbd>p</kbd> eller knappen nede i hjørnet.</p>
+    </div>
+
+    <div class="card logc">
+      <div class="hd"><h2>Tastetrykk</h2>
+        <div class="row" style="margin:0"><button class="b hideRec" id="replay">Spill av loggen</button><button class="b" id="clr">Tøm</button></div></div>
+      <div class="chips" id="log"><p class="empty">Tastetrykkene dukker opp her. Ny linje etter hver EXE og AC.</p></div>
+    </div>
+
+    <div class="card">
+      <h2>Til opptak</h2>
+      <div class="row">
+        <label><input type="checkbox" id="tst" checked> Vis siste tast over kalkulatoren</label>
+        <label><input type="checkbox" id="rng" checked> Marker tasten som trykkes</label>
+      </div>
+      <div class="row">
+        <label title="Kalkulatoren krymper automatisk hvis vinduet er for lite">Største størrelse <input type="range" id="zoom" min="0.7" max="1.8" step="0.05" value="1"></label>
+        <label>Avspillingsfart <select id="spd"><option value="1300">Rolig</option><option value="850" selected>Normal</option><option value="450">Rask</option></select></label>
+      </div>
+      <div class="row">
+        <select id="ex" aria-label="Velg eksempel">
+          <option value="">Velg et ferdig eksempel …</option>
+        </select>
+        <button class="b pri" id="playEx">Spill av</button>
+        <button class="b" id="stop" disabled>Stopp</button>
+      </div>
+      <div class="row">
+        <button class="b" id="recBtn">Opptaksmodus</button>
+        <button class="b" id="reset">Nullstill kalkulatoren</button>
+      </div>
+    </div>
+
+    <details class="card">
+      <summary>Tastatursnarveier</summary>
+      <table>
+        <tr><td><kbd>0</kbd>–<kbd>9</kbd> <kbd>.</kbd></td><td>Tall og komma (<kbd>,</kbd> virker også)</td></tr>
+        <tr><td><kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd></td><td>Regneartene</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>EXE</td></tr>
+        <tr><td><kbd>⌫</kbd> / <kbd>Esc</kbd></td><td>DEL / AC</td></tr>
+        <tr><td>Piltaster</td><td>Markør og menyer, <kbd>o</kbd> er OK</td></tr>
+        <tr><td><kbd>s</kbd></td><td>SHIFT</td></tr>
+        <tr><td><kbd>b</kbd> <kbd>r</kbd> <kbd>^</kbd> <kbd>q</kbd></td><td>Brøk, √, potens, x²</td></tr>
+        <tr><td><kbd>l</kbd> <kbd>e</kbd> <kbd>x</kbd></td><td>log■□, ×10<sup>x</sup>, variabelen x</td></tr>
+        <tr><td><kbd>a</kbd> <kbd>f</kbd></td><td>Ans, FORMAT</td></tr>
+        <tr><td><kbd>h</kbd> <kbd>i</kbd> <kbd>z</kbd></td><td>HOME, SETTINGS, tilbake</td></tr>
+        <tr><td><kbd>v</kbd> <kbd>c</kbd> <kbd>t</kbd></td><td>VARIABLE, CATALOG, TOOLS</td></tr>
+        <tr><td><kbd>p</kbd></td><td>Skjul / vis panelet (bare kalkulator)</td></tr>
+      </table>
+    </details>
+
+    <details class="card">
+      <summary>Hva emulatoren kan</summary>
+      <ul>
+        <li><b>Calculate</b> med matematisk visning: brøk, blandet tall, potens, kvadratrot og n-te rot, log, ln, sin/cos/tan og inverse, ×10<sup>x</sup>, Ans og historikk med ▲▼.</li>
+        <li>Eksakte svar som på ekte kalkulator: brøk, rotuttrykk (√72 = 6√2) og π-svar. <b>FORMAT</b> gir desimal, uekte brøk, blandet tall, primtallsfaktorer og grader/minutter/sekunder. SHIFT + EXE (≈) gir desimalsvar.</li>
+        <li><b>VARIABLE</b> (lagre og hente A–F, x, y, z), <b>FUNCTION</b> (f(x) og g(x)) og <b>CATALOG</b> med %, !, nPr, nCr, Abs, Rnd, Int, GCD, LCM og tilfeldige tall.</li>
+        <li><b>Statistics</b> med 1-Variable (gjennomsnitt, sum, standardavvik, median, kvartiler, min og maks) og 2-Variable (x- og y-kolonne, Σxy og lineær regresjon a, b, r).</li>
+        <li><b>Table</b> som på kalkulatoren: kolonnene x, f(x) og g(x). Funksjonene defineres med FUNCTION, og x-verdier skrives rett inn eller fylles ut med TOOLS → Table Range.</li>
+        <li><b>Math Box</b>: Dice Roll og Coin Toss med antall terninger/mynter, forsøk og Same Result, og en frekvenstabell med relativ frekvens.</li>
+        <li><b>SETTINGS</b> med samme menyer som kalkulatoren: Calc Settings (Input/Output med Math- og Line-visning, Angle Unit, Number Format, Fraction Result, Decimal Mark, Digit Separator), System Settings (Contrast, Auto Power Off, MultiLine Font, QR Code) og Reset.</li>
+      </ul>
+      <p class="empty" style="margin-top:8px">Dette er en etterligning laget for undervisning, ikke Casios egen programvare. QR-koder og noen sjeldne menyvalg er ikke med, og små detaljer i menyene kan avvike fra den ekte kalkulatoren.</p>
+    </details>
+  </aside>
+</main>
+<button class="b" id="exitRec">Avslutt opptaksmodus</button>
+<button class="b" id="showPanel" title="Vis panelet igjen (tast p)">Vis panel</button>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* ================= feil ================= */
+class CErr extends Error{constructor(m){super(m);this.cm=m}}
+const SYN=()=>new CErr('Syntax ERROR'),MATH=()=>new CErr('Math ERROR');
+
+/* ================= eksakt aritmetikk ================= */
+const ab=a=>a<0n?-a:a;
+const gcd=(a,b)=>{a=ab(a);b=ab(b);while(b){[a,b]=[b,a%b]}return a};
+const BIG=10n**24n;
+const isN=v=>typeof v==='number';
+function chk(f){if(typeof f!=='number'||!isFinite(f))throw MATH();return f}
+function Q(n,d=1n){n=BigInt(n);d=BigInt(d);if(d===0n)throw MATH();if(d<0n){n=-n;d=-d}const g=gcd(n,d);if(g>1n){n/=g;d/=g}if(ab(n)>BIG||d>BIG)return chk(Number(n)/Number(d));return{t:'q',n,d}}
+const Z=Q(0),ONE=Q(1);
+function fl(v){if(isN(v))return v;if(v.t==='q')return Number(v.n)/Number(v.d);if(v.t==='s')return fl(v.a)+fl(v.b)*Math.sqrt(Number(v.k));return fl(v.c)*Math.PI}
+const isZ=v=>!isN(v)&&v.t==='q'&&v.n===0n;
+const isInt=v=>!isN(v)&&v.t==='q'&&v.d===1n;
+function S(a,b,k){if(isN(a)||isN(b))return chk(fl(a)+fl(b)*Math.sqrt(Number(k)));if(isZ(b))return a;return{t:'s',a,b,k}}
+function P(c){if(isN(c))return chk(c*Math.PI);if(isZ(c))return Z;return{t:'p',c}}
+const qa=(x,y)=>isN(x)||isN(y)?chk(fl(x)+fl(y)):Q(x.n*y.d+y.n*x.d,x.d*y.d);
+const qm=(x,y)=>isN(x)||isN(y)?chk(fl(x)*fl(y)):Q(x.n*y.n,x.d*y.d);
+const asS=(v,k)=>v.t==='s'?v:{t:'s',a:v,b:Z,k};
+function add(x,y){
+  if(isN(x)||isN(y))return chk(fl(x)+fl(y));
+  if(x.t==='q'&&y.t==='q')return qa(x,y);
+  if(x.t==='p'&&y.t==='p')return P(qa(x.c,y.c));
+  if(x.t!=='p'&&y.t!=='p'){const k=x.t==='s'?x.k:y.k;if((x.t!=='s'||x.k===k)&&(y.t!=='s'||y.k===k)){const X=asS(x,k),Y=asS(y,k);return S(qa(X.a,Y.a),qa(X.b,Y.b),k)}}
+  return chk(fl(x)+fl(y));
+}
+function mul(x,y){
+  if(isN(x)||isN(y))return chk(fl(x)*fl(y));
+  if(x.t==='q'&&y.t==='q')return qm(x,y);
+  if(x.t==='p'&&y.t==='q')return P(qm(x.c,y));
+  if(y.t==='p'&&x.t==='q')return P(qm(y.c,x));
+  if(x.t==='p'||y.t==='p')return chk(fl(x)*fl(y));
+  const k=x.t==='s'?x.k:y.k;
+  if((x.t!=='s'||x.k===k)&&(y.t!=='s'||y.k===k)){const X=asS(x,k),Y=asS(y,k);return S(qa(qm(X.a,Y.a),qm(qm(X.b,Y.b),Q(k))),qa(qm(X.a,Y.b),qm(X.b,Y.a)),k)}
+  if(isZ(x.a)&&isZ(y.a))return mul(qm(x.b,y.b),sqrtV(Q(x.k*y.k)));
+  return chk(fl(x)*fl(y));
+}
+function inv(y){
+  if(isN(y)){if(y===0)throw MATH();return 1/y}
+  if(y.t==='q'){if(y.n===0n)throw MATH();return Q(y.d,y.n)}
+  if(y.t==='p')return chk(1/fl(y));
+  const den=qa(qm(y.a,y.a),qm(qm(y.b,y.b),Q(-y.k)));
+  if(isN(den)){const f=fl(y);if(f===0)throw MATH();return 1/f}
+  if(den.n===0n)throw MATH();
+  const di=Q(den.d,den.n);return S(qm(y.a,di),qm(qm(y.b,Q(-1)),di),y.k);
+}
+function div(x,y){if(!isN(x)&&!isN(y)&&x.t==='p'&&y.t==='p')return qm(x.c,inv(y.c));return mul(x,inv(y))}
+const neg=x=>mul(x,Q(-1)),sub=(x,y)=>add(x,neg(y));
+function sqf(m){if(m>1e12)return null;let s=1,k=1,n=m;for(let p=2;p*p<=n;p++){let c=0;while(n%p===0){n/=p;c++}if(c){s*=p**(c>>1);if(c&1)k*=p}}return[s,k*n]}
+function sqrtV(x){
+  if(!isN(x)&&x.t==='q'){if(x.n<0n)throw MATH();const m=x.n*x.d;if(m<=10n**12n){const[s,k]=sqf(Number(m));const c=Q(BigInt(s),x.d);return k===1?c:S(Z,c,BigInt(k))}}
+  const f=fl(x);if(f<0)throw MATH();return Math.sqrt(f);
+}
+function powV(x,y){
+  if(!isN(y)&&y.t==='q'&&!isN(x)){
+    if(y.d===1n&&ab(y.n)<=64n){const e=y.n;if(e===0n){if(fl(x)===0)throw MATH();return ONE}
+      let r=ONE,b=x,n=ab(e);while(n>0n){if(n&1n)r=mul(r,b);n>>=1n;if(n)b=mul(b,b)}return e<0n?inv(r):r}
+    if(y.d===2n&&x.t==='q'&&x.n>=0n&&ab(y.n)<=64n)return powV(sqrtV(x),Q(y.n));
+  }
+  const a=fl(x),b=fl(y);
+  if(a<0){if(!isN(y)&&y.t==='q'&&(y.d&1n)===1n){const r=Math.pow(-a,b);return chk((y.n&1n)?-r:r)}if(Number.isInteger(b))return chk(Math.pow(a,b));throw MATH()}
+  if(a===0&&b<=0)throw MATH();
+  return chk(Math.pow(a,b));
+}
+function iroot(N,k){if(N>10n**30n)return null;const r=BigInt(Math.round(Math.pow(Number(N),1/Number(k))));for(const c of[r-1n,r,r+1n])if(c>=0n&&c**k===N)return c;return null}
+function rootV(n,x){
+  if(isZ(n))throw MATH();
+  if(isInt(n)&&!isN(x)&&x.t==='q'){const k=n.n;if(k===2n)return sqrtV(x);if(k>=2n&&k<=64n){if(x.n<0n&&k%2n===0n)throw MATH();const a=iroot(ab(x.n),k),b=iroot(x.d,k);if(a!==null&&b!==null)return Q(x.n<0n?-a:a,b)}}
+  return powV(x,inv(n));
+}
+const R2=S(Z,Q(1,2),2n),R3=S(Z,Q(1,2),3n);
+const ST={0:Z,30:Q(1,2),45:R2,60:R3,90:ONE};
+function esin(a){a=((a%360)+360)%360;if(a<=90)return ST[a];if(a<=180)return ST[180-a];if(a<=270)return neg(ST[a-180]);return neg(ST[360-a])}
+function trig(fn,x){
+  const au=st.angle;let deg=null;
+  if(!isN(x)){if(au==='D'&&x.t==='q')deg=x;else if(au==='R'&&x.t==='p')deg=qm(x.c,Q(180));else if(au==='G'&&x.t==='q')deg=qm(x,Q(9,10))}
+  if(deg&&isInt(deg)){const a=Number(((deg.n%360n)+360n)%360n);if(a%30===0||a%45===0){
+    if(fn==='sin')return esin(a);if(fn==='cos')return esin(a+90);return div(esin(a),esin(a+90))}}
+  const r=au==='D'?fl(x)*Math.PI/180:au==='G'?fl(x)*Math.PI/200:fl(x);
+  if(Math.abs(r)>1e10)throw MATH();
+  let v=fn==='sin'?Math.sin(r):fn==='cos'?Math.cos(r):Math.tan(r);
+  if(fn==='tan'&&Math.abs(Math.cos(r))<1e-15)throw MATH();
+  if(Math.abs(v)<1e-13)v=0;return chk(v);
+}
+const niceF=v=>Math.abs(v-Math.round(v))<1e-9?Q(Math.round(v)):chk(v);
+function atrig(fn,x){
+  const f=fl(x);if(fn!=='atan'&&(f<-1||f>1))throw MATH();
+  const r=fn==='asin'?Math.asin(f):fn==='acos'?Math.acos(f):Math.atan(f);
+  if(st.angle==='D')return niceF(r*180/Math.PI);
+  if(st.angle==='G')return niceF(r*200/Math.PI);
+  const k=r/Math.PI*12;if(Math.abs(k-Math.round(k))<1e-9)return P(Q(Math.round(k),12));return r;
+}
+function logb(b,x){
+  const B=fl(b),X=fl(x);if(X<=0||B<=0||B===1)throw MATH();
+  const r=Math.log(X)/Math.log(B),k=Math.round(r);
+  if(Math.abs(r-k)<1e-9&&!isN(b)&&!isN(x)&&b.t==='q'&&x.t==='q'){try{const p=powV(b,Q(k));if(!isN(p)&&p.t==='q'&&p.n===x.n&&p.d===x.d)return Q(k)}catch(e){}}
+  return chk(r);
+}
+function fact(x){if(!isInt(x)||x.n<0n||x.n>69n)throw MATH();let r=1n;for(let i=2n;i<=x.n;i++)r*=i;return Q(r)}
+function perm(n,r,c){if(!isInt(n)||!isInt(r)||r.n<0n||n.n<r.n||n.n>=10n**10n||r.n>5000n)throw MATH();let p=1n;for(let i=0n;i<r.n;i++)p*=n.n-i;if(c){let f=1n;for(let i=2n;i<=r.n;i++)f*=i;p/=f}return Q(p)}
+function gcdV(a,b,l){if(!isInt(a)||!isInt(b))throw MATH();const g=gcd(a.n,b.n);if(l){if(g===0n)return Z;return Q(ab(a.n*b.n)/g)}return Q(g)}
+function decQ(s){let e=0;if(/e/i.test(s)){const p=s.split(/e/i);s=p[0];e=+p[1]}const ng=s[0]==='-';if(ng)s=s.slice(1);let[a,b='']=s.split('.');if(a==='')a='0';let n=BigInt(a+b),d=10n**BigInt(b.length);if(e>0)n*=10n**BigInt(e);else if(e<0)d*=10n**BigInt(-e);return Q(ng?-n:n,d)}
+function rnd(x){const f=fl(x),nf=st.nf;let s;if(nf.t==='fix')s=f.toFixed(nf.n);else if(nf.t==='sci')s=f.toExponential((nf.n||10)-1);else s=f.toPrecision(10);return decQ(s)}
+function callF(nm,x){const d=st.funcs[nm];if(!d||!d.length)throw SYN();return evalArr(d,{x})}
+const FN={
+  'sin(':[1,x=>trig('sin',x)],'cos(':[1,x=>trig('cos',x)],'tan(':[1,x=>trig('tan',x)],
+  'asin(':[1,x=>atrig('asin',x)],'acos(':[1,x=>atrig('acos',x)],'atan(':[1,x=>atrig('atan',x)],
+  'log(':[1,x=>logb(Q(10),x)],'ln(':[1,x=>logb(Math.E,x)],
+  'Abs(':[1,x=>fl(x)<0?neg(x):x],
+  'Int(':[1,x=>(!isN(x)&&x.t==='q')?Q(x.n/x.d):chk(Math.trunc(fl(x)))],
+  'Rnd(':[1,rnd],'GCD(':[2,(a,b)=>gcdV(a,b,false)],'LCM(':[2,(a,b)=>gcdV(a,b,true)],
+  'RanInt#(':[2,(a,b)=>{if(!isInt(a)||!isInt(b)||a.n>b.n)throw MATH();const lo=Number(a.n),hi=Number(b.n);return Q(lo+Math.floor(Math.random()*(hi-lo+1)))}],
+  'f(':[1,x=>callF('f',x)],'g(':[1,x=>callF('g',x)]
+};
+const VARS=['A','B','C','D','E','F','x','y','z'];
+const STARTS=new Set(['(','π','e','Ans','Ran#','x','neg',...VARS,...Object.keys(FN)]);
+
+/* ================= parser ================= */
+function lex(arr){
+  const out=[];let i=0;
+  while(i<arr.length){const it=arr[i];
+    if(it.s){out.push({k:'T',n:it});i++;continue}
+    if(/^[0-9.]$/.test(it.v)){let s='';while(i<arr.length&&!arr[i].s&&/^[0-9.]$/.test(arr[i].v)){s+=arr[i].v;i++}
+      if(s==='.'||(s.match(/\./g)||[]).length>1)throw SYN();out.push({k:'N',v:decQ(s)});continue}
+    out.push({k:'O',v:it.v});i++}
+  return out;
+}
+function evalArr(arr,env){const p=new Parser(lex(arr),env||{});const v=p.sum();if(p.i<p.t.length)throw SYN();return v}
+class Parser{
+  constructor(t,env){this.t=t;this.i=0;this.env=env}
+  pk(){return this.t[this.i]}
+  isO(v){const t=this.pk();return!!t&&t.k==='O'&&t.v===v}
+  sum(){let a=this.term();for(;;){if(this.isO('+')){this.i++;a=add(a,this.term())}else if(this.isO('-')){this.i++;a=sub(a,this.term())}else return a}}
+  term(){let a=this.pc();for(;;){if(this.isO('×')){this.i++;a=mul(a,this.pc())}else if(this.isO('÷')){this.i++;a=div(a,this.pc())}else return a}}
+  pc(){let a=this.imp();for(;;){if(this.isO('P')){this.i++;a=perm(a,this.imp(),false)}else if(this.isO('C')){this.i++;a=perm(a,this.imp(),true)}else return a}}
+  starts(){const t=this.pk();if(!t)return false;if(t.k!=='O')return true;return STARTS.has(t.v)}
+  imp(){let a=this.un();while(this.starts())a=mul(a,this.un());return a}
+  un(){if(this.isO('-')||this.isO('neg')){this.i++;return neg(this.un())}if(this.isO('+')){this.i++;return this.un()}return this.post()}
+  post(){let a=this.atom();for(;;){const t=this.pk();if(!t)return a;
+    if(t.k==='T'&&t.n.t==='pow'){this.i++;a=powV(a,this.slot(t.n.s[0]));continue}
+    if(t.k==='T'&&t.n.t==='e10'){this.i++;a=mul(a,powV(Q(10),this.slot(t.n.s[0])));continue}
+    if(t.k!=='O')return a;
+    switch(t.v){
+      case '²':this.i++;a=powV(a,Q(2));break;
+      case '⁻¹':this.i++;a=inv(a);break;
+      case '!':this.i++;a=fact(a);break;
+      case '%':this.i++;a=div(a,Q(100));break;
+      case '°':{this.i++;let d=a,w=Q(1,60);for(let j=0;j<2;j++){const n=this.t[this.i],o=this.t[this.i+1];if(n&&n.k==='N'&&o&&o.k==='O'&&o.v==='°'){this.i+=2;d=add(d,mul(n.v,w));w=qm(w,Q(1,60))}else break}a=d;break}
+      default:return a}}}
+  slot(arr){if(!arr.length)throw SYN();return evalArr(arr,this.env)}
+  close(){if(this.isO(')'))this.i++;else if(this.i<this.t.length&&!this.isO(','))throw SYN()}
+  args(){const a=[this.sum()];while(this.isO(',')){this.i++;a.push(this.sum())}if(this.isO(')'))this.i++;else if(this.i<this.t.length)throw SYN();return a}
+  atom(){const t=this.pk();if(!t)throw SYN();this.i++;
+    if(t.k==='N')return t.v;
+    if(t.k==='T'){const n=t.n,s=n.s;switch(n.t){
+      case 'frac':return div(this.slot(s[0]),this.slot(s[1]));
+      case 'mixed':{const w=this.slot(s[0]),f=div(this.slot(s[1]),this.slot(s[2]));return fl(w)<0?sub(w,f):add(w,f)}
+      case 'sqrt':return sqrtV(this.slot(s[0]));
+      case 'root':return rootV(this.slot(s[0]),this.slot(s[1]));
+      case 'logb':return logb(this.slot(s[0]),this.slot(s[1]));
+      case 'e10':return powV(Q(10),this.slot(s[0]));
+      default:throw SYN()}}
+    const v=t.v;
+    switch(v){
+      case '(':{const a=this.sum();if(this.isO(')'))this.i++;else if(this.i<this.t.length)throw SYN();return a}
+      case 'π':return P(ONE);
+      case 'e':return Math.E;
+      case 'Ans':return st.ans;
+      case 'Ran#':return Q(Math.floor(Math.random()*1000),1000);
+      case 'x':return'x'in this.env?this.env.x:st.vars.x;
+    }
+    if(VARS.includes(v))return st.vars[v];
+    if(FN[v]){const[ar,fn]=FN[v];const a=this.args();if(a.length!==ar)throw SYN();return fn(...a)}
+    throw SYN();
+  }
+}
+
+/* ================= visning av tall ================= */
+const MI='−';
+const LIN=()=>st.io.startsWith('line');
+function nfmt(s){let sg='';if(s[0]==='-'||s[0]===MI){sg=MI;s=s.slice(1)}let[a,b]=s.split('.');
+  if(st.ds&&a.length>3)a=a.replace(/\B(?=(\d{3})+(?!\d))/g,st.dm===','?' ':',');return sg+a+(b!==undefined?st.dm+b:'')}
+const ng2=s=>s.replace(/-/g,MI);
+function sci(x,n,trim){let[m,e]=x.toExponential(n-1).split('e');if(trim&&m.includes('.'))m=m.replace(/0+$/,'').replace(/\.$/,'');return nfmt(m)+'×10<sup>'+ng2(e.replace('+',''))+'</sup>'}
+function fmtDec(x){
+  x=chk(x);const nf=st.nf;
+  if(nf.t==='fix'){if(Math.abs(x)>=1e10)return sci(x,10,true);let s=x.toFixed(nf.n);if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return nfmt(s)}
+  if(nf.t==='sci')return sci(x,nf.n||10,false);
+  if(x===0)return'0';
+  const ax=Math.abs(x),lo=nf.n===1?1e-2:1e-9;
+  if(ax<lo||ax>=1e10)return sci(x,10,true);
+  const p=Number(x.toPrecision(10));
+  const dec=Math.max(0,Math.min(20,10-(Math.floor(Math.log10(Math.abs(p)))+1)));
+  let s=p.toFixed(dec);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return nfmt(s);
+}
+const dg=n=>ab(n).toString().length;
+const frH=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const sqH=k=>`<span class="sq"><span class="rd">√</span><span class="ar">${k}</span></span>`;
+function qHTML(q,mixed){
+  if(q.d===1n){if(dg(q.n)>10)return null;return(q.n<0n?MI:'')+nfmt(String(ab(q.n)))}
+  if(dg(q.n)+dg(q.d)>10)return null;
+  const sg=q.n<0n?MI:'',n=ab(q.n),F=LIN()?(a,b)=>a+'⌟'+b:frH;
+  if(mixed&&n>q.d)return sg+(LIN()?(n/q.d)+'⌟':n/q.d)+F(n%q.d,q.d);
+  return sg+F(n,q.d);
+}
+function coefH(c,sym){if(isN(c)||LIN())return null;const sg=c.n<0n?MI:'',n=ab(c.n);if(dg(n)+dg(c.d)>9)return null;const top=(n===1n?'':n)+sym;return sg+(c.d===1n?top:frH(top,c.d))}
+function exactH(v){
+  if(isN(v))return fmtDec(v);
+  if(v.t==='q')return qHTML(v,st.fr==='ab/c')??fmtDec(fl(v));
+  if(v.t==='p')return coefH(v.c,'π')??fmtDec(fl(v));
+  const b=coefH(v.b,sqH(v.k));if(b===null)return fmtDec(fl(v));
+  if(isZ(v.a))return b;const a=qHTML(v.a,false);if(a===null)return fmtDec(fl(v));
+  return a+(b.startsWith(MI)?b:'+'+b);
+}
+function approxQ(x){if(!isFinite(x))return null;let h0=1,h1=0,k0=0,k1=1,y=x;for(let i=0;i<32;i++){const a=Math.floor(y);[h0,h1]=[a*h0+h1,h0];[k0,k1]=[a*k0+k1,k0];if(k0>1e6)return null;if(Math.abs(h0/k0-x)<1e-10*Math.max(1,Math.abs(x)))return Q(BigInt(h0),BigInt(k0));y=1/(y-a);if(!isFinite(y))break}return null}
+function pfH(v){if(!isInt(v))return null;let n=Number(ab(v.n));if(n<2||n>1e10)return null;const p=[];for(let d=2;d*d<=n;d++){let c=0;while(n%d===0){n/=d;c++}if(c)p.push(d+(c>1?`<sup>${c}</sup>`:''))}if(n>1)p.push(n);return(v.n<0n?MI:'')+p.join('×')}
+function dmsH(f){const sg=f<0?MI:'';const a=Math.abs(f);if(a>=1e7)return fmtDec(f);let d=Math.floor(a),mm=(a-d)*60,m=Math.floor(mm+1e-9),s=Math.max(0,Math.round((mm-m)*6000)/100);if(s>=60){s-=60;m++}if(m>=60){m-=60;d++}return`${sg}${d}°${m}′${String(s).replace('.',st.dm)}″`}
+function valH(v,fmt){
+  const f=fl(v);
+  switch(fmt){
+    case'dec':return fmtDec(f);
+    case'imp':case'mix':{const q=(!isN(v)&&v.t==='q')?v:approxQ(f);return(q&&!isN(q)&&qHTML(q,fmt==='mix'))||fmtDec(f)}
+    case'pf':return pfH(v)??exactH(v);
+    case'dms':return dmsH(f);
+  }
+  return st.io==='dec'||st.io==='linedec'?fmtDec(f):exactH(v);
+}
+function shortN(v){if(v==='ERROR')return'ERROR';const f=fl(v);if(f===0)return'0';const a=Math.abs(f);if(a>=1e6||a<1e-3)return ng2(f.toExponential(2)).replace('e','E').replace('.',st.dm);return ng2(String(Number(f.toPrecision(6)))).replace('.',st.dm)}
+
+/* ================= redigering (naturlig visning) ================= */
+const newEd=(root=[])=>({root,cur:{arr:root,i:root.length}});
+const clone=a=>a.map(it=>it.s?{t:it.t,s:it.s.map(clone)}:{v:it.v});
+const TOK={'0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',dot:'.',add:'+',sub:'-',mul:'×',div:'÷',lp:'(',rp:')',comma:',',neg:'neg',pi:'π',econst:'e',ans:'Ans',sin:'sin(',cos:'cos(',tan:'tan(',asin:'asin(',acos:'acos(',atan:'atan(',log:'log(',ln:'ln(',sq:'²',inv:'⁻¹',dms:'°',x:'x'};
+const TPL={frac:2,mixed:3,sqrt:1,root:2,pow:1,logb:2,e10:1};
+const editable=k=>k in TOK||k in TPL;
+function parentOf(arr,target){for(let i=0;i<arr.length;i++){const it=arr[i];if(!it.s)continue;for(let j=0;j<it.s.length;j++){if(it.s[j]===target)return{node:it,slot:j,arr,idx:i};const r=parentOf(it.s[j],target);if(r)return r}}return null}
+function ins(ed,it){ed.cur.arr.splice(ed.cur.i,0,it);ed.cur.i++}
+function mvR(ed){const{arr,i}=ed.cur;
+  if(i<arr.length){const it=arr[i];if(it.s)ed.cur={arr:it.s[0],i:0};else ed.cur.i++;return}
+  const p=parentOf(ed.root,arr);if(!p){ed.cur={arr:ed.root,i:0};return}
+  if(p.slot<p.node.s.length-1)ed.cur={arr:p.node.s[p.slot+1],i:0};else ed.cur={arr:p.arr,i:p.idx+1}}
+function mvL(ed){const{arr,i}=ed.cur;
+  if(i>0){const it=arr[i-1];if(it.s){const s=it.s[it.s.length-1];ed.cur={arr:s,i:s.length}}else ed.cur.i--;return}
+  const p=parentOf(ed.root,arr);if(!p){ed.cur={arr:ed.root,i:ed.root.length};return}
+  if(p.slot>0){const s=p.node.s[p.slot-1];ed.cur={arr:s,i:s.length}}else ed.cur={arr:p.arr,i:p.idx}}
+function mvUD(ed,dir){let a=ed.cur.arr;
+  for(;;){const p=parentOf(ed.root,a);if(!p)return false;const t=p.node.t;
+    if(t==='frac'||t==='mixed'){const nu=t==='frac'?0:1,de=nu+1;
+      if(dir==='up'&&p.slot===de){const s=p.node.s[nu];ed.cur={arr:s,i:s.length};return true}
+      if(dir==='down'&&p.slot===nu){const s=p.node.s[de];ed.cur={arr:s,i:s.length};return true}}
+    a=p.arr}}
+function del(ed){const{arr,i}=ed.cur;
+  if(i>0){const it=arr[i-1];
+    if(it.s){if(it.s.every(s=>!s.length)){arr.splice(i-1,1);ed.cur.i--}else{const s=it.s[it.s.length-1];ed.cur={arr:s,i:s.length}}}
+    else{arr.splice(i-1,1);ed.cur.i--}return}
+  const p=parentOf(ed.root,arr);if(!p)return;
+  let off=0;for(let j=0;j<p.slot;j++)off+=p.node.s[j].length;
+  p.arr.splice(p.idx,1,...[].concat(...p.node.s));ed.cur={arr:p.arr,i:p.idx+off}}
+function editKey(ed,k){
+  if(k in TOK){ins(ed,{v:TOK[k]});return true}
+  if(k in TPL){const n={t:k,s:Array.from({length:TPL[k]},()=>[])};const{arr,i}=ed.cur;
+    if(k==='frac'){let j=i;while(j>0&&!arr[j-1].s&&/^[0-9.]$/.test(arr[j-1].v))j--;
+      if(j<i){n.s[0]=arr.splice(j,i-j);arr.splice(j,0,n);ed.cur={arr:n.s[1],i:0};return true}}
+    arr.splice(i,0,n);ed.cur={arr:n.s[0],i:0};return true}
+  switch(k){case'left':mvL(ed);return true;case'right':mvR(ed);return true;case'del':del(ed);return true;case'up':case'down':return mvUD(ed,k)}
+  return false;
+}
+const DISP={'-':'−','neg':'<span class="ng">−</span>','asin(':'sin<sup>−1</sup>(','acos(':'cos<sup>−1</sup>(','atan(':'tan<sup>−1</sup>(','²':'<sup>2</sup>','⁻¹':'<sup>−1</sup>','x':'<i>x</i>','y':'<i>y</i>','z':'<i>z</i>','e':'<i>e</i>','P':'<b>P</b>','C':'<b>C</b>'};
+const CUR='<span class="cu"></span>';
+function rArr(arr,ed,slot){const c=ed&&ed.cur.arr===arr?ed.cur.i:-1;let h='';
+  arr.forEach((it,j)=>{if(j===c)h+=CUR;h+=rItem(it,ed)});if(c===arr.length)h+=CUR;
+  if(slot&&!arr.length&&!LIN())h=`<span class="bx">${h}</span>`;return h}
+function rItem(it,ed){if(!it.s){if(it.v==='.')return st.dm;if(it.v===','&&st.dm===',')return';';return DISP[it.v]??it.v}const s=it.s.map(a=>rArr(a,ed,true));
+  if(LIN())switch(it.t){case'frac':return s[0]+'⌟'+s[1];case'mixed':return s[0]+'⌟'+s[1]+'⌟'+s[2];case'sqrt':return'√('+s[0]+')';case'root':return'('+s[0]+')<sup><i>x</i></sup>√('+s[1]+')';case'pow':return'^('+s[0]+')';case'e10':return'×10^('+s[0]+')';case'logb':return'log('+s[0]+','+s[1]+')'}
+  switch(it.t){
+    case'frac':return frH(s[0],s[1]);
+    case'mixed':return s[0]+frH(s[1],s[2]);
+    case'sqrt':return sqH(s[0]);
+    case'root':return`<span class="ix">${s[0]}</span>`+sqH(s[1]);
+    case'pow':return`<span class="ex">${s[0]}</span>`;
+    case'e10':return`×10<span class="ex">${s[0]}</span>`;
+    case'logb':return`log<span class="lsb">${s[0]}</span>(${s[1]})`}}
+
+/* ================= tilstand og skjermer ================= */
+const st={on:true,shift:false,angle:'D',io:'math',nf:{t:'norm',n:1},fr:'d/c',dm:'.',ds:false,ct:7,apo:10,font:'n',qr:11,ans:Z,vars:{},funcs:{f:null,g:null},hist:[],stat:[],tbl:null,stack:[]};
+const top=()=>st.stack[st.stack.length-1];
+function popScr(){st.stack.pop();if(!st.stack.length)st.stack.push(HOME)}
+function popMenus(){while(st.stack.length>1&&(top().menu||top().msg))st.stack.pop();if(top().menu||top().msg)st.stack=[HOME]}
+const pushMenu=m=>st.stack.push(m);
+function Msg(t){return{msg:true,key(){popScr()},html(){return`<div class="msgb">${t}</div>`}}}
+const pushMsg=t=>st.stack.push(Msg(t));
+function Confirm(t,fn){return{msg:true,key(k){if(k==='exe'||k==='ok')fn();else if(k==='ac'||k==='back')popScr()},html(){return`<div class="msgb">${t}<br><small>Yes :[OK]　Cancel :[AC]</small></div>`}}}
+function Menu(items,o={}){return{menu:true,items,sel:o.sel||0,top:0,o,
+  key(k){const n=this.items.length,go=()=>this.items[this.sel].act&&this.items[this.sel].act();
+    if(k==='up')this.sel=(this.sel-1+n)%n;else if(k==='down')this.sel=(this.sel+1)%n;
+    else if(k==='pgup')this.sel=Math.max(0,this.sel-4);else if(k==='pgdn')this.sel=Math.min(n-1,this.sel+4);
+    else if(k==='ok'||k==='exe')go();else if(k==='back')popScr();else if(k==='ac')popMenus();
+    else if(this.o.keys&&k in this.o.keys){this.sel=this.o.keys[k];go()}},
+  html(){const n=this.items.length,L=4-(this.o.title?(this.o.tl||1):0);if(this.sel<this.top)this.top=this.sel;if(this.sel>=this.top+L)this.top=this.sel-L+1;
+    let h=this.o.title?`<div class="mt">${this.o.title}</div>`:'';
+    h+=this.items.slice(this.top,this.top+L).map((it,j)=>{const i=this.top+j,lab=typeof it.label==='function'?it.label():it.label;
+      return`<div class="ml${i===this.sel?' on':''}"><span>${it.radio?`<span class="rb${it.radio()?' x':''}"></span>`:''}${lab}</span><span>${it.right?it.right():''}${it.sub?'<span class="ar2">▶</span>':''}</span></div>`}).join('');
+    if(n>L){const th=Math.max(14,L/n*100),tp=this.top/(n-L)*(100-th);h+=`<div class="sbr"><i style="height:${th}%;top:${tp}%"></i></div>`}
+    return'<div class="mn">'+h+'</div>'}}}
+
+/* ---- HOME ---- */
+const IC={
+  calc:'<svg viewBox="0 0 30 21"><text x="15" y="9" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">×÷</text><text x="15" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">+−</text></svg>',
+  stat:'<svg viewBox="0 0 30 21"><path d="M5 19h20M7 19V11M11 19V6M15 19V9M19 19V3M23 19V12" stroke="currentColor" stroke-width="2.4"/></svg>',
+  table:'<svg viewBox="0 0 30 21"><rect x="4" y="3" width="22" height="15" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 8h22M15 3v15M4 13h22" stroke="currentColor" stroke-width="1.6"/></svg>',
+  box:'<svg viewBox="0 0 30 21"><rect x="3" y="5" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="9" cy="11" r="1.2" fill="currentColor"/><circle cx="11.5" cy="13.5" r="1.2" fill="currentColor"/><path d="m22 4 6 7-6 7-6-7z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'};
+const APPS=[['Calculate',IC.calc],['Statistics',IC.stat],['Table',IC.table],['Math Box',IC.box]];
+const HOME={sel:0,
+  key(k){if(k==='right')this.sel=(this.sel+1)%4;else if(k==='left')this.sel=(this.sel+3)%4;
+    else if(k==='down'&&this.sel<3)this.sel=Math.min(3,this.sel+3);else if(k==='up'&&this.sel>=3)this.sel-=3;
+    else if(k==='ok'||k==='exe')openApp(this.sel)},
+  html(){return'<div class="hm">'+APPS.map((a,i)=>`<div class="ap${i===this.sel?' on':''}">${a[1]}${a[0]}</div>`).join('')+'</div>'}};
+function openApp(i){
+  if(i===0)st.stack=[CALC];
+  else if(i===1){st.stack=[STAT];STAT.res=null;pushMenu(Menu([{label:'1-Variable',act:()=>{STAT.setMode(1);popScr()}},{label:'2-Variable',act:()=>{STAT.setMode(2);popScr()}}]))}
+  else if(i===2){st.stack=[TABLE];TABLE.enter()}
+  else{st.stack=[mbSetup('dice')];pushMenu(Menu([{label:DIE+'Dice Roll',act:()=>{st.stack=[mbSetup('dice')]}},{label:COIN+'Coin Toss',act:()=>{st.stack=[mbSetup('coin')]}}]))}
+}
+
+/* ---- Calculate ---- */
+const OPSTART=new Set(['add','sub','mul','div','sq','inv','pow']);
+const errH=m=>`<div class="er"><b>${m}</b><div>[AC] :Cancel<br>[◀][▶] :Goto</div></div>`;
+const CALC={ed:newEd(),show:false,hi:-1,fmt:'std',err:null,
+  key(k){
+    if(this.err){if(k==='ac'){this.err=null;this.ed=newEd();this.show=false}else if(['left','right','back','del'].includes(k))this.err=null;return}
+    if(k==='format'){if(this.show||this.exe())pushMenu(formatMenu());return}
+    if(k==='var'){pushMenu(varMenu());return}
+    if(k==='func'){pushMenu(funcMenu());return}
+    if(k==='catalog'){pushMenu(catMenu());return}
+    if(k==='pgup')k='up';if(k==='pgdn')k='down';
+    if(this.show){const h=st.hist[this.hi];
+      if(k==='up'){if(this.hi>0){this.hi--;this.fmt='std'}return}
+      if(k==='down'){if(this.hi<st.hist.length-1){this.hi++;this.fmt='std'}return}
+      if(k==='left'||k==='del'||k==='right'){this.ed=newEd(clone(h.expr));if(k==='right')this.ed.cur.i=0;this.show=false;return}
+      if(k==='ac'){this.ed=newEd();this.show=false;return}
+      if(k==='exe'||k==='ok'){this.ed=newEd(clone(h.expr));this.exe();return}
+      if(k==='approx'){this.fmt=this.fmt==='dec'?'std':'dec';return}
+      if(OPSTART.has(k)){this.ed=newEd([{v:'Ans'}]);this.show=false;editKey(this.ed,k);return}
+      if(editable(k)){this.ed=newEd();this.show=false;editKey(this.ed,k)}
+      return}
+    if(k==='exe'||k==='ok'){this.exe();return}
+    if(k==='approx'){this.exe('dec');return}
+    if(k==='ac'){this.ed=newEd();return}
+    if(editKey(this.ed,k))return;
+    if(k==='up'&&st.hist.length&&!this.ed.root.length){this.show=true;this.hi=st.hist.length-1;this.fmt='std'}
+  },
+  exe(fmt){const r=this.ed.root;if(!r.length)return false;
+    try{const v=evalArr(r);st.ans=v;st.hist.push({expr:clone(r),v});if(st.hist.length>30)st.hist.shift();this.hi=st.hist.length-1;this.show=true;this.fmt=fmt||'std';return true}
+    catch(e){if(!(e instanceof CErr))console.error(e);this.err=e instanceof CErr?e.cm:'Math ERROR';return false}},
+  storeVal(){if(this.show)return st.hist[this.hi].v;if(this.ed.root.length&&this.exe())return st.hist[this.hi].v;return this.err?undefined:st.ans},
+  insert(it){popMenus();if(this.err)return;if(this.show){this.ed=newEd(['%','!','P','C'].includes(it.v)?[{v:'Ans'}]:[]);this.show=false}ins(this.ed,it)},
+  html(){if(this.err)return errH(this.err);
+    const e=this.show?st.hist[this.hi].expr:this.ed.root;let out='';
+    if(this.show){try{out=valH(st.hist[this.hi].v,this.fmt)}catch(x){out='Math ERROR'}}
+    return`<div class="in">${rArr(e,this.show?null:this.ed,false)}</div><div class="out">${out}</div>`}};
+function formatMenu(){return Menu([['Standard','std'],['Decimal','dec'],['Improper Fraction','imp'],['Mixed Fraction','mix'],['Prime Factor','pf'],['Sexagesimal','dms']].map(([l,f])=>({label:l,act:()=>{CALC.fmt=f;popScr()}})))}
+function varMenu(){return Menu(VARS.map(n=>({label:()=>`${/[xyz]/.test(n)?'<i>'+n+'</i>':n}=${shortN(st.vars[n])}`,
+  act:()=>pushMenu(Menu([{label:'Store',act:()=>{const v=CALC.storeVal();if(v!==undefined)st.vars[n]=v;popScr()}},{label:'Recall',act:()=>CALC.insert({v:n})}]))})),
+  {keys:{'4':0,'5':1,'6':2,'1':3,'2':4,'3':5,'0':6,dot:7,e10:8}})}
+function funcMenu(){return Menu([{label:'f(<i>x</i>)',act:()=>CALC.insert({v:'f('})},{label:'g(<i>x</i>)',act:()=>CALC.insert({v:'g('})},{label:'Define f(<i>x</i>)',act:()=>st.stack.push(DefScr('f'))},{label:'Define g(<i>x</i>)',act:()=>st.stack.push(DefScr('g'))}])}
+const CAT=[['Abs(','Abs('],['Rnd(','Rnd('],['Int(','Int('],['%','%'],['!','!'],['<b>P</b> (nPr)','P'],['<b>C</b> (nCr)','C'],['GCD(','GCD('],['LCM(','LCM('],['Ran#','Ran#'],['RanInt#(','RanInt#(']];
+function catMenu(){return Menu(CAT.map(([l,v])=>({label:l,act:()=>CALC.insert({v})})))}
+function DefScr(nm){const ed=newEd(clone(st.funcs[nm]||[]));return{
+  key(k){if(k==='exe'||k==='ok'){st.funcs[nm]=ed.root.length?clone(ed.root):null;popScr();popMenus();return}
+    if(k==='ac'){ed.root.length=0;ed.cur={arr:ed.root,i:0};return}if(k==='back'){popScr();return}editKey(ed,k)},
+  html(){return`<div class="in">${nm}(<i>x</i>)=${rArr(ed.root,ed,false)}</div>`}}}
+
+/* ---- Statistics ---- */
+const OVX='<span class="ov"><i>x</i></span>',OVY='<span class="ov"><i>y</i></span>',IX='<i>x</i>',IY='<i>y</i>';
+function st1(xs){const n=xs.length,s=xs.reduce((a,b)=>a+b,0),s2=xs.reduce((a,b)=>a+b*b,0),m=s/n,ss=xs.reduce((a,b)=>a+(b-m)**2,0),o=[...xs].sort((a,b)=>a-b);
+  const med=a=>{const l=a.length;return l%2?a[(l-1)/2]:(a[l/2-1]+a[l/2])/2};const lo=o.slice(0,Math.floor(n/2)),hi=o.slice(Math.ceil(n/2));
+  return{n,s,s2,m,pv:ss/n,ps:Math.sqrt(ss/n),sv:n>1?ss/(n-1):null,ss:n>1?Math.sqrt(ss/(n-1)):null,min:o[0],max:o[n-1],q1:lo.length?med(lo):o[0],med:med(o),q3:hi.length?med(hi):o[0]}}
+const STAT={mode:1,ed:newEd(),sel:0,col:0,res:null,rs:0,err:null,
+  cols(){return this.mode===2?[st.stat,st.staty]:[st.stat]},
+  nrows(){return Math.max(...this.cols().map(c=>c.length))},
+  setMode(m){if(m!==this.mode){st.stat=[];st.staty=[]}this.mode=m;this.sel=0;this.col=0;this.res=null;this.ed=newEd()},
+  key(k){
+    if(this.res){const L=this.res.length;if(k==='up'||k==='pgup')this.rs=Math.max(0,this.rs-(k==='up'?1:4));else if(k==='down'||k==='pgdn')this.rs=Math.max(0,Math.min(L-4,this.rs+(k==='down'?1:4)));else if(k==='ac'||k==='back')this.res=null;return}
+    if(this.err){if(['ac','back','left','right'].includes(k))this.err=null;return}
+    if(k==='tools'){const it=[{label:this.mode===2?'2-Variable Calc':'1-Variable Calc',act:()=>{popMenus();this.calc()}}];
+      if(this.mode===2)it.push({label:'Regression Calc',act:()=>{popMenus();this.reg()}});
+      it.push({label:'Delete Row',act:()=>{popMenus();this.cols().forEach(c=>{if(this.sel<c.length)c.splice(this.sel,1)})}},{label:'Delete All',act:()=>{popMenus();st.stat=[];st.staty=[];this.sel=0}});
+      pushMenu(Menu(it));return}
+    const typing=this.ed.root.length>0,n=this.nrows();
+    if(k==='exe'||k==='ok'){if(!typing)return;try{const v=evalArr(this.ed.root);const c=this.cols()[this.col];c[this.sel]=v;for(let i=0;i<c.length;i++)if(c[i]===undefined)c[i]=null;this.sel=Math.min(this.sel+1,this.nrows(),99);this.ed=newEd()}catch(e){this.err=e instanceof CErr?e.cm:'Math ERROR'}return}
+    if(k==='ac'){this.ed=newEd();return}
+    if(!typing){
+      if(['up','down','pgup','pgdn'].includes(k)){const d={up:-1,down:1,pgup:-4,pgdn:4}[k];this.sel=Math.max(0,Math.min(n,this.sel+d));return}
+      if(k==='left'||k==='right'){if(this.mode===2)this.col=1-this.col;return}
+      if(k==='del'){this.cols().forEach(c=>{if(this.sel<c.length)c.splice(this.sel,1)});return}
+      if(k==='back')return}
+    editKey(this.ed,k)},
+  vals(c){return c.filter(v=>v!==null&&v!==undefined).map(fl)},
+  calc(){
+    if(this.mode===1){const xs=this.vals(st.stat);if(!xs.length){pushMsg('Ingen data');return}const a=st1(xs);
+      this.res=[[OVX,a.m],['Σ'+IX,a.s],['Σ'+IX+'<sup>2</sup>',a.s2],['σ<sup>2</sup>'+IX,a.pv],['σ'+IX,a.ps],['s<sup>2</sup>'+IX,a.sv],['s'+IX,a.ss],['n',a.n],['min('+IX+')',a.min],['Q<sub>1</sub>',a.q1],['Med',a.med],['Q<sub>3</sub>',a.q3],['max('+IX+')',a.max]]}
+    else{const p=this.pairs();if(!p.length){pushMsg('Ingen data');return}const a=st1(p.map(q=>q[0])),b=st1(p.map(q=>q[1]));
+      this.res=[[OVX,a.m],['Σ'+IX,a.s],['Σ'+IX+'<sup>2</sup>',a.s2],['σ<sup>2</sup>'+IX,a.pv],['σ'+IX,a.ps],['s<sup>2</sup>'+IX,a.sv],['s'+IX,a.ss],['n',a.n],
+        [OVY,b.m],['Σ'+IY,b.s],['Σ'+IY+'<sup>2</sup>',b.s2],['σ<sup>2</sup>'+IY,b.pv],['σ'+IY,b.ps],['s<sup>2</sup>'+IY,b.sv],['s'+IY,b.ss],
+        ['Σ'+IX+IY,p.reduce((t,q)=>t+q[0]*q[1],0)],['min('+IX+')',a.min],['max('+IX+')',a.max],['min('+IY+')',b.min],['max('+IY+')',b.max]]}
+    this.rs=0},
+  pairs(){const p=[];for(let i=0;i<st.stat.length;i++){const x=st.stat[i],y=st.staty[i];if(x!=null&&y!=null)p.push([fl(x),fl(y)])}return p},
+  reg(){const p=this.pairs(),n=p.length;if(n<2){pushMsg('For lite data');return}
+    const mx=p.reduce((t,q)=>t+q[0],0)/n,my=p.reduce((t,q)=>t+q[1],0)/n;let sxx=0,syy=0,sxy=0;for(const[x,y]of p){sxx+=(x-mx)**2;syy+=(y-my)**2;sxy+=(x-mx)*(y-my)}
+    if(sxx===0){this.err='Math ERROR';return}const b=sxy/sxx,a=my-b*mx;this.res=[['<i>y</i>=<i>a</i>+<i>bx</i>',''],['<i>a</i>',a],['<i>b</i>',b],['<i>r</i>',syy===0?null:sxy/Math.sqrt(sxx*syy)]];this.rs=0},
+  html(){
+    if(this.res)return this.res.slice(this.rs,this.rs+4).map(([l,v])=>`<div class="rl"><span>${l}${v===''?'':'='}</span><span>${v===''?'':v===null?'ERROR':fmtDec(v)}</span></div>`).join('')+(this.res.length>4?`<div class="scl">${this.rs>0?'▲':'&nbsp;'}<br><br><br><br><br><br><br><br>${this.rs+4<this.res.length?'▼':''}</div>`:'');
+    if(this.err)return errH(this.err);
+    const cols=this.cols(),n=this.nrows(),t=Math.max(0,this.sel-3);
+    let h=`<table class="se"><tr><th class="i"></th>${cols.map((_,i)=>`<th class="c"><i>${'xy'[i]}</i></th>`).join('')}<th class="rest"></th></tr>`;
+    for(let i=t;i<t+4;i++){h+=`<tr><td class="i">${i+1}</td>${cols.map((c,ci)=>`<td class="c${i===this.sel&&ci===this.col?' on':''}">${c[i]!=null?shortN(c[i]):''}</td>`).join('')}<td class="rest"></td></tr>`}
+    const cur=cols[this.col][this.sel];
+    const bot=this.ed.root.length?rArr(this.ed.root,this.ed,false):(cur!=null?fmtDec(fl(cur)):'');
+    return h+`</table><div class="bl">${bot}</div>`}};
+
+/* ---- Math Box ---- */
+const DIE='<svg viewBox="0 0 12 12" width="12" height="12" style="vertical-align:-1px;margin-right:3px"><rect x=".8" y=".8" width="10.4" height="10.4" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="3.6" cy="3.6" r="1" fill="currentColor"/><circle cx="8.4" cy="8.4" r="1" fill="currentColor"/></svg>';
+const COIN='<svg viewBox="0 0 12 12" width="12" height="12" style="vertical-align:-1px;margin-right:3px"><ellipse cx="6" cy="6" rx="4.4" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7.5 3.2v5.6" stroke="currentColor" stroke-width="1.2"/></svg>';
+const MBC={dice:{n:1,att:5,same:false},coin:{n:1,att:5,same:false}};
+function rng(same){if(!same)return Math.random;let a=20231201;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function mbSetup(kind){const c=MBC[kind],D=kind==='dice';
+  const m=Menu([
+    {label:D?'Dice':'Coins',right:()=>':'+c.n,sub:1,act:()=>pushMenu(radio([1,2,3].map(n=>[String(n),n]),()=>c.n,v=>c.n=v))},
+    {label:'Attempts',right:()=>':'+c.att,sub:1,act:()=>pushMenu(radio([5,10,20,50,100,250].map(n=>[String(n),n]),()=>c.att,v=>c.att=v))},
+    {label:'Same Result',right:()=>':'+(c.same?'On':'Off'),sub:1,act:()=>pushMenu(radio([['On',true],['Off',false]],()=>c.same,v=>c.same=v))},
+    {label:'<span class="dia">◆</span>Execute',act:()=>st.stack.push(mbRun(kind))}]);
+  m.menu=false;m.mbox=true;return m}
+function mbRun(kind){const c=MBC[kind],D=kind==='dice',R=rng(c.same),rows=[];
+  for(let i=0;i<c.att;i++){const v=[];for(let j=0;j<c.n;j++)v.push(D?1+Math.floor(R()*6):(R()<.5?'H':'T'));rows.push(v)}
+  const key=v=>D?v.reduce((a,b)=>a+b,0):v.filter(x=>x==='H').length;
+  const fr={};rows.forEach(v=>{const k=key(v);fr[k]=(fr[k]||0)+1});const fk=Object.keys(fr).map(Number).sort((a,b)=>a-b);
+  return{sel:0,view:0,
+    key(k){const n=this.view?fk.length:rows.length;if(k==='up')this.sel=Math.max(0,this.sel-1);else if(k==='down')this.sel=Math.min(n-1,this.sel+1);else if(k==='pgup')this.sel=Math.max(0,this.sel-4);else if(k==='pgdn')this.sel=Math.min(n-1,this.sel+4);
+      else if(k==='ok'||k==='exe'||k==='tools'){this.view=1-this.view;this.sel=0}else if(k==='ac'||k==='back')popScr()},
+    html(){const t=Math.max(0,this.sel-3);let h='<table class="se">';
+      if(!this.view){const hd=[...Array(c.n)].map((_,j)=>`<th class="c">${D?'Dice':'Coin'}${c.n>1?j+1:''}</th>`).join('')+(c.n>1?`<th class="c">${D?'Sum':'H'}</th>`:'');
+        h+=`<tr><th class="i"></th>${hd}<th class="rest"></th></tr>`;
+        for(let i=t;i<Math.min(t+4,rows.length);i++)h+=`<tr><td class="i">${i+1}</td>${rows[i].map(x=>`<td class="c${i===this.sel?' on':''}">${x}</td>`).join('')}${c.n>1?`<td class="c${i===this.sel?' on':''}">${key(rows[i])}</td>`:''}<td class="rest"></td></tr>`}
+      else{h+=`<tr><th class="i"></th><th class="c">${D?(c.n>1?'Sum':'Dice'):'H'}</th><th class="c">Freq</th><th class="c">Rel Fr</th><th class="rest"></th></tr>`;
+        for(let i=t;i<Math.min(t+4,fk.length);i++){const k=fk[i];h+=`<tr><td class="i">${i+1}</td><td class="c">${k}</td><td class="c${i===this.sel?' on':''}">${fr[k]}</td><td class="c">${nfmt(String(Number((fr[k]/c.att).toFixed(4))))}</td><td class="rest"></td></tr>`}}
+      return h+`</table><div class="bl" style="font-size:13px">[OK]:${this.view?'Liste':'Frekvens'}</div>`}}}
+
+/* ---- Table ---- */
+const TABLE={ph:'tbl',ed:newEd(),sel:0,col:0,ri:0,eds:null,err:null,
+  enter(){this.ph='tbl';this.err=null;this.ed=newEd()},
+  range(){this.ph='range';this.ri=0;this.eds=['start','end','step'].map(n=>newEd(clone(st.tbl[n])))},
+  fv(nm,x){if(!st.funcs[nm]||x==null)return null;try{return evalArr(st.funcs[nm],{x})}catch(e){return'ERROR'}},
+  key(k){
+    if(this.err){if(['ac','back','left','right'].includes(k))this.err=null;return}
+    if(k==='tools'){pushMenu(Menu([{label:'Table Range',act:()=>{popMenus();this.range()}},{label:'Delete Row',act:()=>{popMenus();if(this.sel<st.tx.length)st.tx.splice(this.sel,1)}},{label:'Delete All',act:()=>{popMenus();st.tx=[];this.sel=0}}]));return}
+    if(k==='func'){pushMenu(Menu([{label:'Define f(<i>x</i>)',act:()=>st.stack.push(DefScr('f'))},{label:'Define g(<i>x</i>)',act:()=>st.stack.push(DefScr('g'))}]));return}
+    if(this.ph==='range'){
+      if(k==='up'){this.ri=(this.ri+2)%3;return}if(k==='down'){this.ri=(this.ri+1)%3;return}
+      if(k==='exe'||k==='ok'){if(this.ri<2){this.ri++;return}this.build();return}
+      if(k==='ac'){this.eds[this.ri]=newEd();return}if(k==='back'){this.ph='tbl';return}
+      editKey(this.eds[this.ri],k);return}
+    const typing=this.ed.root.length>0,n=st.tx.length;
+    if(k==='exe'||k==='ok'){if(!typing||this.col!==0)return;try{st.tx[this.sel]=evalArr(this.ed.root);this.sel=Math.min(this.sel+1,st.tx.length,44);this.ed=newEd()}catch(e){this.err=e instanceof CErr?e.cm:'Math ERROR'}return}
+    if(k==='ac'){this.ed=newEd();return}
+    if(!typing){
+      if(['up','down','pgup','pgdn'].includes(k)){const d={up:-1,down:1,pgup:-4,pgdn:4}[k];this.sel=Math.max(0,Math.min(n,this.sel+d));return}
+      if(k==='left'){this.col=Math.max(0,this.col-1);return}if(k==='right'){this.col=Math.min(2,this.col+1);return}
+      if(k==='del'){if(this.sel<n)st.tx.splice(this.sel,1);return}
+      if(k==='back')return}
+    if(this.col!==0)return;
+    editKey(this.ed,k)},
+  build(){try{const nm=['start','end','step'];const[a,b,c]=this.eds.map(e=>{if(!e.root.length)throw SYN();return evalArr(e.root)});
+      this.eds.forEach((e,i)=>st.tbl[nm[i]]=clone(e.root));
+      const fa=fl(a),fb=fl(b),fc=fl(c);if(fc<=0||fb<fa)throw new CErr('Range ERROR');
+      const cnt=Math.floor((fb-fa)/fc+1e-9)+1;if(cnt>45)throw new CErr('Range ERROR');
+      st.tx=[];let x=a;for(let i=0;i<cnt;i++){st.tx.push(x);x=add(x,c)}
+      this.ph='tbl';this.sel=0;this.col=0}catch(e){this.err=e instanceof CErr?e.cm:'Math ERROR'}},
+  html(){if(this.err)return errH(this.err);
+    if(this.ph==='range')return['Start','End','Step'].map((l,i)=>`<div class="rg${i===this.ri?' on':''}"><span>${l}:</span><span>${rArr(this.eds[i].root,i===this.ri?this.eds[i]:null,false)}</span></div>`).join('');
+    const t=Math.max(0,this.sel-3);
+    let h=`<table class="se"><tr><th class="i"></th><th class="c"><i>x</i></th><th class="c">f(<i>x</i>)</th><th class="c">g(<i>x</i>)</th><th class="rest"></th></tr>`;
+    for(let i=t;i<t+4;i++){const x=st.tx[i],v=[x,this.fv('f',x),this.fv('g',x)];
+      h+=`<tr><td class="i">${i+1}</td>${v.map((c,ci)=>`<td class="c${i===this.sel&&ci===this.col?' on':''}">${c!=null?shortN(c):''}</td>`).join('')}<td class="rest"></td></tr>`}
+    let bot;
+    if(this.ed.root.length)bot=rArr(this.ed.root,this.ed,false);
+    else if(!st.funcs.f&&!st.funcs.g)bot='<span style="float:left">f(<i>x</i>)/g(<i>x</i>):None</span>';
+    else{const x=st.tx[this.sel],c=[x,this.fv('f',x),this.fv('g',x)][this.col];bot=c==null?'':c==='ERROR'?'ERROR':fmtDec(fl(c))}
+    return h+`</table><div class="bl">${bot}</div>`}};
+
+/* ---- SETTINGS (som på fx-82CW) ---- */
+function radio(opts,get,set,o={}){return Menu(opts.map(([l,v])=>({label:l,radio:()=>get()===v,act:()=>{set(v);for(let i=0;i<(o.pop||1);i++)popScr()}})),{title:o.title,keys:o.keys})}
+const subm=(label,mk,right)=>({label,sub:1,right,act:()=>pushMenu(mk())});
+function digs(t,list){return radio(list.map(n=>[String(n),n]),()=>st.nf.t===t?st.nf.n:null,n=>st.nf={t,n},{pop:2,keys:Object.fromEntries(list.map((n,i)=>[String(n),i]))})}
+function nfMenu(){const it=(l,t,list)=>({label:l,radio:()=>st.nf.t===t,right:()=>st.nf.t===t?`:${st.nf.n}`:'',sub:1,act:()=>pushMenu(digs(t,list))});
+  return Menu([it('Fix','fix',[0,1,2,3,4,5,6,7,8,9]),it('Sci','sci',[0,1,2,3,4,5,6,7,8,9]),it('Norm','norm',[1,2])])}
+function calcSettings(){return Menu([
+  subm('Input/Output',()=>radio([['MathI/MathO','math'],['MathI/DecimalO','dec'],['LineI/LineO','line'],['LineI/DecimalO','linedec']],()=>st.io,v=>st.io=v)),
+  subm('Angle Unit',()=>radio([['Degree','D'],['Radian','R'],['Gradian','G']],()=>st.angle,v=>st.angle=v)),
+  subm('Number Format',nfMenu),
+  subm('Fraction Result',()=>radio([['Mixed Fraction','ab/c'],['Improp Fraction','d/c']],()=>st.fr,v=>st.fr=v)),
+  subm('Decimal Mark',()=>radio([['Dot','.'],['Comma',',']],()=>st.dm,v=>st.dm=v)),
+  subm('Digit Separator',()=>radio([['On',true],['Off',false]],()=>st.ds,v=>st.ds=v,{title:'Digit Separator?'}))])}
+function ContrastScr(){return{msg:true,key(k){if(k==='left')st.ct=Math.max(1,st.ct-1);else if(k==='right')st.ct=Math.min(9,st.ct+1);else if(['ac','back','ok','exe'].includes(k))popScr()},
+  html(){return`<div class="ctbar"><i style="background:#f2f4ef"></i><i style="background:#c3c9bd"></i><i style="background:#8a8670"></i><i style="background:#3a2a22"></i></div><div class="ctl2"><span class="lt">Light<br>[◀]</span><span>Dark<br>[▶]</span></div>`}}}
+function sysSettings(){return Menu([
+  {label:'Contrast',sub:1,act:()=>st.stack.push(ContrastScr())},
+  subm('Auto Power Off',()=>radio([['10 Min.',10],['60 Min.',60]],()=>st.apo,v=>st.apo=v)),
+  subm('MultiLine Font',()=>radio([['Normal Font','n'],['Small Font','s']],()=>st.font,v=>st.font=v)),
+  subm('QR Code',()=>radio([['Version 3',3],['Version 11',11]],()=>st.qr,v=>st.qr=v))])}
+function conf(name,fn){st.stack.push(Menu([{label:'Yes',act:()=>{fn();popMenus()}},{label:'Cancel',act:()=>popScr()}],{title:'Reset OK?<br>'+name,tl:2}))}
+function resetMenu(){return Menu([
+  {label:'Settings &amp; Data',sub:1,act:()=>conf('Settings &amp; Data',()=>{const v={...st.vars};resetAll();st.vars=v})},
+  {label:'Variable Memory',sub:1,act:()=>conf('Variable Memory',()=>VARS.forEach(v=>st.vars[v]=Z))},
+  {label:'Initialize All',sub:1,act:()=>conf('Initialize All',resetAll)}])}
+function settingsMenu(){const m=Menu([
+  subm('Calc Settings',calcSettings),
+  subm('System Settings',sysSettings),
+  subm('Reset',resetMenu),
+  {label:'Get Started',sub:1,act:()=>pushMsg('Get Started er ikke<br>med i emulatoren')}]);m.o.settings=true;return m}
+function resetSetup(){Object.assign(st,{angle:'D',io:'math',nf:{t:'norm',n:1},fr:'d/c',dm:'.',ds:false,ct:7,apo:10,font:'n',qr:11})}
+
+function resetAll(){
+  resetSetup();Object.assign(st,{shift:false,ans:Z,funcs:{f:null,g:null},hist:[],stat:[],staty:[],tx:[]});
+  VARS.forEach(v=>st.vars[v]=Z);
+  st.tbl={start:[{v:'1'}],end:[{v:'5'}],step:[{v:'1'}]};
+  Object.assign(CALC,{ed:newEd(),show:false,hi:-1,fmt:'std',err:null});
+  Object.assign(STAT,{mode:1,ed:newEd(),sel:0,col:0,res:null,err:null});
+  Object.assign(TABLE,{sel:0,col:0});TABLE.enter();HOME.sel=0;st.stack=[HOME];
+}
+
+/* ================= taster (plassert som på ekte fx-82CW) ================= */
+const SV={
+  home:'<svg viewBox="0 0 20 20" width="15"><path d="M3 10 10 3.5 17 10M5.5 8.5V16h9V8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  set:'<svg viewBox="0 0 20 20" width="15"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="6" r="2.3" fill="#2a2c30" stroke="currentColor" stroke-width="1.6"/><circle cx="13" cy="14" r="2.3" fill="#2a2c30" stroke="currentColor" stroke-width="1.6"/></svg>',
+  back:'<svg viewBox="0 0 20 20" width="15"><path d="M8 4.5 4 8.5l4 4M4.5 8.5H12a4 4 0 0 1 0 8H9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  book:'<svg viewBox="0 0 20 20" width="16"><path d="M3 5c3-1.5 5-1 7 .5 2-1.5 4-2 7-.5v11c-3-1.5-5-1-7 .5-2-1.5-4-2-7-.5zM10 5.5v11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  del:'<svg viewBox="0 0 24 18" width="22"><path d="M8 2h13v14H8L2 9z" fill="currentColor"/><path d="m11.5 6 6 6m0-6-6 6" stroke="#eceef1" stroke-width="2" stroke-linecap="round"/></svg>',
+  frac:'<svg viewBox="0 0 14 20" width="11"><rect x="2" y="1.5" width="10" height="6.5" fill="currentColor"/><path d="M0 10h14" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="12" width="10" height="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+  vr:'<svg viewBox="0 0 22 16" width="19"><path d="M2 5h9l-2.5-2.5M20 11h-9l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="15.5" y="7.5" font-size="8" font-style="italic" fill="currentColor">x</text></svg>',
+  up:'<svg viewBox="0 0 16 10" width="13"><path d="M2 8 8 2l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  dn:'<svg viewBox="0 0 16 10" width="13"><path d="M2 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  lt:'<svg viewBox="0 0 10 16" width="8"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  rt:'<svg viewBox="0 0 10 16" width="8"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pu:'<svg viewBox="0 0 16 16" width="13"><path d="M2 8 8 2l6 6M2 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pd:'<svg viewBox="0 0 16 16" width="13"><path d="M2 2l6 6 6-6M2 8l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  fmt:'<svg viewBox="0 0 40 30" width="38"><path d="M6 11a15 11 0 0 1 28 0M34 19a15 11 0 0 1-28 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m31 7 3 4.5-5 .5M9 23l-3-4.5 5-.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="20" y="18.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor">FORMAT</text></svg>'};
+const BX='<span class="gb"></span>',BF='<span class="gf"></span>';
+// [id, face, blå tekst over tasten (SHIFT-funksjon eller variabel), class]
+const R6=[
+  ['x','<i>x</i>','QR'],['frac',SV.frac,'<span>'+BF+BX+'/'+BX+'</span>'],['sqrt','√'+BX,'<sup>■</sup>√□'],['pow',BF+'<sup>'+BX+'</sup>','■<sup>−1</sup>'],['sq',BF+'<sup>2</sup>','log'],['logb','log'+BF+BX,'ln'],
+  ['ans','Ans',''],['sin','sin','sin<sup>−1</sup>'],['cos','cos','cos<sup>−1</sup>'],['tan','tan','tan<sup>−1</sup>'],['lp','(',''],['rp',')',',']];
+const R5=[
+  ['7','7','π'],['8','8','<i>e</i>'],['9','9',''],['del',SV.del,'INS'],['ac','AC','OFF','w'],
+  ['4','4','A'],['5','5','B'],['6','6','C'],['mul','×',''],['div','÷',''],
+  ['1','1','D'],['2','2','E'],['3','3','F'],['add','+','°′″'],['sub','−','(−)'],
+  ['0','0','<i>x</i>'],['dot','.','<i>y</i>'],['e10','×10<sup>'+BF+'</sup>','<i>z</i>','w'],['format',SV.fmt,''],['exe','EXE','≈','w']];
+const TOPK=[ // id, face, label, x, y, cls
+  ['on','','ON',46,38,'sm tiny'],['home',SV.home,'HOME',101,38,'sm'],['settings',SV.set,'SETTINGS',46,90,'sm'],['back',SV.back,'',101,90,'sm'],
+  ['shift','','SHIFT',46,147,'sm shf'],['var',SV.vr,'VARIABLE',101,147,'lt'],['func','<span style="font-size:12px">f(<i>x</i>)</span>','FUNCTION',155,147,'lt'],['catalog',SV.book,'CATALOG',268,147,'lt'],['tools','<span style="letter-spacing:1px">○○○</span>','TOOLS',323,147,'lt'],
+  ['up',SV.up,'',212,42,'dk'],['left',SV.lt,'',158,90,'dk'],['ok','OK','',212,90,'dk'],['right',SV.rt,'',266,90,'dk'],['down',SV.dn,'',212,136,'dk']];
+const SH={x:'qr',frac:'mixed',sqrt:'root',pow:'inv',sq:'log',logb:'ln',sin:'asin',cos:'acos',tan:'atan',rp:'comma','7':'pi','8':'econst',del:'ins',ac:'off',add:'dms',sub:'neg',exe:'approx'};
+const LF={x:'x',frac:'brøk',sqrt:'√',pow:'xⁿ',sq:'x²',logb:'log■□',ans:'Ans',sin:'sin',cos:'cos',tan:'tan',lp:'(',rp:')',dot:'.',del:'DEL',ac:'AC',mul:'×',div:'÷',add:'+',sub:'−',e10:'×10ˣ',format:'FORMAT',exe:'EXE',on:'ON',home:'HOME',settings:'SETTINGS',back:'↩',up:'▲',down:'▼',left:'◀',right:'▶',ok:'OK',pgup:'⇑',pgdn:'⇓',shift:'SHIFT',var:'VARIABLE',func:'FUNCTION',catalog:'CATALOG',tools:'TOOLS'};
+const LS={qr:'QR',mixed:'blandet tall',root:'ⁿ√',inv:'x⁻¹',log:'log',ln:'ln',asin:'sin⁻¹',acos:'cos⁻¹',atan:'tan⁻¹',comma:',',pi:'π',econst:'e',ins:'INS',off:'OFF',dms:'°′″',neg:'(−)',approx:'≈'};
+const lf=id=>LF[id]??id;
+
+function build(){
+  const c=$('#ctl');let h=`<div class="dpx" style="left:138px;top:73px;width:148px;height:34px"></div><div class="dpx" style="left:195px;top:23px;width:34px;height:132px"></div>`;
+  for(const[id,face,lab,x,y,cls]of TOPK){if(lab)h+=`<span class="kl${id==='shift'?' sb':''}" style="left:${x}px;top:${y-(cls.includes('tiny')?27:30)}px">${lab}</span>`;h+=`<button class="k ${cls}" data-k="${id}" aria-label="${lf(id)}" style="left:${x}px;top:${y}px"><span>${face}</span></button>`}
+  h+=`<div class="pg"><button class="k" data-k="pgup" aria-label="side opp" style="top:0">${SV.pu}</button><button class="k" data-k="pgdn" aria-label="side ned" style="top:43px">${SV.pd}</button></div>`;
+  c.innerHTML=h;
+  const cell=([id,face,sl,cls],big)=>`<div class="cell"><div class="sl${sl?' m':''}">${sl?`<span>${sl}</span>`:''}</div><button class="k ${big?'nm':'fn'} ${cls||''}" data-k="${id}" aria-label="${lf(id)}"><span>${face}</span></button></div>`;
+  $('#g6').innerHTML=R6.map(r=>cell(r,false)).join('');
+  $('#g5').innerHTML=R5.map(r=>cell(r,true)).join('');
+}
+
+/* ================= logg, markering, avspilling ================= */
+const logEl=$('#log');let seq=[],start=null;
+function clearLog(){seq=[];start=null;logEl.innerHTML='<p class="empty">Tastetrykkene dukker opp her. Ny linje etter hver EXE og AC.</p>'}
+function logKey(id,sk){
+  if(!seq.length){logEl.innerHTML='';start={app:st.stack[0],angle:st.angle,io:st.io,nf:{...st.nf},fr:st.fr,dm:st.dm,ds:st.ds}}
+  seq.push(id);
+  const d=document.createElement('span');d.className='chip new'+(id==='shift'?' s':/^[0-9]$|^dot$/.test(id)?' n':'');
+  if(sk){d.textContent=LS[sk]??sk;const sm=document.createElement('small');sm.textContent='('+lf(id)+')';d.append(sm)}else d.textContent=lf(id);
+  logEl.append(d);
+  if(['exe','ac'].includes(id)&&!sk){const b=document.createElement('span');b.className='brk';logEl.append(b)}
+  logEl.scrollTop=logEl.scrollHeight;
+}
+let tT;
+function toast(id,sk){if(!$('#tst').checked)return;const t=$('#toast');t.textContent=id==='shift'?'SHIFT':sk?`SHIFT + ${lf(id)} = ${LS[sk]}`:lf(id);t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),1300)}
+function flash(id){document.querySelectorAll(`[data-k="${id}"]`).forEach(b=>{b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),230)})}
+
+function press(id){
+  flash(id);
+  if(id==='shift'){logKey(id);toast(id);if(st.on)st.shift=!st.shift;render();return}
+  let k=id,sk=null;
+  if(st.shift&&SH[id]){k=SH[id];sk=k}
+  st.shift=false;logKey(id,sk);toast(id,sk);
+  if(!st.on){if(id==='on'){st.on=true}render();return}
+  if(k==='off')st.on=false;
+  else if(k==='on'){}
+  else if(k==='home')st.stack=[HOME];
+  else if(k==='settings'){if(!top().o?.settings)pushMenu(settingsMenu())}
+  else if(k==='qr')pushMsg('QR-kode er ikke<br>med i emulatoren');
+  else if(k==='ins'){}
+  else top().key(k);
+  render();
+}
+function statusH(){const t=top();let s='';if(st.shift)s+='<b class="iv">S</b>';s+=`<b class="iv">${st.angle}</b>`;
+  if(st.nf.t==='fix')s+='<span>FIX</span>';if(st.nf.t==='sci')s+='<span>SCI</span>';
+  let r='';if(t===CALC&&CALC.show&&!CALC.err){if(CALC.hi>0)r+='▲';if(CALC.hi<st.hist.length-1)r+='▼'}
+  return`<div class="sbar"><div>${s}</div><div>${r}<span class="bat"></span></div></div>`}
+function render(){const l=$('#lcd');if(!st.on){l.innerHTML='';l.classList.add('off');return}l.classList.remove('off');l.classList.toggle('sm',st.font==='s');l.style.setProperty('--op',(0.46+st.ct*0.06).toFixed(2));
+  let body;try{body=top().html()}catch(e){console.error(e);body=errH('Math ERROR')}
+  l.innerHTML=statusH()+`<div class="scr">${body}</div>`}
+
+let timer=null;
+function stopPlay(){clearTimeout(timer);timer=null;$('#stop').disabled=true}
+function play(keys,from){stopPlay();resetAll();
+  if(from){Object.assign(st,{angle:from.angle,io:from.io,nf:{...from.nf},fr:from.fr,dm:from.dm,ds:from.ds});st.stack=[from.app];if(from.app===TABLE)TABLE.enter();if(from.app===STAT)STAT.res=null}
+  clearLog();render();let i=0;$('#stop').disabled=false;
+  const step=()=>{if(i>=keys.length){stopPlay();return}press(keys[i++]);timer=setTimeout(step,+$('#spd').value)};
+  timer=setTimeout(step,600)}
+const D=s=>s.split(' ');
+const EX=[
+  ['Brøk: 3/4 + 2/5, så desimaltall med FORMAT',D('ok frac 3 down 4 right add frac 2 down 5 right exe format down ok')],
+  ['Blandet tall: 2 1/3 · 3/4',D('ok shift frac 2 right 1 right 3 right mul frac 3 down 4 right exe format down down down ok')],
+  ['Kvadratrot: √72 eksakt og som desimal (≈)',D('ok sqrt 7 2 right exe shift exe')],
+  ['Potens og vekstfaktor: 840 · 1,15³ (brøksvar, så desimal)',D('ok 8 4 0 mul 1 dot 1 5 pow 3 right exe format down ok')],
+  ['Standardform: 3,2·10⁵ · 4·10³',D('ok 3 dot 2 e10 5 right mul 4 e10 3 right exe')],
+  ['Prosent med CATALOG: 15 % av 840',D('ok 8 4 0 mul 1 5 catalog down down down ok exe')],
+  ['Avrunding til to desimaler (Fix 2) og ≈',D('ok settings ok down down ok ok 2 ac 2 div 3 exe shift exe')],
+  ['Bruke Ans: 1250 · 0,8, så − 150',D('ok 1 2 5 0 mul 0 dot 8 exe sub 1 5 0 exe')],
+  ['Trigonometri: sin 30° og tan⁻¹(0,75)',D('ok sin 3 0 rp exe shift tan 0 dot 7 5 rp exe')],
+  ['Statistikk: gjennomsnitt, median og kvartiler',D('right ok ok 4 exe 7 exe 5 exe 9 exe 5 exe 6 exe tools ok down down down down down down down down down')],
+  ['Verditabell for f(x) = 2x + 1',D('right right ok func ok 2 x add 1 exe tools ok ac 0 exe ac 5 exe ac 1 exe right down down')]];
+
+/* ================= oppkobling ================= */
+build();resetAll();render();
+$('#calc').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b)return;e.preventDefault();if(timer)stopPlay();press(b.dataset.k)});
+$('#calc').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.k){e.preventDefault();press(e.target.dataset.k)}});
+const KB={'.':'dot',',':'dot','+':'add','-':'sub','*':'mul','/':'div',':':'div','(':'lp',')':'rp',Enter:'exe','=':'exe',Backspace:'del',Escape:'ac',Delete:'ac',ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',PageUp:'pgup',PageDown:'pgdn',s:'shift',S:'shift',h:'home',b:'frac',r:'sqrt','^':'pow',q:'sq',l:'logb',a:'ans',f:'format',v:'var',o:'ok',e:'e10',x:'x',i:'settings',t:'tools',c:'catalog',z:'back'};
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.closest('input,select,textarea'))return;
+  if(e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;
+  if(e.key==='p'||e.key==='P'){e.preventDefault();setClean(!document.body.classList.contains('clean'));return}
+  const k=/^[0-9]$/.test(e.key)?e.key:KB[e.key];if(!k)return;e.preventDefault();if(timer)stopPlay();press(k)});
+$('#clr').onclick=clearLog;
+$('#reset').onclick=()=>{stopPlay();resetAll();st.on=true;render()};
+/* automatisk skalering: kalkulatoren krymper til den får plass, men blir aldri større enn Største størrelse-glidebryteren */
+function fit(){
+  const c=$('#calc'),w=$('.wrap'),cs=getComputedStyle(w),b=document.body.classList;
+  c.style.setProperty('--z',1);
+  const r=c.getBoundingClientRect();if(!r.width)return;
+  const px=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),py=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),gap=parseFloat(cs.columnGap)||0;
+  let aw=w.clientWidth-px;
+  if(!b.contains('clean')&&innerWidth>900)aw-=gap+(b.contains('rec')?300:340);
+  const ah=innerHeight-py;
+  const z=Math.max(0.3,Math.min(+$('#zoom').value,aw/r.width,ah/r.height));
+  c.style.setProperty('--z',z.toFixed(3));
+}
+let fitRaf;const refit=()=>{cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fit)};
+addEventListener('resize',refit);
+if(window.visualViewport)visualViewport.addEventListener('resize',refit);
+new MutationObserver(refit).observe(document.body,{attributes:true,attributeFilter:['class']});
+try{document.fonts.ready.then(refit)}catch(x){}
+$('#zoom').oninput=refit;
+$('#rng').onchange=e=>$('#calc').classList.toggle('ring',e.target.checked);
+$('#ex').innerHTML+=EX.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');
+$('#playEx').onclick=()=>{const v=$('#ex').value;if(v==='')return;play(EX[+v][1],null)};
+$('#replay').onclick=()=>{if(!seq.length)return;play(seq.slice(),start)};
+$('#stop').onclick=stopPlay;
+$('#recBtn').onclick=()=>document.body.classList.add('rec');
+const setClean=on=>{document.body.classList.toggle('clean',on);try{localStorage.setItem('fx82clean',on?'1':'')}catch(x){}};
+$('#cleanBtn').onclick=()=>setClean(true);$('#showPanel').onclick=()=>setClean(false);
+try{if(localStorage.getItem('fx82clean'))setClean(true)}catch(x){}
+$('#exitRec').onclick=()=>document.body.classList.remove('rec');
+try{const z=localStorage.getItem('fx82z');if(z){$('#zoom').value=z}$('#zoom').addEventListener('change',e=>{try{localStorage.setItem('fx82z',e.target.value)}catch(x){}})}catch(x){}
+fit();
+window.__emu={press,st,resetAll,lcd:()=>$('#lcd').innerText};
+}
+
+/* Installerbar app / virker uten nett (bare når siden ligger på GitHub Pages e.l., ikke som lokal fil) */
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
+    .then(reg=>document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})}))
+    .catch(()=>{}));
+  let harK=!!navigator.serviceWorker.controller,lastet=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!harK){harK=true;return}if(lastet)return;lastet=true;location.reload()});
+}
+</script>
+</body>
+</html>

@@ -52,7 +52,6 @@ label{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
 input[type=range]{accent-color:var(--acc);width:150px}
 select{font:15px Geist,system-ui,sans-serif;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
-.prog{margin-top:10px;flex-wrap:wrap}.prog select{flex:1;min-width:12em}
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .cat{font:500 14px Geist,system-ui,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .cat[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -242,7 +241,6 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
 
     <div class="card hideRec">
       <div class="hd"><h2>Ferdige demonstrasjoner</h2><button class="b" id="stop" disabled>Stopp</button></div>
-      <label class="prog">Utdanningsprogram <select id="prog"></select></label>
       <div class="cats" id="cats" role="tablist" aria-label="Tema"></div>
       <div class="dl" id="dl"></div>
     </div>
@@ -937,55 +935,18 @@ const EX=[ // [navn, taster, gruppe, forklaring]
   ['Renters rente',D('ok 2 5 0 0 0 mul 1 dot 0 3 5 pow 1 0 right exe'),'Prosent og vekst','25 000 · 1,035¹⁰'],
   ['Finne vekstfaktoren',D('ok shift sqrt 5 right frac 5 2 0 down 4 0 0 right right exe sub 1 exe'),'Prosent og vekst','Fra 400 til 520 på 5 år'],
   ['Verdifall i tabell',D('right right ok func ok 3 0 0 0 0 0 mul 0 dot 8 5 pow x right exe tools ok ac 1 exe ac 5 exe ac 1 exe right down down down down'),'Prosent og vekst','300 000 · 0,85ˣ, x = 1–5'],
-  /* --- Kap. 5 Geometri (BA): lengde og areal --- */
-  ['Omkrets av rektangel',D('ok 2 mul 4 0 add 2 mul 2 5 exe'),'5.1–5.2 Lengde og areal','40 cm × 25 cm'],
-  ['Omkrets av halvsirkel',D('ok frac shift 7 mul 8 down 2 right add 8 exe shift exe'),'5.1–5.2 Lengde og areal','Radius 4,0 cm: π · 8 / 2 + 8'],
-  ['Areal av trekant',D('ok frac 5 dot 0 mul 3 dot 0 down 2 right exe shift exe'),'5.1–5.2 Lengde og areal','g = 5,0 cm, h = 3,0 cm'],
-  ['Areal av trapes',D('ok frac lp 8 add 5 rp down 2 right mul 3 exe shift exe'),'5.1–5.2 Lengde og areal','a = 8 m, b = 5 m, h = 3 m'],
-  ['Areal av sirkel',D('ok frac 1 2 down 2 right exe shift 7 mul 6 sq exe shift exe'),'5.1–5.2 Lengde og areal','Rundkjøring med diameter 12 m'],
-  /* --- Pytagoras --- */
-  ['Finne hypotenusen',D('ok sqrt 9 sq add 1 2 sq right exe'),'5.3 Pytagoras','Kateter 9 cm og 12 cm'],
-  ['Finne en katet',D('ok sqrt 5 0 sq sub 2 5 sq right exe shift exe'),'5.3 Pytagoras','Hypotenus 50 cm, katet 25 cm'],
-  ['Sjekke om vinkelen er rett',D('ok sqrt 6 0 sq add 8 0 sq right exe'),'5.3 Pytagoras','60–80–100: blir diagonalen 100 cm?'],
-  ['Stige mot vegg',D('ok sqrt 3 sq sub 1 dot 5 sq right exe shift exe'),'5.3 Pytagoras','3,0 m stige, 1,5 m fra veggen'],
-  ['Svaret blir et rotuttrykk',D('ok sqrt 5 sq add 8 sq right exe shift exe'),'5.3 Pytagoras','√89 – trykk ≈ for desimaltall'],
-  /* --- Volum og overflate --- */
-  ['Betong til garasjegulv',D('ok 5 dot 8 mul 4 dot 2 mul 0 dot 1 exe shift exe'),'5.4 Overflate og volum','5,8 m × 4,2 m × 0,10 m'],
-  ['Prisme: volum og overflate',D('ok 4 mul 3 mul 6 exe 2 mul lp 4 mul 3 add 3 mul 6 add 4 mul 6 rp exe'),'5.4 Overflate og volum','4 cm × 3 cm × 6 cm'],
-  ['Sylinder i liter',D('ok shift 7 mul 2 sq mul 7 exe shift exe'),'5.4 Overflate og volum','r = 2 dm, h = 7 dm (1 dm³ = 1 L)'],
-  ['Volum av kjegle',D('ok frac shift 7 mul 5 sq mul 8 down 3 right exe shift exe'),'5.4 Overflate og volum','r = 5,0 cm, h = 8,0 cm'],
-  ['Volum av kule',D('ok frac 4 mul shift 7 mul 1 1 pow 3 right down 3 right exe shift exe'),'5.4 Overflate og volum','Fotball med r = 11 cm'],
-  ['Overflate av kule',D('ok 4 mul shift 7 mul 1 1 sq exe shift exe'),'5.4 Overflate og volum','Fotball med r = 11 cm'],
-  /* --- Vinkler --- */
-  ['Ukjent vinkel i trekant',D('ok 1 8 0 sub 5 0 sub 6 0 exe'),'5.5 Vinkler','Vinkelsum 180°: 50° og 60° kjent'],
-  ['Ukjent vinkel i firkant',D('ok 3 6 0 sub 1 0 0 sub 1 2 0 sub 8 0 exe'),'5.5 Vinkler','Vinkelsum 360°'],
-  ['Takvinkel',D('ok frac 1 8 0 sub 1 1 0 down 2 right exe'),'5.5 Vinkler','Vinkelen i mønet er 110°'],
-  ['Vinkelsum i mangekant',D('ok lp 5 sub 2 rp mul 1 8 0 exe'),'5.5 Vinkler','Femkant: (n − 2) · 180°'],
-  ['Vinkel i regulær mangekant',D('ok frac lp 8 sub 2 rp mul 1 8 0 down 8 right exe'),'5.5 Vinkler','Åttekant (parkettgulv)'],
-  /* --- 5.6 Forhold og målestokk --- */
-  ['Fra tegning til virkelighet',D('ok 2 0 mul 4 0 exe div 1 0 0 exe'),'5.6 Forhold og målestokk','Eks. 16: 20 cm i 1 : 40, svar i meter'],
-  ['Fra virkelighet til tegning',D('ok 7 0 0 div 5 0 exe 6 0 0 div 5 0 exe'),'5.6 Forhold og målestokk','Eks. 17: garasje 7 m × 6 m i 1 : 50'],
-  ['Målestokk på kart',D('ok 3 dot 4 mul 5 0 0 0 0 exe div 1 0 0 0 0 0 exe shift exe'),'5.6 Forhold og målestokk','3,4 cm på kart 1 : 50 000, svar i km'],
-  ['Blandingsforhold: saft',D('ok frac 3 down 1 add 5 right exe shift exe mul 5 exe shift exe'),'5.6 Forhold og målestokk','Eks. 18: 3 L saft i forholdet 1 : 5'],
-  ['Blandingsforhold: brød',D('ok frac 2 dot 5 down 3 add 2 right exe shift exe mul 3 exe shift exe'),'5.6 Forhold og målestokk','2,5 L mel i forholdet 3 : 2'],
-  /* --- 5.7–5.8 Trigonometri: finne lengder --- */
-  ['Sjekk at vinkelmålet er grader',D('ok settings ok down ok ok'),'5.7–5.8 Trigonometri: lengder','Angle Unit → Degree (D i displayet)'],
-  ['Forholdet og sin 65°',D('ok frac 2 5 dot 7 3 down 2 8 dot 3 9 right exe shift exe sin 6 5 rp exe'),'5.7–5.8 Trigonometri: lengder','Eks. 19: 25,73 / 28,39 og sin 65°'],
-  ['Takstol: Pytagoras og sin 36°',D('ok sqrt 3 dot 5 sq add 2 dot 5 sq right exe shift exe sin 3 6 rp exe'),'5.7–5.8 Trigonometri: lengder','Eks. 20: √(3,5² + 2,5²) og sin 36°'],
-  ['Hosliggende katet med cos',D('ok 8 dot 0 mul cos 3 1 rp exe'),'5.7–5.8 Trigonometri: lengder','8,0 · cos 31°'],
-  ['Motstående katet med sin',D('ok 1 4 dot 7 mul sin 4 9 rp exe'),'5.7–5.8 Trigonometri: lengder','Eks. 21: 14,7 · sin 49°'],
-  ['Lengden av skråtaket',D('ok frac 2 0 0 0 down sin 1 6 rp right exe'),'5.7–5.8 Trigonometri: lengder','Eks. 22: 2000 mm / sin 16°'],
-  ['Høyden på taket med tan',D('ok 3 dot 0 mul tan 3 7 rp exe'),'5.7–5.8 Trigonometri: lengder','Eks. 23: 3,0 · tan 37°'],
-  ['Stige mot vegg',D('ok 2 dot 0 mul sin 6 3 rp exe'),'5.7–5.8 Trigonometri: lengder','Oppg. 5.52: 2,0 m stige, 63° mot bakken'],
-  /* --- 5.9–5.10 Trigonometri: finne vinkler og areal --- */
-  ['Fra forholdstall til vinkel',D('ok shift sin 0 dot 7 5 5 rp exe'),'5.9–5.10 Trigonometri: vinkler og areal','sin⁻¹(0,755) ≈ 49°'],
-  ['Finne vinkel med cos⁻¹',D('ok shift cos frac 3 dot 0 down 3 dot 6 right rp exe'),'5.9–5.10 Trigonometri: vinkler og areal','Eks. 24: cos v = 3,0 / 3,6'],
-  ['Finne vinkel med sin⁻¹',D('ok shift sin frac 2 dot 9 down 3 dot 5 right rp exe'),'5.9–5.10 Trigonometri: vinkler og areal','Eks. 25: sin v = 2,9 / 3,5'],
-  ['Finne vinkel med tan⁻¹',D('ok shift tan frac 1 5 down 9 right rp exe'),'5.9–5.10 Trigonometri: vinkler og areal','Eks. 26: tomta, tan D = 15 / 9'],
-  ['Takvinkel på garasjen',D('ok shift tan frac 2 dot 5 down 3 dot 5 right rp exe'),'5.9–5.10 Trigonometri: vinkler og areal','7,0 m bred, takhøyde 2,5 m'],
-  ['Arealsetningen',D('ok frac 1 down 2 right mul 5 dot 6 mul 3 dot 8 mul sin 2 8 rp exe'),'5.9–5.10 Trigonometri: vinkler og areal','Eks. 27: ½ · 5,6 · 3,8 · sin 28°'],
-  ['Areal av endevegg på hytte',D('ok frac 1 down 2 right mul 7 dot 5 mul 5 dot 4 3 mul sin 2 0 rp exe'),'5.9–5.10 Trigonometri: vinkler og areal','Eks. 28: 7,5 m og 5,43 m, 20°'],
-  ['Svaret blir √3/2?',D('ok sin 6 0 rp exe shift exe'),'5.9–5.10 Trigonometri: vinkler og areal','sin 60°: trykk ≈ for desimaltall'],
+  /* --- Geometri og trigonometri: tasteferdigheter uten figur --- */
+  ['Regne med π',D('ok shift 7 mul 6 sq exe shift exe'),'Geometri og trigonometri','π · 6², eksakt svar og så ≈'],
+  ['Rot av en sum',D('ok sqrt 9 sq add 1 2 sq right exe'),'Geometri og trigonometri','√(9² + 12²) – alt under rottegnet'],
+  ['Svaret blir et rotuttrykk',D('ok sqrt 5 sq add 8 sq right exe shift exe'),'Geometri og trigonometri','√89 – trykk ≈ for desimaltall'],
+  ['Sjekk at vinkelmålet er grader',D('ok settings ok down ok ok'),'Geometri og trigonometri','Angle Unit → Degree (D i displayet)'],
+  ['sin, cos og tan av en vinkel',D('ok sin 6 5 rp exe cos 6 5 rp exe tan 6 5 rp exe'),'Geometri og trigonometri','sin 65°, cos 65° og tan 65°'],
+  ['Gange med sin',D('ok 1 4 dot 7 mul sin 4 9 rp exe'),'Geometri og trigonometri','14,7 · sin 49°'],
+  ['Dele på sin',D('ok frac 2 0 0 0 down sin 1 6 rp right exe'),'Geometri og trigonometri','2000 / sin 16° med brøkstrek'],
+  ['Vinkel fra et forholdstall',D('ok shift sin 0 dot 7 5 5 rp exe'),'Geometri og trigonometri','sin⁻¹(0,755)'],
+  ['Vinkel fra en brøk',D('ok shift tan frac 2 dot 5 down 3 dot 5 right rp exe'),'Geometri og trigonometri','tan⁻¹(2,5 / 3,5) – brøken inni parentesen'],
+  ['Vinkel i grader og minutter',D('ok shift tan 0 dot 7 5 rp exe format down down down down down ok'),'Geometri og trigonometri','tan⁻¹(0,75) med FORMAT → Sexagesimal'],
+  ['Svaret blir √3/2?',D('ok sin 6 0 rp exe shift exe'),'Geometri og trigonometri','sin 60°: trykk ≈ for desimaltall'],
   /* --- Statistikk og funksjoner --- */
   ['Gjennomsnitt, median, kvartiler',D('right ok ok 4 exe 7 exe 5 exe 9 exe 5 exe 6 exe tools ok down down down down down down down down down'),'Statistikk og funksjoner','1-Variable'],
   ['Standardavvik',D('right ok ok 1 2 exe 1 5 exe 9 exe 1 8 exe 1 1 exe tools ok down down down down'),'Statistikk og funksjoner','σx og sx'],
@@ -1025,24 +986,12 @@ addEventListener('pageshow',refit);addEventListener('orientationchange',()=>setT
 try{document.fonts.ready.then(refit)}catch(x){}
 $('#zoom').oninput=refit;
 $('#rng').onchange=e=>$('#calc').classList.toggle('ring',e.target.checked);
-/* Utdanningsprogram: hvert program får egne kapittelgrupper i tillegg til de felles gruppene.
-   Legg til et nytt program ved å gi gruppene et navn og føre dem opp her. */
-const PROGS=[
-  {id:'felles',navn:'Alle programmer (felles)',grupper:[]},
-  {id:'ba',navn:'Bygg- og anleggsteknikk (BA)',grupper:['5.1–5.2 Lengde og areal','5.3 Pytagoras','5.4 Overflate og volum','5.5 Vinkler','5.6 Forhold og målestokk','5.7–5.8 Trigonometri: lengder','5.9–5.10 Trigonometri: vinkler og areal']}];
-const ALLE=[...new Set(EX.map(x=>x[2]))],SPES=new Set(PROGS.flatMap(p=>p.grupper));
-const FELLES=ALLE.filter(g=>!SPES.has(g));
-let pSel='felles',gSel=null;
-try{const v=localStorage.getItem('fx82prog');if(PROGS.some(p=>p.id===v))pSel=v;gSel=localStorage.getItem('fx82grp')}catch(x){}
-const grupper=()=>{const p=PROGS.find(p=>p.id===pSel);return[FELLES[0],...p.grupper,...FELLES.slice(1)]};
-$('#prog').innerHTML=PROGS.map(p=>`<option value="${p.id}">${p.navn}</option>`).join('');$('#prog').value=pSel;
+const GR=[...new Set(EX.map(x=>x[2]))];let gSel=GR[0];try{const g=localStorage.getItem('fx82grp');if(GR.includes(g))gSel=g}catch(x){}
 function demoList(){
-  const G=grupper();if(!G.includes(gSel))gSel=G[0];
-  $('#cats').innerHTML=G.map(g=>`<button class="cat" role="tab" aria-selected="${g===gSel}">${g}</button>`).join('');
+  $('#cats').innerHTML=GR.map(g=>`<button class="cat" role="tab" aria-selected="${g===gSel}">${g}</button>`).join('');
   $('#dl').innerHTML=EX.map((x,i)=>x[2]===gSel?`<button class="dr" data-i="${i}"><b>${x[0]}</b><small>${x[3]}</small><i aria-hidden="true">▶</i></button>`:'').join('');
 }
 demoList();
-$('#prog').onchange=e=>{pSel=e.target.value;gSel=null;try{localStorage.setItem('fx82prog',pSel)}catch(x){}demoList()};
 $('#cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;gSel=b.textContent;try{localStorage.setItem('fx82grp',gSel)}catch(x){}demoList()};
 /* Start avspillingen først når kalkulatoren er synlig på skjermen (ruller dit først på mobil) */
 let waitObs=null;

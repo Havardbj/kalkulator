@@ -67,6 +67,8 @@ details table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
 details td{padding:4px 6px;border-bottom:1px solid var(--line)}
 details td:first-child{white-space:nowrap;font-weight:600;width:7em}
 details ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+/* bunnlinje i panelet */
+.foot{display:grid;gap:8px;justify-items:start}.foot .empty{font-size:13px}
 kbd{font:600 13px Geist,system-ui,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg)}
 .rec .side>*:not(.logc),.rec .hideRec{display:none}
 .clean .side,.clean #exitRec{display:none!important}
@@ -203,7 +205,7 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
   <section class="stage">
     <div class="calc ring" id="calc">
       <div id="toast"></div>
-      <button class="b" id="showPanel" title="Vis panelet igjen (tast p)">Vis panel</button>
+      <button class="b" id="showPanel" title="Vis videoene (tast p)">▶ Videoer</button>
       <div class="brand"><b>CASINO</b><small>fx-82CW</small></div>
       <div class="bez"><div class="lcd" id="lcd"></div><div class="cw">CLASSWIZ</div></div>
       <div class="ctl" id="ctl"></div>
@@ -213,74 +215,26 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
 
   <aside class="side">
     <div>
-      <h1>fx-82CW i nettleseren</h1>
-      <p class="lede">Trykk på tastene med musa eller bruk tastaturet. Hvert tastetrykk vises i loggen og over kalkulatoren, slik at elevene ser nøyaktig hva du gjør i videoen.</p>
-      <button class="big" id="cleanBtn">Vis bare kalkulatoren</button>
-      <p class="hint">Skjuler alt på høyre side. Få det tilbake med <kbd>p</kbd> eller knappen nede i hjørnet.</p>
-    </div>
-
-    <div class="card logc">
-      <div class="hd"><h2>Tastetrykk</h2>
-        <div class="row" style="margin:0"><button class="b hideRec" id="replay">Spill av loggen</button><button class="b" id="clr">Tøm</button></div></div>
-      <div class="chips" id="log"><p class="empty">Tastetrykkene dukker opp her. Ny linje etter hver EXE og AC.</p></div>
+      <h1>Lær kalkulatoren</h1>
+      <p class="lede">Velg et tema og trykk på en video. Kalkulatoren viser tastetrykkene ett for ett. Etterpå kan du prøve selv.</p>
+      <button class="big" id="cleanBtn">← Tilbake til kalkulatoren</button>
     </div>
 
     <div class="card">
-      <h2>Til opptak</h2>
-      <div class="row">
-        <label><input type="checkbox" id="tst" checked> Vis siste tast over kalkulatoren</label>
-        <label><input type="checkbox" id="rng" checked> Marker tasten som trykkes</label>
-      </div>
-      <div class="row">
-        <label title="Kalkulatoren krymper automatisk hvis vinduet er for lite">Største størrelse <input type="range" id="zoom" min="0.7" max="1.8" step="0.05" value="1"></label>
-        <label>Avspillingsfart <select id="spd"><option value="1800">Rolig</option><option value="1250" selected>Normal</option><option value="750">Rask</option></select></label>
-      </div>
-      <div class="row">
-        <button class="b" id="recBtn">Opptaksmodus</button>
-        <button class="b" id="reset">Nullstill kalkulatoren</button>
-      </div>
-    </div>
-
-    <div class="card hideRec">
-      <div class="hd"><h2>Ferdige demonstrasjoner</h2><button class="b" id="stop" disabled>Stopp</button></div>
+      <div class="hd"><h2>Videoer</h2>
+        <div class="row" style="margin:0"><label>Fart <select id="spd"><option value="1800">Rolig</option><option value="1250" selected>Normal</option><option value="750">Rask</option></select></label><button class="b" id="stop" disabled>Stopp</button></div></div>
       <div class="cats" id="cats" role="tablist" aria-label="Tema"></div>
       <div class="dl" id="dl"></div>
     </div>
 
-    <details class="card">
-      <summary>Tastatursnarveier</summary>
-      <table>
-        <tr><td><kbd>0</kbd>–<kbd>9</kbd> <kbd>.</kbd></td><td>Tall og komma (<kbd>,</kbd> virker også)</td></tr>
-        <tr><td><kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd></td><td>Regneartene</td></tr>
-        <tr><td><kbd>Enter</kbd></td><td>EXE</td></tr>
-        <tr><td><kbd>⌫</kbd> / <kbd>Esc</kbd></td><td>DEL / AC</td></tr>
-        <tr><td>Piltaster</td><td>Markør og menyer, <kbd>o</kbd> er OK</td></tr>
-        <tr><td><kbd>s</kbd></td><td>SHIFT</td></tr>
-        <tr><td><kbd>b</kbd> <kbd>r</kbd> <kbd>^</kbd> <kbd>q</kbd></td><td>Brøk, √, potens, x²</td></tr>
-        <tr><td><kbd>l</kbd> <kbd>e</kbd> <kbd>x</kbd></td><td>log■□, ×10<sup>x</sup>, variabelen x</td></tr>
-        <tr><td><kbd>a</kbd> <kbd>f</kbd></td><td>Ans, FORMAT</td></tr>
-        <tr><td><kbd>h</kbd> <kbd>i</kbd> <kbd>z</kbd></td><td>HOME, SETTINGS, tilbake</td></tr>
-        <tr><td><kbd>v</kbd> <kbd>c</kbd> <kbd>t</kbd></td><td>VARIABLE, CATALOG, TOOLS</td></tr>
-        <tr><td><kbd>p</kbd></td><td>Skjul / vis panelet (bare kalkulator)</td></tr>
-      </table>
-    </details>
+    <div class="card logc">
+      <div class="hd"><h2>Tastene som ble trykket</h2><button class="b" id="replay">Spill av igjen</button></div>
+      <div class="chips" id="log"><p class="empty">Her ser du hvilke taster som blir trykket, i riktig rekkefølge.</p></div>
+    </div>
 
-    <details class="card">
-      <summary>Hva emulatoren kan</summary>
-      <ul>
-        <li><b>Calculate</b> med matematisk visning: brøk, blandet tall, potens, kvadratrot og n-te rot, log, ln, sin/cos/tan og inverse, ×10<sup>x</sup>, Ans og historikk med ▲▼.</li>
-        <li>Eksakte svar som på ekte kalkulator: brøk, rotuttrykk (√72 = 6√2) og π-svar. <b>FORMAT</b> gir desimal, uekte brøk, blandet tall, primtallsfaktorer og grader/minutter/sekunder. SHIFT + EXE (≈) gir desimalsvar.</li>
-        <li><b>VARIABLE</b> (lagre og hente A–F, x, y, z), <b>FUNCTION</b> (f(x) og g(x)) og <b>CATALOG</b> med %, !, nPr, nCr, Abs, Rnd, Int, GCD, LCM og tilfeldige tall.</li>
-        <li><b>Statistics</b> med 1-Variable (gjennomsnitt, sum, standardavvik, median, kvartiler, min og maks) og 2-Variable (x- og y-kolonne, Σxy og lineær regresjon a, b, r).</li>
-        <li><b>Table</b> som på kalkulatoren: kolonnene x, f(x) og g(x). Funksjonene defineres med FUNCTION, og x-verdier skrives rett inn eller fylles ut med TOOLS → Table Range.</li>
-        <li><b>Math Box</b>: Dice Roll og Coin Toss med antall terninger/mynter, forsøk og Same Result, og en frekvenstabell med relativ frekvens.</li>
-        <li><b>SETTINGS</b> med samme menyer som kalkulatoren: Calc Settings (Input/Output med Math- og Line-visning, Angle Unit, Number Format, Fraction Result, Decimal Mark, Digit Separator), System Settings (Contrast, Auto Power Off, MultiLine Font, QR Code) og Reset.</li>
-      </ul>
-      <p class="empty" style="margin-top:8px">Dette er en etterligning laget for undervisning, ikke Casios egen programvare. QR-koder og noen sjeldne menyvalg er ikke med, og små detaljer i menyene kan avvike fra den ekte kalkulatoren.</p>
-    </details>
+    <div class="foot"><button class="b" id="reset">Nullstill kalkulatoren</button><p class="empty">Etterligning av Casio fx-82CW laget for undervisning. Ikke Casios egen programvare, og små detaljer kan avvike.</p></div>
   </aside>
 </main>
-<button class="b" id="exitRec">Avslutt opptaksmodus</button>
 
 <script>
 {
@@ -878,7 +832,7 @@ function logKey(id,sk){
   logEl.scrollTop=logEl.scrollHeight;
 }
 let tT;
-function toast(id,sk,hold){if(!$('#tst').checked)return;const t=$('#toast');t.textContent=id==='shift'?'SHIFT – velg en blå funksjon':sk?`SHIFT + ${lf(id)} = ${LS[sk]}`:lf(id);t.classList.add('on');clearTimeout(tT);if(!hold)tT=setTimeout(()=>t.classList.remove('on'),1300)}
+function toast(id,sk,hold){const t=$('#toast');t.textContent=id==='shift'?'SHIFT – velg en blå funksjon':sk?`SHIFT + ${lf(id)} = ${LS[sk]}`:lf(id);t.classList.add('on');clearTimeout(tT);if(!hold)tT=setTimeout(()=>t.classList.remove('on'),1300)}
 function flash(id){document.querySelectorAll(`[data-k="${id}"]`).forEach(b=>{b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),230)})}
 
 function press(id){
@@ -968,7 +922,6 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   if(e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;
   if(e.key==='p'||e.key==='P'){e.preventDefault();setClean(!document.body.classList.contains('clean'));return}
   const k=/^[0-9]$/.test(e.key)?e.key:KB[e.key];if(!k)return;e.preventDefault();if(timer)stopPlay();press(k)});
-$('#clr').onclick=clearLog;
 $('#reset').onclick=()=>{stopPlay();resetAll();st.on=true;render()};
 /* automatisk skalering: kalkulatoren krymper til den får plass, men blir aldri større enn Største størrelse-glidebryteren */
 function fit(){
@@ -979,7 +932,7 @@ function fit(){
   let aw=w.clientWidth-px;
   if(!b.contains('clean')&&innerWidth>900)aw-=gap+(b.contains('rec')?300:340);
   const ah=(b.contains('clean')?w.clientHeight:(window.visualViewport?visualViewport.height:innerHeight))-py;
-  const z=Math.max(0.3,Math.min(+$('#zoom').value,aw/r.width,0.98*ah/r.height));
+  const z=Math.max(0.3,Math.min(1.6,aw/r.width,0.98*ah/r.height));
   c.style.setProperty('--z',z.toFixed(3));
 }
 let fitRaf;const refit=()=>{cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fit)};
@@ -989,8 +942,6 @@ new MutationObserver(refit).observe(document.body,{attributes:true,attributeFilt
 if(window.ResizeObserver)new ResizeObserver(refit).observe($('.wrap'));
 addEventListener('pageshow',refit);addEventListener('orientationchange',()=>setTimeout(refit,300));
 try{document.fonts.ready.then(refit)}catch(x){}
-$('#zoom').oninput=refit;
-$('#rng').onchange=e=>$('#calc').classList.toggle('ring',e.target.checked);
 const GR=[...new Set(EX.map(x=>x[2]))];let gSel=GR[0];try{const g=localStorage.getItem('fx82grp');if(GR.includes(g))gSel=g}catch(x){}
 function demoList(){
   $('#cats').innerHTML=GR.map(g=>`<button class="cat" role="tab" aria-selected="${g===gSel}">${g}</button>`).join('');
@@ -1012,13 +963,10 @@ function whenVisible(fn){
 $('#dl').onclick=e=>{const b=e.target.closest('.dr');if(!b)return;stopPlay();document.querySelectorAll('.dr.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const keys=EX[+b.dataset.i][1];whenVisible(()=>{if(b.classList.contains('on'))play(keys,null);b.classList.add('on')})};
 $('#replay').onclick=()=>{if(!seq.length)return;play(seq.slice(),start)};
 $('#stop').onclick=stopPlay;
-$('#recBtn').onclick=()=>document.body.classList.add('rec');
 const setClean=on=>document.body.classList.toggle('clean',on);
-$('#cleanBtn').onclick=()=>setClean(true);$('#showPanel').onclick=()=>setClean(false);
+$('#cleanBtn').onclick=()=>setClean(true);$('#showPanel').onclick=()=>{setClean(false);if(innerWidth<=900)setTimeout(()=>$('.side').scrollIntoView({behavior:'smooth'}),60)};
 /* Åpner alltid med bare kalkulatoren */
 setClean(true);try{localStorage.removeItem('fx82clean')}catch(x){}
-$('#exitRec').onclick=()=>document.body.classList.remove('rec');
-try{const z=localStorage.getItem('fx82z');if(z){$('#zoom').value=z}$('#zoom').addEventListener('change',e=>{try{localStorage.setItem('fx82z',e.target.value)}catch(x){}})}catch(x){}
 /* Hold skjermen våken mens kalkulatoren er i bruk. Slipper etter like lang tid uten tastetrykk
    som «Auto Power Off» i System Settings (10 eller 60 min), som på den ekte kalkulatoren. */
 let wl=null,wlT=null,wlSist=Date.now();

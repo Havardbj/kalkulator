@@ -1008,9 +1008,10 @@ $('#dl').onclick=e=>{const b=e.target.closest('.dr');if(!b)return;stopPlay();doc
 $('#replay').onclick=()=>{if(!seq.length)return;play(seq.slice(),start)};
 $('#stop').onclick=stopPlay;
 $('#recBtn').onclick=()=>document.body.classList.add('rec');
-const setClean=on=>{document.body.classList.toggle('clean',on);try{localStorage.setItem('fx82clean',on?'1':'')}catch(x){}};
+const setClean=on=>{document.body.classList.toggle('clean',on);try{localStorage.setItem('fx82clean',on?'1':'0')}catch(x){}};
 $('#cleanBtn').onclick=()=>setClean(true);$('#showPanel').onclick=()=>setClean(false);
-try{if(localStorage.getItem('fx82clean'))setClean(true)}catch(x){}
+/* Standard: bare kalkulatoren. Panelet vises bare hvis brukeren har valgt det sist. */
+{let v=null;try{v=localStorage.getItem('fx82clean')}catch(x){}document.body.classList.toggle('clean',v!=='0')}
 $('#exitRec').onclick=()=>document.body.classList.remove('rec');
 try{const z=localStorage.getItem('fx82z');if(z){$('#zoom').value=z}$('#zoom').addEventListener('change',e=>{try{localStorage.setItem('fx82z',e.target.value)}catch(x){}})}catch(x){}
 fit();

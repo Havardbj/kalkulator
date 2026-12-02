@@ -3,7 +3,7 @@
   "short_name": "fx-82CW",
   "description": "Emulator av Casio fx-82CW (ClassWiz) for undervisning og instruksjonsvideoer.",
   "lang": "nb",
-  "id": "./",
+  "id": "/kalkulator/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

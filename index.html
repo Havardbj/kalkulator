@@ -759,6 +759,11 @@ function settingsMenu(){const m=Menu([
   subm('System Settings',sysSettings),
   subm('Reset',resetMenu),
   {label:'Get Started',sub:1,act:()=>pushMsg('Get Started er ikke<br>med i emulatoren')}]);m.o.settings=true;return m}
+/* Innstillingene huskes i nettleseren på denne enheten (localStorage) */
+const SETK=['angle','io','nf','fr','dm','ds','ct','apo','font','qr'];
+const setJSON=()=>JSON.stringify(SETK.map(k=>st[k]));
+function saveSet(){try{localStorage.setItem('fx82set',JSON.stringify(Object.fromEntries(SETK.map(k=>[k,st[k]]))))}catch(x){}}
+function loadSet(){try{const o=JSON.parse(localStorage.getItem('fx82set')||'null');if(!o)return;for(const k of SETK)if(k in o)st[k]=k==='nf'?{...o.nf}:o[k]}catch(x){}}
 function resetSetup(){Object.assign(st,{angle:'D',io:'math',nf:{t:'norm',n:1},fr:'d/c',dm:'.',ds:false,ct:7,apo:10,font:'n',qr:11})}
 
 function resetAll(){
@@ -836,6 +841,10 @@ function toast(id,sk,hold){const t=$('#toast');t.textContent=id==='shift'?'SHIFT
 function flash(id){document.querySelectorAll(`[data-k="${id}"]`).forEach(b=>{b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),230)})}
 
 function press(id){
+  const before=setJSON();
+  try{press0(id)}finally{if(!timer&&setJSON()!==before)saveSet()}
+}
+function press0(id){
   flash(id);
   if(id==='shift'){logKey(id);if(st.on)st.shift=!st.shift;if(st.shift)toast(id,null,true);else $('#toast').classList.remove('on');render();return}
   let k=id,sk=null;
@@ -914,7 +923,7 @@ const EX=[ // [navn, taster, gruppe, forklaring]
   ['Funksjonsverdi',D('ok func down down ok 0 dot 5 x sq sub 2 x add 3 exe func ok 6 rp exe'),'Statistikk og funksjoner','f(6) for 0,5x² − 2x + 3']];
 
 /* ================= oppkobling ================= */
-build();resetAll();render();
+build();resetAll();loadSet();render();
 $('#calc').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b)return;e.preventDefault();if(timer)stopPlay();press(b.dataset.k)});
 $('#calc').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.k){e.preventDefault();press(e.target.dataset.k)}});
 const KB={'.':'dot',',':'dot','+':'add','-':'sub','*':'mul','/':'div',':':'div','(':'lp',')':'rp',Enter:'exe','=':'exe',Backspace:'del',Escape:'ac',Delete:'ac',ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',PageUp:'pgup',PageDown:'pgdn',s:'shift',S:'shift',h:'home',b:'frac',r:'sqrt','^':'pow',q:'sq',l:'logb',a:'ans',f:'format',v:'var',o:'ok',e:'e10',x:'x',i:'settings',t:'tools',c:'catalog',z:'back'};
@@ -922,7 +931,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   if(e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;
   if(e.key==='p'||e.key==='P'){e.preventDefault();setClean(!document.body.classList.contains('clean'));return}
   const k=/^[0-9]$/.test(e.key)?e.key:KB[e.key];if(!k)return;e.preventDefault();if(timer)stopPlay();press(k)});
-$('#reset').onclick=()=>{stopPlay();resetAll();st.on=true;render()};
+$('#reset').onclick=()=>{stopPlay();resetAll();saveSet();st.on=true;render()};
 /* automatisk skalering: kalkulatoren krymper til den får plass, men blir aldri større enn Største størrelse-glidebryteren */
 function fit(){
   const c=$('#calc'),w=$('.wrap'),cs=getComputedStyle(w),b=document.body.classList;

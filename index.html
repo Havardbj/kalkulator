@@ -407,7 +407,7 @@ function callF(nm,x){const d=st.funcs[nm];if(!d||!d.length)throw SYN();return ev
 const FN={
   'sin(':[1,x=>trig('sin',x)],'cos(':[1,x=>trig('cos',x)],'tan(':[1,x=>trig('tan',x)],
   'asin(':[1,x=>atrig('asin',x)],'acos(':[1,x=>atrig('acos',x)],'atan(':[1,x=>atrig('atan',x)],
-  'log(':[1,x=>logb(Q(10),x)],'ln(':[1,x=>logb(Math.E,x)],
+  'log(':[-1,(...a)=>{if(a.length===1)return logb(Q(10),a[0]);if(a.length===2)return logb(a[0],a[1]);throw SYN()}],'ln(':[1,x=>logb(Math.E,x)],
   'Abs(':[1,x=>fl(x)<0?neg(x):x],
   'Int(':[1,x=>(!isN(x)&&x.t==='q')?Q(x.n/x.d):chk(Math.trunc(fl(x)))],
   'Rnd(':[1,rnd],'GCD(':[2,(a,b)=>gcdV(a,b,false)],'LCM(':[2,(a,b)=>gcdV(a,b,true)],
@@ -451,6 +451,8 @@ class Parser{
       case 'ŷ':this.i++;a=esPred(a);break;
       case 'x̂':case 'x̂1':this.i++;a=esInvP(a,1);break;
       case 'x̂2':this.i++;a=esInvP(a,2);break;
+      case 'ᴰ':case 'ʳ':case 'ᵍ':{this.i++;const u=t.v==='ᴰ'?'D':t.v==='ʳ'?'R':'G';if(u!==st.angle){const deg=u==='D'?fl(a):u==='R'?fl(a)*180/Math.PI:fl(a)*0.9;
+        a=st.angle==='D'?niceF(deg):st.angle==='G'?niceF(deg/0.9):chk(deg*Math.PI/180)}break}
       case '⁻¹':this.i++;a=inv(a);break;
       case '!':this.i++;a=fact(a);break;
       case '%':this.i++;a=div(a,Q(100));break;
@@ -468,6 +470,7 @@ class Parser{
       case 'root':return rootV(this.slot(s[0]),this.slot(s[1]));
       case 'logb':return logb(this.slot(s[0]),this.slot(s[1]));
       case 'e10':return powV(Q(10),this.slot(s[0]));
+      case 'absT':{const x=this.slot(s[0]);return fl(x)<0?neg(x):x}
       default:throw SYN()}}
     const v=t.v;
     switch(v){
@@ -480,14 +483,14 @@ class Parser{
     }
     if(VALL.includes(v))return st.vars[v];
     if(STATT.has(v))return statVal(v);
-    if(FN[v]){const[ar,fn]=FN[v];const a=this.args();if(a.length!==ar)throw SYN();return fn(...a)}
+    if(FN[v]){const[ar,fn]=FN[v];const a=this.args();if(ar>0&&a.length!==ar)throw SYN();return fn(...a)}
     throw SYN();
   }
 }
 
 /* ================= visning av tall ================= */
 const MI='−';
-const LIN=()=>st.io.startsWith('line');
+const LIN=()=>st.io.startsWith('line')||(st.model==='es'&&typeof ESSTAT!=='undefined'&&st.stack[0]===ESSTAT);
 function nfmt(s){let sg='';if(s[0]==='-'||s[0]===MI){sg=MI;s=s.slice(1)}let[a,b]=s.split('.');
   if(st.ds&&a.length>3)a=a.replace(/\B(?=(\d{3})+(?!\d))/g,st.dm===','?' ':',');return sg+a+(b!==undefined?st.dm+b:'')}
 const ng2=s=>s.replace(/-/g,MI);
@@ -532,7 +535,7 @@ function valH(v,fmt){
     case'imp':case'mix':{const q=(!isN(v)&&v.t==='q')?v:approxQ(f);return(q&&!isN(q)&&qHTML(q,fmt==='mix'))||fmtDec(f)}
     case'pf':return pfH(v)??exactH(v);
     case'dms':return dmsH(f);
-    case'eng':{if(f===0)return'0';const e=Math.floor(Math.floor(Math.log10(Math.abs(f)))/3)*3;return nfmt(String(Number((f/10**e).toPrecision(10))))+(e?'×10<sup>'+ng2(String(e))+'</sup>':'')}
+    case'eng':{const e=CALC.engE??(f===0?0:Math.floor(Math.floor(Math.log10(Math.abs(f)))/3)*3);return nfmt(String(Number((f/10**e).toPrecision(10))))+'×10<sup>'+ng2(String(e))+'</sup>'}
   }
   return st.io==='dec'||st.io==='linedec'?fmtDec(f):exactH(v);
 }
@@ -542,7 +545,7 @@ function shortN(v){if(v==='ERROR')return'ERROR';const f=fl(v);if(f===0)return'0'
 const newEd=(root=[])=>({root,cur:{arr:root,i:root.length}});
 const clone=a=>a.map(it=>it.s?{t:it.t,s:it.s.map(clone)}:{v:it.v});
 const TOK={'0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',dot:'.',add:'+',sub:'-',mul:'×',div:'÷',lp:'(',rp:')',comma:',',neg:'neg',pi:'π',econst:'e',ans:'Ans',sin:'sin(',cos:'cos(',tan:'tan(',asin:'asin(',acos:'acos(',atan:'atan(',log:'log(',ln:'ln(',sq:'²',inv:'⁻¹',dms:'°',x:'x',cube:'³','fact!':'!',abs:'Abs(',pct:'%',nPr:'P',nCr:'C',rnd:'Rnd(',ran:'Ran#',ranint:'RanInt#(',vA:'A',vB:'B',vC:'C',vD:'D',vE:'E',vF:'F',vX:'x',vY:'y',vM:'M',sinh:'sinh(',cosh:'cosh(',tanh:'tanh(',asinh:'asinh(',acosh:'acosh(',atanh:'atanh('};
-const TPL={frac:2,mixed:3,sqrt:1,root:2,pow:1,logb:2,e10:1};
+const TPL={frac:2,mixed:3,sqrt:1,root:2,pow:1,logb:2,e10:1,absT:1};
 const editable=k=>k in TOK||k in TPL||k==='cbrt'||k==='pow10'||k==='epow';
 function parentOf(arr,target){for(let i=0;i<arr.length;i++){const it=arr[i];if(!it.s)continue;for(let j=0;j<it.s.length;j++){if(it.s[j]===target)return{node:it,slot:j,arr,idx:i};const r=parentOf(it.s[j],target);if(r)return r}}return null}
 function ins(ed,it){ed.cur.arr.splice(ed.cur.i,0,it);ed.cur.i++}
@@ -578,13 +581,13 @@ function editKey(ed,k){
   switch(k){case'left':mvL(ed);return true;case'right':mvR(ed);return true;case'del':del(ed);return true;case'up':case'down':return mvUD(ed,k)}
   return false;
 }
-const DISP={'-':'−','neg':'<span class="ng">−</span>','asin(':'sin<sup>−1</sup>(','acos(':'cos<sup>−1</sup>(','atan(':'tan<sup>−1</sup>(','²':'<sup>2</sup>','⁻¹':'<sup>−1</sup>','x':'<i>x</i>','y':'<i>y</i>','z':'<i>z</i>','e':'<i>e</i>','P':'<b>P</b>','C':'<b>C</b>','³':'<sup>3</sup>','asinh(':'sinh<sup>−1</sup>(','acosh(':'cosh<sup>−1</sup>(','atanh(':'tanh<sup>−1</sup>('};
+const DISP={'-':'−','neg':'<span class="ng">−</span>','asin(':'sin<sup>−1</sup>(','acos(':'cos<sup>−1</sup>(','atan(':'tan<sup>−1</sup>(','²':'<sup>2</sup>','⁻¹':'<sup>−1</sup>','x':'<i>x</i>','y':'<i>y</i>','z':'<i>z</i>','e':'<i>e</i>','P':'<b>P</b>','C':'<b>C</b>','ᴰ':'°','ʳ':'<sup>r</sup>','ᵍ':'<sup>g</sup>','³':'<sup>3</sup>','asinh(':'sinh<sup>−1</sup>(','acosh(':'cosh<sup>−1</sup>(','atanh(':'tanh<sup>−1</sup>('};
 const CUR='<span class="cu"></span>';
 function rArr(arr,ed,slot){const c=ed&&ed.cur.arr===arr?ed.cur.i:-1;let h='';
   arr.forEach((it,j)=>{if(j===c)h+=CUR;h+=rItem(it,ed)});if(c===arr.length)h+=CUR;
   if(slot&&!arr.length&&!LIN())h=`<span class="bx">${h}</span>`;return h}
-function rItem(it,ed){if(!it.s){if(it.v==='.')return st.dm;if(it.v[0]==='→'){const n=it.v.slice(1);return'→'+(n==='x'?'X':n==='y'?'Y':n)}if(st.model==='es'&&(it.v==='x'||it.v==='y'))return it.v.toUpperCase();if(STL[it.v]&&STATT.has(it.v)||/^[x̂ŷ]/.test(it.v)&&STL[it.v])return STL[it.v];if(it.v===','&&st.dm===',')return';';return DISP[it.v]??it.v}const s=it.s.map(a=>rArr(a,ed,true));
-  if(LIN())switch(it.t){case'frac':return s[0]+'⌟'+s[1];case'mixed':return s[0]+'⌟'+s[1]+'⌟'+s[2];case'sqrt':return'√('+s[0]+')';case'root':return'('+s[0]+')<sup><i>x</i></sup>√('+s[1]+')';case'pow':return'^('+s[0]+')';case'e10':return'×10^('+s[0]+')';case'logb':return'log('+s[0]+','+s[1]+')'}
+function rItem(it,ed){if(!it.s){if(it.v==='.')return st.model==='es'?'.':st.dm;if(it.v[0]==='→'){const n=it.v.slice(1);return'→'+(n==='x'?'X':n==='y'?'Y':n)}if(st.model==='es'&&(it.v==='x'||it.v==='y'))return it.v.toUpperCase();if(STL[it.v]&&STATT.has(it.v)||/^[x̂ŷ]/.test(it.v)&&STL[it.v])return STL[it.v];if(it.v===','&&st.dm===',')return';';return DISP[it.v]??it.v}const s=it.s.map(a=>rArr(a,ed,true));
+  if(LIN())switch(it.t){case'frac':return s[0]+'⌟'+s[1];case'mixed':return s[0]+'⌟'+s[1]+'⌟'+s[2];case'sqrt':return'√('+s[0]+')';case'root':return'('+s[0]+')<sup><i>x</i></sup>√('+s[1]+')';case'pow':return'^('+s[0]+')';case'e10':return'×10^('+s[0]+')';case'logb':return'log('+s[0]+','+s[1]+')';case'absT':return'Abs('+s[0]+')'}
   switch(it.t){
     case'frac':return frH(s[0],s[1]);
     case'mixed':return s[0]+frH(s[1],s[2]);
@@ -592,7 +595,8 @@ function rItem(it,ed){if(!it.s){if(it.v==='.')return st.dm;if(it.v[0]==='→'){c
     case'root':return`<span class="ix">${s[0]}</span>`+sqH(s[1]);
     case'pow':return`<span class="ex">${s[0]}</span>`;
     case'e10':return`×10<span class="ex">${s[0]}</span>`;
-    case'logb':return`log<span class="lsb">${s[0]}</span>(${s[1]})`}}
+    case'logb':return`log<span class="lsb">${s[0]}</span>(${s[1]})`;
+    case'absT':return`|${s[0]}|`}}
 
 /* ================= tilstand og skjermer ================= */
 const st={model:'cw',alpha:false,hyp:false,sto:false,rcl:false,freq:false,tblg:false,statf:[],on:true,shift:false,angle:'D',io:'math',nf:{t:'norm',n:1},fr:'d/c',dm:'.',ds:false,ct:7,apo:10,font:'n',qr:11,ans:Z,vars:{},funcs:{f:null,g:null},hist:[],stat:[],tbl:null,stack:[]};
@@ -663,7 +667,7 @@ const CALC={ed:newEd(),show:false,hi:-1,fmt:'std',err:null,
     if(k==='up'&&st.hist.length&&!this.ed.root.length){this.show=true;this.hi=st.hist.length-1;this.fmt='std'}
   },
   exe(fmt){const r=this.ed.root;if(!r.length)return false;
-    try{const v=evalArr(r);st.ans=v;st.hist.push({expr:clone(r),v});if(st.hist.length>30)st.hist.shift();this.hi=st.hist.length-1;this.show=true;this.fmt=fmt||'std';return true}
+    try{const v=evalArr(r);st.ans=v;st.hist.push({expr:clone(r),v});if(st.hist.length>30)st.hist.shift();this.hi=st.hist.length-1;this.show=true;this.fmt=fmt||(st.model==='es'&&r.some(t=>t.v==='°')?'dms':'std');this.engE=undefined;return true}
     catch(e){if(!(e instanceof CErr))console.error(e);this.err=e instanceof CErr?e.cm:'Math ERROR';return false}},
   storeVal(){if(this.show)return st.hist[this.hi].v;if(this.ed.root.length&&this.exe())return st.hist[this.hi].v;return this.err?undefined:st.ans},
   insert(it){popMenus();if(this.err)return;if(this.show){this.ed=newEd(['%','!','P','C','ŷ','x̂','x̂1','x̂2'].includes(it.v)?[{v:'Ans'}]:[]);this.show=false}ins(this.ed,it)},
@@ -902,8 +906,8 @@ function DigitAsk(t,list,fn){return{menu:true,key(k){if(/^[0-9]$/.test(k)&&list.
 function EsAsk(t,done,fn){return{menu:true,ok:false,key(k){if(this.ok){popMenus();return}if(k==='exe'){fn();if(top()!==this)st.stack.push(this);this.ok=true}else if(k==='ac')popMenus();else if(k==='back')popScr()},
   html(){return this.ok?`<div class="nmt">${done}</div><div class="nmt">Press [AC] Key</div>`:`<div class="nmt">${t}</div><div class="nmt">[=] :Yes<br>[AC]:Cancel</div>`}}}
 function esModeMenu(){return NumMenu([
-  {label:'COMP',act:()=>{st.stack=[CALC];Object.assign(CALC,{ed:newEd(),show:false,err:null})}},
-  {label:'STAT',act:()=>{st.stack=[ESSTAT];ESSTAT.ph='edit';pushMenu(esTypeMenu())}},
+  {label:'COMP',act:()=>{st.stack=[CALC];st.hist=[];Object.assign(CALC,{ed:newEd(),show:false,err:null})}},
+  {label:'STAT',act:()=>{st.stack=[ESSTAT];st.hist=[];ESSTAT.ph='edit';ESSTAT.fresh=true;pushMenu(esTypeMenu())}},
   {label:'TABLE',act:()=>{st.stack=[ESTABLE];ESTABLE.enter()}}],{box:true})}
 const ESTYPES=[['1v','1-VAR'],['lin','A+BX'],['quad','_+CX<sup>2</sup>'],['log','ln X'],['exp','<i>e</i>^X'],['abx','A•B^X'],['pow','A•X^B'],['inv','1/X']];
 function esTypeMenu(){return NumMenu(ESTYPES.map(([t,l])=>({label:l,act:()=>{ESSTAT.setType(t);popMenus();st.stack=[ESSTAT]}})))}
@@ -916,8 +920,7 @@ function esSetup(){const set=(f)=>()=>{f();popMenus()};
     {label:'Sci',act:()=>pushMenu(DigitAsk('Sci 0~9?',[0,1,2,3,4,5,6,7,8,9],n=>st.nf={t:'sci',n}))},
     {label:'Norm',act:()=>pushMenu(DigitAsk('Norm 1~2?',[1,2],n=>st.nf={t:'norm',n}))},
     {label:'ab/c',act:set(()=>st.fr='ab/c')},{label:'d/c',act:set(()=>st.fr='d/c')},
-    {label:'STAT',act:()=>pushMenu(NumMenu([{label:'ON',act:set(()=>st.freq=true)},{label:'OFF',act:set(()=>st.freq=false)}],{title:'Frequency?'}))},
-    {label:'TABLE',act:()=>pushMenu(NumMenu([{label:'f(x)',act:set(()=>st.tblg=false)},{label:'f(x),g(x)',act:set(()=>st.tblg=true)}]))},
+    {label:'STAT',act:()=>pushMenu(NumMenu([{label:'ON',act:set(()=>{if(!st.freq){st.stat=[];st.staty=[];st.statf=[]}st.freq=true})},{label:'OFF',act:set(()=>{if(st.freq){st.stat=[];st.staty=[];st.statf=[]}st.freq=false})}],{title:'Frequency?'}))},
     {label:'Disp',act:()=>pushMenu(NumMenu([{label:'Dot',act:set(()=>st.dm='.')},{label:'Comma',act:set(()=>st.dm=',')}]))},
     {label:'◀CONT▶',act:()=>st.stack.push(ContrastScr())}]);
   m.o.setup=true;return m}
@@ -927,8 +930,9 @@ function esClr(){return NumMenu([
   {label:'All',act:()=>st.stack.push(EsAsk('Reset All?','Reset All',()=>{resetAll()}))}],{title:'Clear?'})}
 
 /* ---- ES STAT: dataredigering, og SHIFT 1-menyen setter inn x̄, σx osv. i regnelinja ---- */
-const STATT=new Set(['n','x̄','ȳ','σx','sx','σy','sy','Σx','Σx²','Σy','Σy²','Σxy','minX','maxX','minY','maxY','rA','rB','rC','rr']);
-const STL={'Σx²':'Σ<i>x</i><sup>2</sup>','Σx':'Σ<i>x</i>','Σy²':'Σ<i>y</i><sup>2</sup>','Σy':'Σ<i>y</i>','Σxy':'Σ<i>xy</i>','n':'<i>n</i>','x̄':'<span class="ov"><i>x</i></span>','ȳ':'<span class="ov"><i>y</i></span>','σx':'σ<i>x</i>','sx':'s<i>x</i>','σy':'σ<i>y</i>','sy':'s<i>y</i>','minX':'minX','maxX':'maxX','minY':'minY','maxY':'maxY','rA':'A','rB':'B','rC':'C','rr':'<i>r</i>','x̂':'<i>x̂</i>','ŷ':'<i>ŷ</i>','x̂1':'<i>x̂</i><sub>1</sub>','x̂2':'<i>x̂</i><sub>2</sub>'};
+const STATT=new Set(['Σx³','Σx²y','Σx⁴','n','x̄','ȳ','σx','sx','σy','sy','Σx','Σx²','Σy','Σy²','Σxy','minX','maxX','minY','maxY','rA','rB','rC','rr']);
+STATT.forEach(t=>STARTS.add(t));
+const STL={'Σx³':'Σ<i>x</i><sup>3</sup>','Σx²y':'Σ<i>x</i><sup>2</sup><i>y</i>','Σx⁴':'Σ<i>x</i><sup>4</sup>','Σx²':'Σ<i>x</i><sup>2</sup>','Σx':'Σ<i>x</i>','Σy²':'Σ<i>y</i><sup>2</sup>','Σy':'Σ<i>y</i>','Σxy':'Σ<i>xy</i>','n':'<i>n</i>','x̄':'<span class="ov"><i>x</i></span>','ȳ':'<span class="ov"><i>y</i></span>','σx':'σ<i>x</i>','sx':'s<i>x</i>','σy':'σ<i>y</i>','sy':'s<i>y</i>','minX':'minX','maxX':'maxX','minY':'minY','maxY':'maxY','rA':'A','rB':'B','rC':'C','rr':'<i>r</i>','x̂':'<i>x̂</i>','ŷ':'<i>ŷ</i>','x̂1':'<i>x̂</i><sub>1</sub>','x̂2':'<i>x̂</i><sub>2</sub>'};
 function esData(){const two=ESSTAT.type!=='1v',r=[];
   for(let i=0;i<st.stat.length;i++){const x=st.stat[i];if(x==null)continue;let y=null;if(two){if(st.staty[i]==null)continue;y=fl(st.staty[i])}
     const f=st.freq?(st.statf[i]==null?1:fl(st.statf[i])):1;if(f<0)throw MATH();if(f>0)r.push([fl(x),y,f])}
@@ -960,7 +964,7 @@ function statVal(t){const d=esData(),n=d.reduce((a,r)=>a+r[2],0);if(!n)throw MAT
   const S=g=>d.reduce((a,r)=>a+g(r)*r[2],0),mx=S(r=>r[0])/n,my=ESSTAT.type!=='1v'?S(r=>r[1])/n:0;
   const vx=S(r=>(r[0]-mx)**2),vy=ESSTAT.type!=='1v'?S(r=>(r[1]-my)**2):0;
   let v;switch(t){
-    case'n':v=n;break;case'Σx':v=S(r=>r[0]);break;case'Σx²':v=S(r=>r[0]**2);break;case'Σy':v=S(r=>r[1]);break;case'Σy²':v=S(r=>r[1]**2);break;case'Σxy':v=S(r=>r[0]*r[1]);break;
+    case'n':v=n;break;case'Σx':v=S(r=>r[0]);break;case'Σx²':v=S(r=>r[0]**2);break;case'Σy':v=S(r=>r[1]);break;case'Σy²':v=S(r=>r[1]**2);break;case'Σxy':v=S(r=>r[0]*r[1]);break;case'Σx³':v=S(r=>r[0]**3);break;case'Σx²y':v=S(r=>r[0]**2*r[1]);break;case'Σx⁴':v=S(r=>r[0]**4);break;
     case'x̄':v=mx;break;case'ȳ':v=my;break;case'σx':v=Math.sqrt(vx/n);break;case'σy':v=Math.sqrt(vy/n);break;
     case'sx':if(n<=1)throw MATH();v=Math.sqrt(vx/(n-1));break;case'sy':if(n<=1)throw MATH();v=Math.sqrt(vy/(n-1));break;
     case'minX':v=Math.min(...d.map(r=>r[0]));break;case'maxX':v=Math.max(...d.map(r=>r[0]));break;case'minY':v=Math.min(...d.map(r=>r[1]));break;case'maxY':v=Math.max(...d.map(r=>r[1]));break;
@@ -971,12 +975,13 @@ const ESSTAT={type:'1v',ph:'edit',ed:newEd(),sel:0,col:0,err:null,
   two(){return this.type!=='1v'},
   cols(){const c=[['X',st.stat]];if(this.two())c.push(['Y',st.staty]);if(st.freq)c.push(['FREQ',st.statf]);return c},
   nrows(){return Math.max(0,...this.cols().map(c=>c[1].length))},
-  setType(t){this.type=t;st.stat=[];st.staty=[];st.statf=[];this.sel=0;this.col=0;this.ph='edit';this.ed=newEd();this.err=null},
+  setType(t){if((t==='1v')!==(this.type==='1v')||this.fresh!==false){st.stat=[];st.staty=[];st.statf=[];this.sel=0;this.col=0}this.fresh=false;this.type=t;this.ph='edit';this.ed=newEd();this.err=null},
   statMenu(){const two=this.two(),q=this.type==='quad',it=[
     {label:'Type',act:()=>{popMenus();pushMenu(esTypeMenu())}},
-    {label:'Data',act:()=>{popMenus();this.ph='edit';this.ed=newEd()}},
-    {label:'Sum',act:()=>pushMenu(esIns(two?['Σx²','Σx','Σy²','Σy','Σxy']:['Σx²','Σx']))},
-    {label:'Var',act:()=>pushMenu(esIns(two?['n','x̄','σx','sx','ȳ','σy','sy']:['n','x̄','σx','sx']))}];
+    {label:'Data',act:()=>{popMenus();this.ph='edit';this.ed=newEd()}}];
+    if(this.ph==='edit')it.push({label:'Edit',act:()=>pushMenu(NumMenu([{label:'Ins',act:()=>{popMenus();for(const[,c]of this.cols())if(this.sel<c.length)c.splice(this.sel,0,null)}},{label:'Del-A',act:()=>{popMenus();st.stat=[];st.staty=[];st.statf=[];this.sel=0}}]))});
+    it.push({label:'Sum',act:()=>pushMenu(esIns(two?['Σx²','Σx','Σy²','Σy','Σxy','Σx³','Σx²y','Σx⁴']:['Σx²','Σx']))},
+    {label:'Var',act:()=>pushMenu(esIns(two?['n','x̄','σx','sx','ȳ','σy','sy']:['n','x̄','σx','sx']))});
     if(two)it.push({label:'Reg',act:()=>pushMenu(esIns(q?['rA','rB','rC','x̂1','x̂2','ŷ']:['rA','rB','rr','x̂','ŷ']))});
     it.push({label:'MinMax',act:()=>pushMenu(esIns(two?['minX','maxX','minY','maxY']:['minX','maxX']))});
     return NumMenu(it)},
@@ -987,7 +992,7 @@ const ESSTAT={type:'1v',ph:'edit',ed:newEd(),sel:0,col:0,err:null,
     if(k==='exe'){if(!typing)return;try{const v=evalArr(this.ed.root),[nm,c]=cols[this.col];c[this.sel]=v;
         for(const[,cc]of cols)for(let i=0;i<cc.length;i++)if(cc[i]===undefined)cc[i]=null;
         if(nm!=='FREQ'&&st.freq&&st.statf[this.sel]==null)st.statf[this.sel]=ONE;
-        this.sel=Math.min(this.sel+1,this.nrows(),39);this.ed=newEd()}catch(e){this.err=e instanceof CErr?e.cm:'Math ERROR'}return}
+        this.sel=Math.min(this.sel+1,this.nrows(),(cols.length===1?80:cols.length===2?40:26)-1);this.ed=newEd()}catch(e){this.err=e instanceof CErr?e.cm:'Math ERROR'}return}
     if(k==='ac'){if(typing){this.ed=newEd();return}this.ph='calc';Object.assign(CALC,{ed:newEd(),show:false,err:null});return}
     if(!typing){
       if(k==='up'||k==='down'){this.sel=Math.max(0,Math.min(n,this.sel+(k==='up'?-1:1)));return}
@@ -1023,7 +1028,7 @@ const ESTABLE={ph:'f',ed:newEd(),ri:0,fresh:false,sel:0,col:0,rows:[],err:null,
     if(k==='up')this.sel=Math.max(0,this.sel-1);else if(k==='down')this.sel=Math.min(n-1,this.sel+1);
     else if(k==='left')this.col=Math.max(0,this.col-1);else if(k==='right')this.col=Math.min(g?2:1,this.col+1)},
   build(){try{const[a,b,c]=['start','end','step'].map(nm=>evalArr(st.tbl[nm]));const fa=fl(a),fb=fl(b),fc=fl(c);
-      if(fc<=0||fb<fa)throw new CErr('Range ERROR');const cnt=Math.floor((fb-fa)/fc+1e-9)+1;if(cnt>(st.tblg?20:30))throw new CErr('Range ERROR');
+      if(fc<=0||fb<fa)throw new CErr('Range ERROR');const cnt=Math.floor((fb-fa)/fc+1e-9)+1;if(cnt>30)throw new CErr('Insufficient MEM');
       this.rows=[];let x=a;for(let i=0;i<cnt;i++){const r={x};for(const nm of['f','g'])if(st.funcs[nm]&&(nm==='f'||st.tblg)){try{r[nm]=evalArr(st.funcs[nm],{x})}catch(e){r[nm]='ERROR'}}this.rows.push(r);x=add(x,c)}
       this.ph='tbl';this.sel=0;this.col=0}catch(e){this.err=e instanceof CErr?e.cm:'Math ERROR'}},
   html(){if(this.err)return errH(this.err);
@@ -1037,7 +1042,7 @@ const ESTABLE={ph:'f',ed:newEd(),ri:0,fresh:false,sel:0,col:0,rows:[],err:null,
 
 /* ---- ES-tastene: [id, tekst på tasten, SHIFT (gul), ALPHA (rød)] og hva de gjør ---- */
 const ESA={ // p = vanlig, s = SHIFT, a = ALPHA
-  mode:{p:'mode',s:'setup'},invk:{p:'inv',s:'fact!'},abs:{p:'abs'},cube:{p:'cube',a:'colon'},
+  mode:{p:'mode',s:'setup'},invk:{p:'inv',s:'fact!'},abs:{p:'absT'},exe:{p:'exe',s:'approx'},cube:{p:'cube',a:'colon'},
   frac:{p:'frac',s:'mixed'},sqrt:{p:'sqrt',s:'cbrt'},sq:{p:'sq'},pow:{p:'pow',s:'root'},logk:{p:'log',s:'pow10'},lnk:{p:'ln',s:'epow'},
   negk:{p:'neg',a:'vA'},dmsk:{p:'dms',s:'pfact',a:'vB'},hyp:{p:'hyp',a:'vC'},sin:{p:'sin',s:'asin',a:'vD'},cos:{p:'cos',s:'acos',a:'vE'},tan:{p:'tan',s:'atan',a:'vF'},
   rcl:{p:'rcl',s:'sto'},eng:{p:'eng',s:'engl'},lp:{p:'lp',s:'pct'},rp:{p:'rp',s:'comma',a:'vX'},sd:{p:'sd',s:'abcdc',a:'vY'},mplus:{p:'mplus',s:'mminus',a:'vM'},
@@ -1076,20 +1081,21 @@ function esCalcKey(k){const C=CALC;
   if(!C.show){if(!C.exe())return true;if(k==='sd'){C.fmt='dec';return true}}
   else if(k==='sd'){C.fmt=C.fmt==='dec'?'std':'dec';return true}
   if(k==='abcdc')C.fmt=C.fmt==='mix'?'imp':'mix';
-  if(k==='pfact')C.fmt='pf';
-  if(k==='eng'||k==='engl')C.fmt='eng';
-  if(k==='dms')C.fmt=C.fmt==='dms'?'std':'dms';
+  if(k==='pfact'){const v=st.hist[C.hi].v;if(!isInt(v)||fl(v)<1){C.err='Math ERROR';return true}C.fmt=C.fmt==='pf'?'std':'pf'}
+  if(k==='eng'||k==='engl'){const f=fl(st.hist[C.hi].v);const e0=f===0?0:Math.floor(Math.floor(Math.log10(Math.abs(f)))/3)*3;C.engE=C.fmt==='eng'?C.engE+(k==='eng'?-3:3):e0+(k==='eng'?0:3);C.fmt='eng'}
+  if(k==='dms')C.fmt=C.fmt==='dms'?'dec':'dms';
   return true}
 function esAct(k){const t=top();
   switch(k){
-    case'on':case'ins':case'colon':return;
+    case'on':st.hist=[];Object.assign(CALC,{ed:newEd(),show:false,err:null});if(t.menu||t.msg)popMenus();return;
+    case'ins':case'colon':return;
     case'off':st.on=false;return;
     case'mode':st.stack=[st.stack[0]];pushMenu(esModeMenu());return;
     case'setup':if(!t.o?.setup)pushMenu(esSetup());return;
     case'clr':pushMenu(esClr());return;
-    case'hyp':st.hyp=true;return;
+    case'hyp':pushMenu(NumMenu(['sinh','cosh','tanh','asinh','acosh','atanh'].map(f=>({label:f.startsWith('a')?f.slice(1)+'<sup>−1</sup>':f,act:()=>{popMenus();top().key(f)}}))));return;
     case'pol':case'rec':pushMsg('Pol og Rec er ikke<br>med i emulatoren');return;
-    case'drg':pushMsg('DRG▶ er ikke<br>med i emulatoren');return;
+    case'drg':pushMenu(NumMenu([['°','ᴰ'],['<sup>r</sup>','ʳ'],['<sup>g</sup>','ᵍ']].map(([l,v])=>({label:l,act:()=>{const t=st.stack[0];popMenus();if(t===CALC)CALC.insert({v})}}))));return;
     case'sto':st.sto=true;return;
     case'rcl':st.rcl=true;return;
     case'statmenu':if(st.stack[0]===ESSTAT&&!t.menu&&!t.msg)pushMenu(ESSTAT.statMenu());return}
@@ -1098,7 +1104,7 @@ function esAct(k){const t=top();
 function statusES(){const t=top(),b=(on,s)=>on?`<span>${s}</span>`:'';let s='';
   s+=st.shift?'<b class="iv">S</b>':'';s+=st.alpha?'<b class="iv">A</b>':'';
   s+=b(!isZ(st.vars.M),'M')+b(st.sto,'STO')+b(st.rcl,'RCL')+b(st.stack[0]===ESSTAT,'STAT');
-  s+=`<b class="iv">${st.angle}</b>`+b(st.nf.t==='fix','FIX')+b(st.nf.t==='sci','SCI')+b(st.io==='math'||st.io==='dec','Math');
+  s+=`<b class="iv">${st.angle}</b>`+b(st.nf.t==='fix','FIX')+b(st.nf.t==='sci','SCI')+b((st.io==='math'||st.io==='dec')&&st.stack[0]!==ESSTAT,'Math');
   let r='';const c=t===CALC||(t===ESSTAT&&ESSTAT.ph==='calc');if(c&&CALC.show&&!CALC.err){if(CALC.hi>0)r+='▲';if(CALC.hi<st.hist.length-1)r+='▼'}
   return`<div class="sbar"><div>${s}</div><div>${r}</div></div>`}
 const CWBRAND=$('.brand').innerHTML;
@@ -1246,7 +1252,7 @@ const EXES=[ // samme temaer, tastene på fx-82ES PLUS
   ['Avrunde til to desimaler',D('shift mode 6 2 2 div 3 exe sd'),'Innstillinger','SETUP → Fix 2'],
   ['Slå av avrunding (FIX)',D('2 div 3 exe sd shift mode 8 1 2 div 3 exe sd'),'Innstillinger','Står det FIX i displayet? Velg Norm 1',{nf:{t:'fix',n:2}}],
   ['Svar som blandet tall',D('shift mode down 1 frac 1 1 down 4 right exe'),'Innstillinger','SETUP ▼ → ab/c'],
-  ['Komma som desimaltegn',D('shift mode down 5 2 1 dot 2 5 mul 2 exe sd'),'Innstillinger','SETUP ▼ → Disp → Comma'],
+  ['Komma som desimaltegn',D('shift mode down 4 2 1 dot 2 5 mul 2 exe sd'),'Innstillinger','SETUP ▼ → Disp → Comma'],
   ['Nullstille innstillingene',D('shift 9 1 exe ac'),'Innstillinger','SHIFT 9 (CLR) → Setup'],
   ['Legge sammen brøker',D('frac 3 down 4 right add frac 2 down 5 right exe sd'),'Tall og brøk','3/4 + 2/5, så desimal med S⇔D'],
   ['Brøkdel av en mengde',D('frac 3 down 5 right mul 2 4 0 exe'),'Tall og brøk','3/5 av 240'],

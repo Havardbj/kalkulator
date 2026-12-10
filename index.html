@@ -77,6 +77,8 @@ kbd{font:600 13px Geist,system-ui,sans-serif;border:1px solid var(--line);border
 html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:none}
 #showPanel{position:absolute;right:22px;top:36px;display:none;opacity:.55;transition:opacity .2s;min-height:30px;font-size:12px;padding:0 10px;z-index:2;background:transparent;color:#c3c7ce;border-color:#4a4d53}#showPanel:hover,#showPanel:focus-visible{opacity:1}
 .clean #showPanel{display:block}
+#pickTop{position:absolute;right:112px;top:36px;display:none;opacity:.55;transition:opacity .2s;min-height:30px;font-size:12px;padding:0 10px;z-index:2;background:transparent;color:#c3c7ce;border-color:#4a4d53}#pickTop:hover,#pickTop:focus-visible{opacity:1}
+.clean #pickTop{display:block}.calc.es #pickTop{top:6px;min-height:24px}
 #exitRec{position:fixed;right:12px;bottom:12px;display:none;opacity:.5}.rec #exitRec{display:block}
 .rec .wrap{grid-template-columns:auto minmax(0,460px);justify-content:center;align-items:center;min-height:100vh;min-height:100dvh}
 @media(max-width:900px){.wrap,.rec .wrap{grid-template-columns:minmax(0,1fr)}.side{max-width:none}}
@@ -264,6 +266,7 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
     <div class="calc ring" id="calc">
       <div id="toast"></div>
       <button class="b" id="showPanel" title="Vis videoene (tast p)">▶ Videoer</button>
+      <button class="b" id="pickTop" title="Velg en annen kalkulator">⇄ Bytt</button>
       <div class="brand"><b>CASINO</b><small>fx-82CW</small></div>
       <div class="bez"><div class="lcd" id="lcd"></div><div class="cw">CLASSWIZ</div></div>
       <div class="ctl" id="ctl"></div>
@@ -1354,7 +1357,7 @@ function setModel(m,save){stopPlay();st.model=m;if(save){try{localStorage.setIte
   document.title=m==='es'?'fx-82ES PLUS-emulator':'fx-82CW-emulator';render();refit()}
 function openPick(){let sv=null;try{sv=localStorage.getItem('fx82model')}catch(x){}document.querySelectorAll('.pkb button').forEach(b=>b.classList.toggle('on',!!sv&&b.dataset.m===st.model));$('#pick').hidden=false;const on=$('.pkb button.on');if(on)setTimeout(()=>on.focus(),30)}
 $('#pick').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;$('#pick').hidden=true;setModel(b.dataset.m,true)};
-$('#pickBtn').onclick=openPick;
+$('#pickBtn').onclick=openPick;$('#pickTop').onclick=openPick;
 {let m=null;try{m=localStorage.getItem('fx82model')}catch(x){}if(m==='es'||m==='cw')setModel(m,false);else openPick()}
 /* Åpner alltid med bare kalkulatoren */
 setClean(true);try{localStorage.removeItem('fx82clean')}catch(x){}

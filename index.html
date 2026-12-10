@@ -156,10 +156,13 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
 .calc.es .k.ef .tx,.calc.es .k.en .tx{font-size:1.15em}
 .calc.es .g6{row-gap:2px;padding:0 20px}
 .calc.es .g5{margin-top:6px;padding:0 16px;row-gap:3px}
-.calc.es .esl{align-self:stretch;display:flex;justify-content:space-between;gap:4px;height:15px;padding:0 3px;font-family:'Barlow Condensed','Roboto Condensed','Arial Narrow',sans-serif;font-size:12.5px;font-weight:600;line-height:15px;white-space:nowrap}
+.calc.es .esl{align-self:stretch;display:block;position:relative;height:15px;padding:0 3px;font-family:'Barlow Condensed','Roboto Condensed','Arial Narrow',sans-serif;font-size:12.5px;font-weight:600;line-height:15px;white-space:nowrap}
 .calc.es .g5 .esl{font-size:13.5px;padding:0 6px}
 .calc.es .esl sup,.calc.es .esl sub{font-size:8px}
 .calc.es .y{color:#e9c94a}.calc.es .p{color:#ee5f8d}
+.calc.es .esl .y{position:absolute;left:50%;transform:translateX(-50%)}.calc.es .esl.two .y{left:44%}
+.calc.es .esl .p{position:absolute;right:1px}
+.calc.es .esl.wide .y{left:-4px;transform:none}.calc.es .esl.wide .p{right:-16px}
 .calc.es .kl.esk{color:#e3e6ea;font-size:11.5px}
 .calc.es .esl.sm{font-size:10.5px;padding:0 1px}.calc.es .g5 .esl.sm{font-size:11.5px;padding:0 2px}
 .calc.es{padding-top:34px}.calc.es #showPanel{top:6px;min-height:24px}
@@ -1129,7 +1132,7 @@ function buildES(){
     ['4','4','',''],['5','5','',''],['6','6','',''],['mul','×','nPr',''],['div','÷','nCr',''],
     ['1','1','<span class="br">STAT</span>',''],['2','2','',''],['3','3','',''],['add','+','Pol',''],['sub','−','Rec',''],
     ['0','0','Rnd',''],['dot','•','Ran#','RanInt'],['e10','×10'+'<sup>'+tx('x')+'</sup>','π','<i>e</i>'],['ans','Ans','DRG▸',''],['exe','=','','']];
-  const cell=([id,face,s,a],cls)=>`<div class="cell"><div class="esl${(s+a).replace(/<[^>]+>/g,'').length>6&&a?' sm':''}"><span class="y">${s}</span><span class="p">${a}</span></div><button class="k ${cls}${id==='del'||id==='ac'?' eg':''}" data-k="${id}" aria-label="${lf(id)}"><span>${face}</span></button></div>`;
+  const cell=([id,face,s,a],cls)=>`<div class="cell"><div class="esl${a&&s?' two':''}${id==='dot'?' wide':''}${(s+a).replace(/<[^>]+>/g,'').length>6&&a?' sm':''}"><span class="y">${s}</span><span class="p">${a}</span></div><button class="k ${cls}${id==='del'||id==='ac'?' eg':''}" data-k="${id}" aria-label="${lf(id)}"><span>${face}</span></button></div>`;
   $('#g6').innerHTML=G6.map(r=>cell(r,'ef')).join('');
   $('#g5').innerHTML=G5.map(r=>cell(r,'en')).join('');
 }

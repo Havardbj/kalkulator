@@ -182,7 +182,7 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
 .pk h2{font-size:24px;margin:0 0 6px}
 .pk p{margin:0 0 14px;color:var(--mut);font-size:15px}
 .pkb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pkb button{display:grid;gap:4px;text-align:left;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.pkb button{display:grid;place-items:center;padding:18px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
 .pkb button:hover,.pkb button:focus-visible{border-color:var(--acc)}
 .pkb b{font-size:19px}.pkb small{font-size:13px;color:var(--mut);line-height:1.35}
 .pkb button.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
@@ -293,7 +293,7 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
 <div class="pick" id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickH"><div class="pk">
   <h2 id="pickH">Hvilken kalkulator har du?</h2>
   <p>Velg den som ligner på din. Valget huskes, og du kan bytte senere under «▶ Videoer».</p>
-  <div class="pkb"><button data-m="cw"><b>fx-82CW</b><small>ClassWiz. HOME-tast, menyer med OK og en FORMAT-tast.</small></button><button data-m="es"><b>fx-82ES PLUS</b><small>MODE- og SETUP-tast, ALPHA-tast og grønne DEL/AC.</small></button></div>
+  <div class="pkb"><button data-m="cw"><b>fx-82CW</b></button><button data-m="es"><b>fx-82ES PLUS</b></button></div>
 </div></div>
 
 <script>
@@ -1349,7 +1349,7 @@ function setModel(m,save){stopPlay();st.model=m;if(save){try{localStorage.setIte
   build();resetAll();loadSet();clearLog();demoList();st.on=true;
   $('#footTxt').textContent=`Etterligning av Casio ${m==='es'?'fx-82ES PLUS':'fx-82CW'} laget for undervisning. Ikke Casios egen programvare, og små detaljer kan avvike.`;
   document.title=m==='es'?'fx-82ES PLUS-emulator':'fx-82CW-emulator';render();refit()}
-function openPick(){document.querySelectorAll('.pkb button').forEach(b=>b.classList.toggle('on',b.dataset.m===st.model));$('#pick').hidden=false;const on=$('.pkb button.on');if(on)setTimeout(()=>on.focus(),30)}
+function openPick(){let sv=null;try{sv=localStorage.getItem('fx82model')}catch(x){}document.querySelectorAll('.pkb button').forEach(b=>b.classList.toggle('on',!!sv&&b.dataset.m===st.model));$('#pick').hidden=false;const on=$('.pkb button.on');if(on)setTimeout(()=>on.focus(),30)}
 $('#pick').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;$('#pick').hidden=true;setModel(b.dataset.m,true)};
 $('#pickBtn').onclick=openPick;
 {let m=null;try{m=localStorage.getItem('fx82model')}catch(x){}if(m==='es'||m==='cw')setModel(m,false);else openPick()}

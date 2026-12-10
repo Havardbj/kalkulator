@@ -42,6 +42,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .chip{font:600 15px Geist,system-ui,sans-serif;padding:4px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
 .chip small{font-weight:400;color:var(--mut);margin-left:4px}
 .chip.s{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chip.al{background:#d63a6c;color:#fff;border-color:#d63a6c}
 .chip.n{background:light-dark(#fff,#2a2c30)}
 .chip.new{animation:pop .35s}
 @keyframes pop{from{transform:scale(1.25);border-color:var(--acc)}}
@@ -132,6 +133,60 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
 .pg .k.hit{transform:scale(.9)}
 .cell .k.hit{transform:scale(.9)}
 .ring .k.hit{outline:3px solid var(--acc);outline-offset:3px}
+
+/* ---------- fx-82ES PLUS ---------- */
+.calc.es{padding:22px 0 26px;background:linear-gradient(180deg,#26272a,#1b1c1e)}
+.calc.es .brand{margin:0 24px 12px 26px}
+.calc.es .esb{display:flex;justify-content:space-between;align-items:baseline}
+.calc.es .esb b{font:800 22px/1 Geist,system-ui,sans-serif;letter-spacing:.07em}
+.calc.es .esb span{font:700 13px/1 Geist,system-ui,sans-serif;color:#e3e5e8;letter-spacing:.02em}
+.calc.es .esn{text-align:center;margin-top:12px;position:relative}
+.calc.es .esn i{font:700 italic 15px/1 Geist,system-ui,sans-serif;letter-spacing:.06em;color:#e8eaed}
+.calc.es .esn small{display:block;text-align:right;margin-top:4px;font-size:11px;font-weight:700;color:#e3e5e8}
+.calc.es .bez{margin:0 22px;padding:10px 0;border-radius:10px}
+.calc.es .lcd{height:112px;background:#dde3e2;color:#1a1d22}
+.calc.es .cw{display:none}
+.calc.es .ctl{height:152px;margin-top:14px}
+.calc.es .esdp{position:absolute;left:186px;top:65px;width:96px;height:92px;transform:translate(-50%,-50%);border-radius:46px;background:radial-gradient(ellipse,#1a1b1d 55%,#101112 56%);box-shadow:0 2px 0 #000}
+.calc.es .k.er{width:40px;height:36px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#3b3c40,#161719);box-shadow:0 3px 0 #000,inset 0 0 0 1.5px #44464b}
+.calc.es .k.ep{width:36px;height:28px;border-radius:10px;background:radial-gradient(circle at 50% 30%,#3b3c40,#18191b);box-shadow:0 2px 0 #000,inset 0 0 0 1.5px #44464b;color:#cfd2d6}
+.calc.es .k.ef{width:48px;height:29px;border-radius:9px;background:linear-gradient(#45464a,#26272a);box-shadow:0 3px 0 #000,inset 0 1px 0 #ffffff1c;color:#f1f2f4;font-family:'Barlow Condensed','Roboto Condensed','Arial Narrow',sans-serif;font-size:17px;font-weight:600;font-stretch:condensed}
+.calc.es .k.en{width:56px;height:40px;border-radius:9px;background:linear-gradient(#73767b,#505357);box-shadow:0 3px 0 #000,inset 0 1px 0 #ffffff30;color:#fff;font-family:'Barlow Condensed','Roboto Condensed','Arial Narrow',sans-serif;font-size:27px;font-weight:500;font-stretch:condensed}
+.calc.es .k.en.eg{background:linear-gradient(#a6d655,#7cb32f);font-size:22px;font-weight:600}
+.calc.es .k.ef .tx,.calc.es .k.en .tx{font-size:1.15em}
+.calc.es .g6{row-gap:2px;padding:0 20px}
+.calc.es .g5{margin-top:6px;padding:0 16px;row-gap:3px}
+.calc.es .esl{align-self:stretch;display:flex;justify-content:space-between;gap:4px;height:15px;padding:0 3px;font-family:'Barlow Condensed','Roboto Condensed','Arial Narrow',sans-serif;font-size:12.5px;font-weight:600;line-height:15px;white-space:nowrap}
+.calc.es .g5 .esl{font-size:13.5px;padding:0 6px}
+.calc.es .esl sup,.calc.es .esl sub{font-size:8px}
+.calc.es .y{color:#e9c94a}.calc.es .p{color:#ee5f8d}
+.calc.es .kl.esk{color:#e3e6ea;font-size:11.5px}
+.calc.es .esl.sm{font-size:10.5px;padding:0 1px}.calc.es .g5 .esl.sm{font-size:11.5px;padding:0 2px}
+.calc.es{padding-top:34px}.calc.es #showPanel{top:6px;min-height:24px}
+.calc.es .br::before{content:"⌜"}.calc.es .br::after{content:"⌝"}
+.calc.es .esl .y,.calc.es .esl .p,.calc.es .kl.esk span{transition:color .15s,text-shadow .15s}
+.calc.es.shon .esl .y,.calc.es.shon .kl.esk .y{color:#fff4b8;text-shadow:0 0 6px #e9c94a,0 0 2px #e9c94a}
+.calc.es.alon .esl .p,.calc.es.alon .kl.esk .p{color:#ffd0df;text-shadow:0 0 6px #ee5f8d,0 0 2px #ee5f8d}
+.calc.es.shon .k[data-k=shift],.calc.es.alon .k[data-k=alpha]{box-shadow:0 0 0 3px #e9c94a,0 0 14px 2px #e9c94a}
+.calc.es.alon .k[data-k=alpha]{box-shadow:0 0 0 3px #ee5f8d,0 0 14px 2px #ee5f8d}
+.calc.es .lcd .iv{background:#1a1d22;color:#dde3e2}
+.nm2{display:grid;grid-template-columns:1fr 1fr;line-height:23px;font-size:17px;column-gap:6px}
+.nm2 span{white-space:nowrap;overflow:hidden}
+.nmt{font-size:17px;line-height:23px;white-space:nowrap}
+.nb{display:inline-block;min-width:13px;text-align:center;background:#1a1d22;color:#dde3e2;font-size:12px;line-height:15px;margin-right:5px;vertical-align:1px}
+.se.es3 th,.se.es3 td{height:19px;line-height:19px}
+/* valg av kalkulator */
+.pick{position:fixed;inset:0;z-index:20;background:#0009;display:grid;place-items:center;padding:16px}
+.pick[hidden]{display:none}
+.pk{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;max-width:520px;width:100%;box-shadow:0 20px 60px #0008}
+.pk h2{font-size:24px;margin:0 0 6px}
+.pk p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.pkb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pkb button{display:grid;gap:4px;text-align:left;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.pkb button:hover,.pkb button:focus-visible{border-color:var(--acc)}
+.pkb b{font-size:19px}.pkb small{font-size:13px;color:var(--mut);line-height:1.35}
+.pkb button.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+@media(max-width:480px){.pkb{grid-template-columns:1fr}}
 
 /* ---------- LCD-innhold ---------- */
 .sbar{height:15px;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:600}
@@ -232,9 +287,14 @@ html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:
       <div class="chips" id="log"><p class="empty">Her ser du hvilke taster som blir trykket, i riktig rekkefølge.</p></div>
     </div>
 
-    <div class="foot"><button class="b" id="reset">Nullstill kalkulatoren</button><p class="empty">Etterligning av Casio fx-82CW laget for undervisning. Ikke Casios egen programvare, og små detaljer kan avvike.</p></div>
+    <div class="foot"><div class="row" style="margin:0"><button class="b" id="pickBtn">Bytt kalkulator</button><button class="b" id="reset">Nullstill kalkulatoren</button></div><p class="empty" id="footTxt">Etterligning av Casio fx-82CW laget for undervisning. Ikke Casios egen programvare, og små detaljer kan avvike.</p></div>
   </aside>
 </main>
+<div class="pick" id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickH"><div class="pk">
+  <h2 id="pickH">Hvilken kalkulator har du?</h2>
+  <p>Velg den som ligner på din. Valget huskes, og du kan bytte senere under «▶ Videoer».</p>
+  <div class="pkb"><button data-m="cw"><b>fx-82CW</b><small>ClassWiz. HOME-tast, menyer med OK og en FORMAT-tast.</small></button><button data-m="es"><b>fx-82ES PLUS</b><small>MODE- og SETUP-tast, ALPHA-tast og grønne DEL/AC.</small></button></div>
+</div></div>
 
 <script>
 {
@@ -352,16 +412,19 @@ const FN={
   'Int(':[1,x=>(!isN(x)&&x.t==='q')?Q(x.n/x.d):chk(Math.trunc(fl(x)))],
   'Rnd(':[1,rnd],'GCD(':[2,(a,b)=>gcdV(a,b,false)],'LCM(':[2,(a,b)=>gcdV(a,b,true)],
   'RanInt#(':[2,(a,b)=>{if(!isInt(a)||!isInt(b)||a.n>b.n)throw MATH();const lo=Number(a.n),hi=Number(b.n);return Q(lo+Math.floor(Math.random()*(hi-lo+1)))}],
-  'f(':[1,x=>callF('f',x)],'g(':[1,x=>callF('g',x)]
+  'f(':[1,x=>callF('f',x)],'g(':[1,x=>callF('g',x)],
+  'sinh(':[1,x=>chk(Math.sinh(fl(x)))],'cosh(':[1,x=>chk(Math.cosh(fl(x)))],'tanh(':[1,x=>chk(Math.tanh(fl(x)))],
+  'asinh(':[1,x=>chk(Math.asinh(fl(x)))],'acosh(':[1,x=>chk(Math.acosh(fl(x)))],'atanh(':[1,x=>chk(Math.atanh(fl(x)))]
 };
-const VARS=['A','B','C','D','E','F','x','y','z'];
-const STARTS=new Set(['(','π','e','Ans','Ran#','x','neg',...VARS,...Object.keys(FN)]);
+const VARS=['A','B','C','D','E','F','x','y','z'],VALL=[...VARS,'M'];
+const STARTS=new Set(['(','π','e','Ans','Ran#','x','neg','M',...VARS,...Object.keys(FN),'n','x̄','ȳ','σx','sx','σy','sy','Σx','Σx²','Σy','Σy²','Σxy','minX','maxX','minY','maxY','rA','rB','rC','rr']);
 
 /* ================= parser ================= */
 function lex(arr){
   const out=[];let i=0;
   while(i<arr.length){const it=arr[i];
     if(it.s){out.push({k:'T',n:it});i++;continue}
+    if(it.v[0]==='→'){i++;continue}
     if(/^[0-9.]$/.test(it.v)){let s='';while(i<arr.length&&!arr[i].s&&/^[0-9.]$/.test(arr[i].v)){s+=arr[i].v;i++}
       if(s==='.'||(s.match(/\./g)||[]).length>1)throw SYN();out.push({k:'N',v:decQ(s)});continue}
     out.push({k:'O',v:it.v});i++}
@@ -384,6 +447,10 @@ class Parser{
     if(t.k!=='O')return a;
     switch(t.v){
       case '²':this.i++;a=powV(a,Q(2));break;
+      case '³':this.i++;a=powV(a,Q(3));break;
+      case 'ŷ':this.i++;a=esPred(a);break;
+      case 'x̂':case 'x̂1':this.i++;a=esInvP(a,1);break;
+      case 'x̂2':this.i++;a=esInvP(a,2);break;
       case '⁻¹':this.i++;a=inv(a);break;
       case '!':this.i++;a=fact(a);break;
       case '%':this.i++;a=div(a,Q(100));break;
@@ -411,7 +478,8 @@ class Parser{
       case 'Ran#':return Q(Math.floor(Math.random()*1000),1000);
       case 'x':return'x'in this.env?this.env.x:st.vars.x;
     }
-    if(VARS.includes(v))return st.vars[v];
+    if(VALL.includes(v))return st.vars[v];
+    if(STATT.has(v))return statVal(v);
     if(FN[v]){const[ar,fn]=FN[v];const a=this.args();if(a.length!==ar)throw SYN();return fn(...a)}
     throw SYN();
   }
@@ -464,6 +532,7 @@ function valH(v,fmt){
     case'imp':case'mix':{const q=(!isN(v)&&v.t==='q')?v:approxQ(f);return(q&&!isN(q)&&qHTML(q,fmt==='mix'))||fmtDec(f)}
     case'pf':return pfH(v)??exactH(v);
     case'dms':return dmsH(f);
+    case'eng':{if(f===0)return'0';const e=Math.floor(Math.floor(Math.log10(Math.abs(f)))/3)*3;return nfmt(String(Number((f/10**e).toPrecision(10))))+(e?'×10<sup>'+ng2(String(e))+'</sup>':'')}
   }
   return st.io==='dec'||st.io==='linedec'?fmtDec(f):exactH(v);
 }
@@ -472,9 +541,9 @@ function shortN(v){if(v==='ERROR')return'ERROR';const f=fl(v);if(f===0)return'0'
 /* ================= redigering (naturlig visning) ================= */
 const newEd=(root=[])=>({root,cur:{arr:root,i:root.length}});
 const clone=a=>a.map(it=>it.s?{t:it.t,s:it.s.map(clone)}:{v:it.v});
-const TOK={'0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',dot:'.',add:'+',sub:'-',mul:'×',div:'÷',lp:'(',rp:')',comma:',',neg:'neg',pi:'π',econst:'e',ans:'Ans',sin:'sin(',cos:'cos(',tan:'tan(',asin:'asin(',acos:'acos(',atan:'atan(',log:'log(',ln:'ln(',sq:'²',inv:'⁻¹',dms:'°',x:'x'};
+const TOK={'0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',dot:'.',add:'+',sub:'-',mul:'×',div:'÷',lp:'(',rp:')',comma:',',neg:'neg',pi:'π',econst:'e',ans:'Ans',sin:'sin(',cos:'cos(',tan:'tan(',asin:'asin(',acos:'acos(',atan:'atan(',log:'log(',ln:'ln(',sq:'²',inv:'⁻¹',dms:'°',x:'x',cube:'³','fact!':'!',abs:'Abs(',pct:'%',nPr:'P',nCr:'C',rnd:'Rnd(',ran:'Ran#',ranint:'RanInt#(',vA:'A',vB:'B',vC:'C',vD:'D',vE:'E',vF:'F',vX:'x',vY:'y',vM:'M',sinh:'sinh(',cosh:'cosh(',tanh:'tanh(',asinh:'asinh(',acosh:'acosh(',atanh:'atanh('};
 const TPL={frac:2,mixed:3,sqrt:1,root:2,pow:1,logb:2,e10:1};
-const editable=k=>k in TOK||k in TPL;
+const editable=k=>k in TOK||k in TPL||k==='cbrt'||k==='pow10'||k==='epow';
 function parentOf(arr,target){for(let i=0;i<arr.length;i++){const it=arr[i];if(!it.s)continue;for(let j=0;j<it.s.length;j++){if(it.s[j]===target)return{node:it,slot:j,arr,idx:i};const r=parentOf(it.s[j],target);if(r)return r}}return null}
 function ins(ed,it){ed.cur.arr.splice(ed.cur.i,0,it);ed.cur.i++}
 function mvR(ed){const{arr,i}=ed.cur;
@@ -499,6 +568,8 @@ function del(ed){const{arr,i}=ed.cur;
   let off=0;for(let j=0;j<p.slot;j++)off+=p.node.s[j].length;
   p.arr.splice(p.idx,1,...[].concat(...p.node.s));ed.cur={arr:p.arr,i:p.idx+off}}
 function editKey(ed,k){
+  if(k==='cbrt'){const n={t:'root',s:[[{v:'3'}],[]]};ed.cur.arr.splice(ed.cur.i,0,n);ed.cur={arr:n.s[1],i:0};return true}
+  if(k==='pow10'||k==='epow'){(k==='pow10'?[{v:'1'},{v:'0'}]:[{v:'e'}]).forEach(t=>ins(ed,t));const n={t:'pow',s:[[]]};ed.cur.arr.splice(ed.cur.i,0,n);ed.cur={arr:n.s[0],i:0};return true}
   if(k in TOK){ins(ed,{v:TOK[k]});return true}
   if(k in TPL){const n={t:k,s:Array.from({length:TPL[k]},()=>[])};const{arr,i}=ed.cur;
     if(k==='frac'){let j=i;while(j>0&&!arr[j-1].s&&/^[0-9.]$/.test(arr[j-1].v))j--;
@@ -507,12 +578,12 @@ function editKey(ed,k){
   switch(k){case'left':mvL(ed);return true;case'right':mvR(ed);return true;case'del':del(ed);return true;case'up':case'down':return mvUD(ed,k)}
   return false;
 }
-const DISP={'-':'−','neg':'<span class="ng">−</span>','asin(':'sin<sup>−1</sup>(','acos(':'cos<sup>−1</sup>(','atan(':'tan<sup>−1</sup>(','²':'<sup>2</sup>','⁻¹':'<sup>−1</sup>','x':'<i>x</i>','y':'<i>y</i>','z':'<i>z</i>','e':'<i>e</i>','P':'<b>P</b>','C':'<b>C</b>'};
+const DISP={'-':'−','neg':'<span class="ng">−</span>','asin(':'sin<sup>−1</sup>(','acos(':'cos<sup>−1</sup>(','atan(':'tan<sup>−1</sup>(','²':'<sup>2</sup>','⁻¹':'<sup>−1</sup>','x':'<i>x</i>','y':'<i>y</i>','z':'<i>z</i>','e':'<i>e</i>','P':'<b>P</b>','C':'<b>C</b>','³':'<sup>3</sup>','asinh(':'sinh<sup>−1</sup>(','acosh(':'cosh<sup>−1</sup>(','atanh(':'tanh<sup>−1</sup>('};
 const CUR='<span class="cu"></span>';
 function rArr(arr,ed,slot){const c=ed&&ed.cur.arr===arr?ed.cur.i:-1;let h='';
   arr.forEach((it,j)=>{if(j===c)h+=CUR;h+=rItem(it,ed)});if(c===arr.length)h+=CUR;
   if(slot&&!arr.length&&!LIN())h=`<span class="bx">${h}</span>`;return h}
-function rItem(it,ed){if(!it.s){if(it.v==='.')return st.dm;if(it.v===','&&st.dm===',')return';';return DISP[it.v]??it.v}const s=it.s.map(a=>rArr(a,ed,true));
+function rItem(it,ed){if(!it.s){if(it.v==='.')return st.dm;if(it.v[0]==='→'){const n=it.v.slice(1);return'→'+(n==='x'?'X':n==='y'?'Y':n)}if(st.model==='es'&&(it.v==='x'||it.v==='y'))return it.v.toUpperCase();if(STL[it.v]&&STATT.has(it.v)||/^[x̂ŷ]/.test(it.v)&&STL[it.v])return STL[it.v];if(it.v===','&&st.dm===',')return';';return DISP[it.v]??it.v}const s=it.s.map(a=>rArr(a,ed,true));
   if(LIN())switch(it.t){case'frac':return s[0]+'⌟'+s[1];case'mixed':return s[0]+'⌟'+s[1]+'⌟'+s[2];case'sqrt':return'√('+s[0]+')';case'root':return'('+s[0]+')<sup><i>x</i></sup>√('+s[1]+')';case'pow':return'^('+s[0]+')';case'e10':return'×10^('+s[0]+')';case'logb':return'log('+s[0]+','+s[1]+')'}
   switch(it.t){
     case'frac':return frH(s[0],s[1]);
@@ -524,10 +595,10 @@ function rItem(it,ed){if(!it.s){if(it.v==='.')return st.dm;if(it.v===','&&st.dm=
     case'logb':return`log<span class="lsb">${s[0]}</span>(${s[1]})`}}
 
 /* ================= tilstand og skjermer ================= */
-const st={on:true,shift:false,angle:'D',io:'math',nf:{t:'norm',n:1},fr:'d/c',dm:'.',ds:false,ct:7,apo:10,font:'n',qr:11,ans:Z,vars:{},funcs:{f:null,g:null},hist:[],stat:[],tbl:null,stack:[]};
+const st={model:'cw',alpha:false,hyp:false,sto:false,rcl:false,freq:false,tblg:false,statf:[],on:true,shift:false,angle:'D',io:'math',nf:{t:'norm',n:1},fr:'d/c',dm:'.',ds:false,ct:7,apo:10,font:'n',qr:11,ans:Z,vars:{},funcs:{f:null,g:null},hist:[],stat:[],tbl:null,stack:[]};
 const top=()=>st.stack[st.stack.length-1];
-function popScr(){st.stack.pop();if(!st.stack.length)st.stack.push(HOME)}
-function popMenus(){while(st.stack.length>1&&(top().menu||top().msg))st.stack.pop();if(top().menu||top().msg)st.stack=[HOME]}
+function popScr(){st.stack.pop();if(!st.stack.length)st.stack.push(baseScr())}
+function popMenus(){while(st.stack.length>1&&(top().menu||top().msg))st.stack.pop();if(top().menu||top().msg)st.stack=[baseScr()]}
 const pushMenu=m=>st.stack.push(m);
 function Msg(t){return{msg:true,key(){popScr()},html(){return`<div class="msgb">${t}</div>`}}}
 const pushMsg=t=>st.stack.push(Msg(t));
@@ -565,7 +636,7 @@ function openApp(i){
 }
 
 /* ---- Calculate ---- */
-const OPSTART=new Set(['add','sub','mul','div','sq','inv','pow']);
+const OPSTART=new Set(['add','sub','mul','div','sq','inv','pow','cube','fact!','pct','nPr','nCr']);
 const errH=m=>`<div class="er"><b>${m}</b><div>[AC] :Cancel<br>[◀][▶] :Goto</div></div>`;
 const CALC={ed:newEd(),show:false,hi:-1,fmt:'std',err:null,
   key(k){
@@ -595,7 +666,7 @@ const CALC={ed:newEd(),show:false,hi:-1,fmt:'std',err:null,
     try{const v=evalArr(r);st.ans=v;st.hist.push({expr:clone(r),v});if(st.hist.length>30)st.hist.shift();this.hi=st.hist.length-1;this.show=true;this.fmt=fmt||'std';return true}
     catch(e){if(!(e instanceof CErr))console.error(e);this.err=e instanceof CErr?e.cm:'Math ERROR';return false}},
   storeVal(){if(this.show)return st.hist[this.hi].v;if(this.ed.root.length&&this.exe())return st.hist[this.hi].v;return this.err?undefined:st.ans},
-  insert(it){popMenus();if(this.err)return;if(this.show){this.ed=newEd(['%','!','P','C'].includes(it.v)?[{v:'Ans'}]:[]);this.show=false}ins(this.ed,it)},
+  insert(it){popMenus();if(this.err)return;if(this.show){this.ed=newEd(['%','!','P','C','ŷ','x̂','x̂1','x̂2'].includes(it.v)?[{v:'Ans'}]:[]);this.show=false}ins(this.ed,it)},
   html(){if(this.err)return errH(this.err);
     const e=this.show?st.hist[this.hi].expr:this.ed.root;let out='';
     if(this.show){try{out=valH(st.hist[this.hi].v,this.fmt)}catch(x){out='Math ERROR'}}
@@ -760,19 +831,21 @@ function settingsMenu(){const m=Menu([
   subm('Reset',resetMenu),
   {label:'Get Started',sub:1,act:()=>pushMsg('Get Started er ikke<br>med i emulatoren')}]);m.o.settings=true;return m}
 /* Innstillingene huskes i nettleseren på denne enheten (localStorage) */
-const SETK=['angle','io','nf','fr','dm','ds','ct','apo','font','qr'];
+const SETK=['angle','io','nf','fr','dm','ds','ct','apo','font','qr','freq','tblg'];
 const setJSON=()=>JSON.stringify(SETK.map(k=>st[k]));
 function saveSet(){try{localStorage.setItem('fx82set',JSON.stringify(Object.fromEntries(SETK.map(k=>[k,st[k]]))))}catch(x){}}
 function loadSet(){try{const o=JSON.parse(localStorage.getItem('fx82set')||'null');if(!o)return;for(const k of SETK)if(k in o)st[k]=k==='nf'?{...o.nf}:o[k]}catch(x){}}
-function resetSetup(){Object.assign(st,{angle:'D',io:'math',nf:{t:'norm',n:1},fr:'d/c',dm:'.',ds:false,ct:7,apo:10,font:'n',qr:11})}
+function resetSetup(){Object.assign(st,{angle:'D',io:'math',nf:{t:'norm',n:1},fr:'d/c',dm:'.',ds:false,ct:7,apo:10,font:'n',qr:11,freq:false,tblg:false})}
 
 function resetAll(){
-  resetSetup();Object.assign(st,{shift:false,ans:Z,funcs:{f:null,g:null},hist:[],stat:[],staty:[],tx:[]});
-  VARS.forEach(v=>st.vars[v]=Z);
+  resetSetup();Object.assign(st,{shift:false,alpha:false,hyp:false,sto:false,rcl:false,ans:Z,funcs:{f:null,g:null},hist:[],stat:[],staty:[],statf:[],tx:[]});
+  VALL.forEach(v=>st.vars[v]=Z);
   st.tbl={start:[{v:'1'}],end:[{v:'5'}],step:[{v:'1'}]};
   Object.assign(CALC,{ed:newEd(),show:false,hi:-1,fmt:'std',err:null});
   Object.assign(STAT,{mode:1,ed:newEd(),sel:0,col:0,res:null,err:null});
-  Object.assign(TABLE,{sel:0,col:0});TABLE.enter();HOME.sel=0;st.stack=[HOME];
+  Object.assign(TABLE,{sel:0,col:0});TABLE.enter();HOME.sel=0;
+  if(typeof ESSTAT!=='undefined'){ESSTAT.setType('1v');ESTABLE.enter()}
+  st.stack=[baseScr()];
 }
 
 /* ================= taster (plassert som på ekte fx-82CW) ================= */
@@ -811,9 +884,254 @@ const TOPK=[ // id, face, label, x, y, cls
 const SH={x:'qr',frac:'mixed',sqrt:'root',pow:'inv',sq:'log',logb:'ln',sin:'asin',cos:'acos',tan:'atan',rp:'comma','7':'pi','8':'econst',del:'ins',ac:'off',add:'dms',sub:'neg',exe:'approx'};
 const LF={x:'x',frac:'brøk',sqrt:'√',pow:'xⁿ',sq:'x²',logb:'log■□',ans:'Ans',sin:'sin',cos:'cos',tan:'tan',lp:'(',rp:')',dot:'.',del:'DEL',ac:'AC',mul:'×',div:'÷',add:'+',sub:'−',e10:'×10ˣ',format:'FORMAT',exe:'EXE',on:'ON',home:'HOME',settings:'SETTINGS',back:'↩',up:'▲',down:'▼',left:'◀',right:'▶',ok:'OK',pgup:'⇑',pgdn:'⇓',shift:'SHIFT',var:'VARIABLE',func:'FUNCTION',catalog:'CATALOG',tools:'TOOLS'};
 const LS={qr:'QR',mixed:'blandet tall',root:'ⁿ√',inv:'x⁻¹',log:'log',ln:'ln',asin:'sin⁻¹',acos:'cos⁻¹',atan:'tan⁻¹',comma:',',pi:'π',econst:'e',ins:'INS',off:'OFF',dms:'°′″',neg:'(−)',approx:'≈'};
-const lf=id=>LF[id]??id;
+const lf=id=>(st.model==='es'?ESL[id]:LF[id])??id;
+/* ================= fx-82ES PLUS (egen tastatur- og menymodell, samme regnemotor) ================= */
+const isES=()=>st.model==='es';
+const baseScr=()=>isES()?CALC:HOME;
+/* nummererte menyer som på ES PLUS: velg med talltast, ▼▲ blar side, AC går ut */
+function NumMenu(items,o={}){return{menu:true,items,pg:0,o,
+  key(k){const per=this.o.per||8,P=Math.ceil(this.items.length/per);
+    if(/^[1-9]$/.test(k)){const it=this.items[this.pg*per+(+k-1)];if(it&&it.act)it.act();return}
+    if(k==='down'&&this.pg<P-1)this.pg++;else if(k==='up'&&this.pg>0)this.pg--;else if(k==='ac')popMenus();else if(k==='back')popScr()},
+  html(){const per=this.o.per||8,P=Math.ceil(this.items.length/per),its=this.items.slice(this.pg*per,this.pg*per+per);
+    return(this.o.title?`<div class="nmt">${this.o.title}</div>`:'')+`<div class="nm2">`+its.map((it,i)=>this.o.box?`<span><b class="nb">${i+1}</b>${it.label}</span>`:`<span>${i+1}:${it.label}</span>`).join('')+'</div>'+
+      (P>1?`<div class="scl">${this.pg>0?'▲':'&nbsp;'}<br><br><br><br><br><br><br>${this.pg<P-1?'▼':''}</div>`:'')}}}
+/* «Fix 0~9?» – venter på en talltast */
+function DigitAsk(t,list,fn){return{menu:true,key(k){if(/^[0-9]$/.test(k)&&list.includes(+k)){fn(+k);popMenus()}else if(k==='ac')popMenus();else if(k==='back')popScr()},html(){return`<div class="nmt">${t}</div>`}}}
+/* «Reset All?  [=]:Yes  [AC]:Cancel» */
+function EsAsk(t,done,fn){return{menu:true,ok:false,key(k){if(this.ok){popMenus();return}if(k==='exe'){fn();if(top()!==this)st.stack.push(this);this.ok=true}else if(k==='ac')popMenus();else if(k==='back')popScr()},
+  html(){return this.ok?`<div class="nmt">${done}</div><div class="nmt">Press [AC] Key</div>`:`<div class="nmt">${t}</div><div class="nmt">[=] :Yes<br>[AC]:Cancel</div>`}}}
+function esModeMenu(){return NumMenu([
+  {label:'COMP',act:()=>{st.stack=[CALC];Object.assign(CALC,{ed:newEd(),show:false,err:null})}},
+  {label:'STAT',act:()=>{st.stack=[ESSTAT];ESSTAT.ph='edit';pushMenu(esTypeMenu())}},
+  {label:'TABLE',act:()=>{st.stack=[ESTABLE];ESTABLE.enter()}}],{box:true})}
+const ESTYPES=[['1v','1-VAR'],['lin','A+BX'],['quad','_+CX<sup>2</sup>'],['log','ln X'],['exp','<i>e</i>^X'],['abx','A•B^X'],['pow','A•X^B'],['inv','1/X']];
+function esTypeMenu(){return NumMenu(ESTYPES.map(([t,l])=>({label:l,act:()=>{ESSTAT.setType(t);popMenus();st.stack=[ESSTAT]}})))}
+function esSetup(){const set=(f)=>()=>{f();popMenus()};
+  const m=NumMenu([
+    {label:'MthIO',act:()=>pushMenu(NumMenu([{label:'MathO',act:set(()=>st.io='math')},{label:'LineO',act:set(()=>st.io='dec')}],{title:'Result Format?'}))},
+    {label:'LineIO',act:set(()=>st.io='line')},
+    {label:'Deg',act:set(()=>st.angle='D')},{label:'Rad',act:set(()=>st.angle='R')},{label:'Gra',act:set(()=>st.angle='G')},
+    {label:'Fix',act:()=>pushMenu(DigitAsk('Fix 0~9?',[0,1,2,3,4,5,6,7,8,9],n=>st.nf={t:'fix',n}))},
+    {label:'Sci',act:()=>pushMenu(DigitAsk('Sci 0~9?',[0,1,2,3,4,5,6,7,8,9],n=>st.nf={t:'sci',n}))},
+    {label:'Norm',act:()=>pushMenu(DigitAsk('Norm 1~2?',[1,2],n=>st.nf={t:'norm',n}))},
+    {label:'ab/c',act:set(()=>st.fr='ab/c')},{label:'d/c',act:set(()=>st.fr='d/c')},
+    {label:'STAT',act:()=>pushMenu(NumMenu([{label:'ON',act:set(()=>st.freq=true)},{label:'OFF',act:set(()=>st.freq=false)}],{title:'Frequency?'}))},
+    {label:'TABLE',act:()=>pushMenu(NumMenu([{label:'f(x)',act:set(()=>st.tblg=false)},{label:'f(x),g(x)',act:set(()=>st.tblg=true)}]))},
+    {label:'Disp',act:()=>pushMenu(NumMenu([{label:'Dot',act:set(()=>st.dm='.')},{label:'Comma',act:set(()=>st.dm=',')}]))},
+    {label:'◀CONT▶',act:()=>st.stack.push(ContrastScr())}]);
+  m.o.setup=true;return m}
+function esClr(){return NumMenu([
+  {label:'Setup',act:()=>st.stack.push(EsAsk('Reset Setup?','Reset Setup',()=>resetSetup()))},
+  {label:'Memory',act:()=>st.stack.push(EsAsk('Clear Memory?','Clear Memory',()=>{VALL.forEach(v=>st.vars[v]=Z);st.ans=Z}))},
+  {label:'All',act:()=>st.stack.push(EsAsk('Reset All?','Reset All',()=>{resetAll()}))}],{title:'Clear?'})}
+
+/* ---- ES STAT: dataredigering, og SHIFT 1-menyen setter inn x̄, σx osv. i regnelinja ---- */
+const STATT=new Set(['n','x̄','ȳ','σx','sx','σy','sy','Σx','Σx²','Σy','Σy²','Σxy','minX','maxX','minY','maxY','rA','rB','rC','rr']);
+const STL={'Σx²':'Σ<i>x</i><sup>2</sup>','Σx':'Σ<i>x</i>','Σy²':'Σ<i>y</i><sup>2</sup>','Σy':'Σ<i>y</i>','Σxy':'Σ<i>xy</i>','n':'<i>n</i>','x̄':'<span class="ov"><i>x</i></span>','ȳ':'<span class="ov"><i>y</i></span>','σx':'σ<i>x</i>','sx':'s<i>x</i>','σy':'σ<i>y</i>','sy':'s<i>y</i>','minX':'minX','maxX':'maxX','minY':'minY','maxY':'maxY','rA':'A','rB':'B','rC':'C','rr':'<i>r</i>','x̂':'<i>x̂</i>','ŷ':'<i>ŷ</i>','x̂1':'<i>x̂</i><sub>1</sub>','x̂2':'<i>x̂</i><sub>2</sub>'};
+function esData(){const two=ESSTAT.type!=='1v',r=[];
+  for(let i=0;i<st.stat.length;i++){const x=st.stat[i];if(x==null)continue;let y=null;if(two){if(st.staty[i]==null)continue;y=fl(st.staty[i])}
+    const f=st.freq?(st.statf[i]==null?1:fl(st.statf[i])):1;if(f<0)throw MATH();if(f>0)r.push([fl(x),y,f])}
+  return r}
+function esReg(d){const T=ESSTAT.type,n=d.reduce((a,r)=>a+r[2],0);if(n<2)throw MATH();
+  if(T==='quad'){const s=k=>d.reduce((a,r)=>a+r[2]*r[0]**k,0),t=k=>d.reduce((a,r)=>a+r[2]*r[0]**k*r[1],0);
+    const M=[[s(0),s(1),s(2),t(0)],[s(1),s(2),s(3),t(1)],[s(2),s(3),s(4),t(2)]];
+    for(let c=0;c<3;c++){let p=c;for(let r=c+1;r<3;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];if(Math.abs(M[c][c])<1e-12)throw MATH();
+      for(let r=0;r<3;r++)if(r!==c){const q=M[r][c]/M[c][c];for(let j=c;j<4;j++)M[r][j]-=q*M[c][j]}}
+    return{A:M[0][3]/M[0][0],B:M[1][3]/M[1][1],C:M[2][3]/M[2][2],r:null}}
+  const lnx=['log','pow'].includes(T),lny=['exp','abx','pow'].includes(T);
+  const X=x=>{if(lnx){if(x<=0)throw MATH();return Math.log(x)}if(T==='inv'){if(x===0)throw MATH();return 1/x}return x};
+  const Y=y=>{if(lny){if(y<=0)throw MATH();return Math.log(y)}return y};
+  const p=d.map(r=>[X(r[0]),Y(r[1]),r[2]]),mx=p.reduce((a,r)=>a+r[0]*r[2],0)/n,my=p.reduce((a,r)=>a+r[1]*r[2],0)/n;
+  let sxx=0,syy=0,sxy=0;for(const[x,y,f]of p){sxx+=f*(x-mx)**2;syy+=f*(y-my)**2;sxy+=f*(x-mx)*(y-my)}
+  if(sxx===0)throw MATH();const b=sxy/sxx,a=my-b*mx,r=syy===0?1:sxy/Math.sqrt(sxx*syy);
+  if(T==='exp')return{A:Math.exp(a),B:b,r};if(T==='abx')return{A:Math.exp(a),B:Math.exp(b),r};if(T==='pow')return{A:Math.exp(a),B:b,r};
+  return{A:a,B:b,r}}
+function esPred(x){const R=esReg(esData()),T=ESSTAT.type;x=fl(x);let y;
+  switch(T){case'quad':y=R.A+R.B*x+R.C*x*x;break;case'log':if(x<=0)throw MATH();y=R.A+R.B*Math.log(x);break;case'exp':y=R.A*Math.exp(R.B*x);break;
+    case'abx':y=R.A*R.B**x;break;case'pow':y=R.A*x**R.B;break;case'inv':if(x===0)throw MATH();y=R.A+R.B/x;break;default:y=R.A+R.B*x}
+  return niceF(chk(y))}
+function esInvP(y,w){const R=esReg(esData()),T=ESSTAT.type;y=fl(y);let x;
+  switch(T){case'quad':{const D=R.B*R.B-4*R.C*(R.A-y);if(D<0||R.C===0)throw MATH();x=(-R.B+(w===2?-1:1)*Math.sqrt(D))/(2*R.C);break}
+    case'log':x=Math.exp((y-R.A)/R.B);break;case'exp':x=Math.log(y/R.A)/R.B;break;case'abx':x=Math.log(y/R.A)/Math.log(R.B);break;
+    case'pow':x=(y/R.A)**(1/R.B);break;case'inv':x=R.B/(y-R.A);break;default:x=(y-R.A)/R.B}
+  return niceF(chk(x))}
+function statVal(t){const d=esData(),n=d.reduce((a,r)=>a+r[2],0);if(!n)throw MATH();
+  const S=g=>d.reduce((a,r)=>a+g(r)*r[2],0),mx=S(r=>r[0])/n,my=ESSTAT.type!=='1v'?S(r=>r[1])/n:0;
+  const vx=S(r=>(r[0]-mx)**2),vy=ESSTAT.type!=='1v'?S(r=>(r[1]-my)**2):0;
+  let v;switch(t){
+    case'n':v=n;break;case'Σx':v=S(r=>r[0]);break;case'Σx²':v=S(r=>r[0]**2);break;case'Σy':v=S(r=>r[1]);break;case'Σy²':v=S(r=>r[1]**2);break;case'Σxy':v=S(r=>r[0]*r[1]);break;
+    case'x̄':v=mx;break;case'ȳ':v=my;break;case'σx':v=Math.sqrt(vx/n);break;case'σy':v=Math.sqrt(vy/n);break;
+    case'sx':if(n<=1)throw MATH();v=Math.sqrt(vx/(n-1));break;case'sy':if(n<=1)throw MATH();v=Math.sqrt(vy/(n-1));break;
+    case'minX':v=Math.min(...d.map(r=>r[0]));break;case'maxX':v=Math.max(...d.map(r=>r[0]));break;case'minY':v=Math.min(...d.map(r=>r[1]));break;case'maxY':v=Math.max(...d.map(r=>r[1]));break;
+    default:{const R=esReg(d);v=t==='rA'?R.A:t==='rB'?R.B:t==='rC'?R.C:R.r;if(v==null)throw SYN()}}
+  return niceF(chk(v))}
+function esIns(list){return NumMenu(list.map(tok=>({label:STL[tok],act:()=>{popMenus();ESSTAT.ph='calc';CALC.insert({v:tok})}})))}
+const ESSTAT={type:'1v',ph:'edit',ed:newEd(),sel:0,col:0,err:null,
+  two(){return this.type!=='1v'},
+  cols(){const c=[['X',st.stat]];if(this.two())c.push(['Y',st.staty]);if(st.freq)c.push(['FREQ',st.statf]);return c},
+  nrows(){return Math.max(0,...this.cols().map(c=>c[1].length))},
+  setType(t){this.type=t;st.stat=[];st.staty=[];st.statf=[];this.sel=0;this.col=0;this.ph='edit';this.ed=newEd();this.err=null},
+  statMenu(){const two=this.two(),q=this.type==='quad',it=[
+    {label:'Type',act:()=>{popMenus();pushMenu(esTypeMenu())}},
+    {label:'Data',act:()=>{popMenus();this.ph='edit';this.ed=newEd()}},
+    {label:'Sum',act:()=>pushMenu(esIns(two?['Σx²','Σx','Σy²','Σy','Σxy']:['Σx²','Σx']))},
+    {label:'Var',act:()=>pushMenu(esIns(two?['n','x̄','σx','sx','ȳ','σy','sy']:['n','x̄','σx','sx']))}];
+    if(two)it.push({label:'Reg',act:()=>pushMenu(esIns(q?['rA','rB','rC','x̂1','x̂2','ŷ']:['rA','rB','rr','x̂','ŷ']))});
+    it.push({label:'MinMax',act:()=>pushMenu(esIns(two?['minX','maxX','minY','maxY']:['minX','maxX']))});
+    return NumMenu(it)},
+  key(k){
+    if(this.ph==='calc'){CALC.key(k);return}
+    if(this.err){if(['ac','left','right'].includes(k))this.err=null;return}
+    const cols=this.cols(),typing=this.ed.root.length>0,n=this.nrows();if(this.col>=cols.length)this.col=0;
+    if(k==='exe'){if(!typing)return;try{const v=evalArr(this.ed.root),[nm,c]=cols[this.col];c[this.sel]=v;
+        for(const[,cc]of cols)for(let i=0;i<cc.length;i++)if(cc[i]===undefined)cc[i]=null;
+        if(nm!=='FREQ'&&st.freq&&st.statf[this.sel]==null)st.statf[this.sel]=ONE;
+        this.sel=Math.min(this.sel+1,this.nrows(),39);this.ed=newEd()}catch(e){this.err=e instanceof CErr?e.cm:'Math ERROR'}return}
+    if(k==='ac'){if(typing){this.ed=newEd();return}this.ph='calc';Object.assign(CALC,{ed:newEd(),show:false,err:null});return}
+    if(!typing){
+      if(k==='up'||k==='down'){this.sel=Math.max(0,Math.min(n,this.sel+(k==='up'?-1:1)));return}
+      if(k==='left'||k==='right'){this.col=(this.col+(k==='left'?cols.length-1:1))%cols.length;return}
+      if(k==='del'){for(const[,c]of cols)if(this.sel<c.length)c.splice(this.sel,1);return}}
+    editKey(this.ed,k)},
+  html(){if(this.ph==='calc')return CALC.html();if(this.err)return errH(this.err);
+    const cols=this.cols(),t=Math.max(0,this.sel-2);if(this.col>=cols.length)this.col=0;
+    let h=`<table class="se es3"><tr><th class="i"></th>${cols.map(c=>`<th class="c">${c[0]}</th>`).join('')}<th class="rest"></th></tr>`;
+    for(let i=t;i<t+3;i++)h+=`<tr><td class="i">${i+1}</td>${cols.map((c,ci)=>`<td class="c${i===this.sel&&ci===this.col?' on':''}">${c[1][i]!=null?shortN(c[1][i]):''}</td>`).join('')}<td class="rest"></td></tr>`;
+    const cur=cols[this.col][1][this.sel];
+    const bot=this.ed.root.length?rArr(this.ed.root,this.ed,false):(cur!=null?fmtDec(fl(cur)):'');
+    return h+`</table><div class="bl">${bot}</div>`}};
+
+/* ---- ES TABLE: f(X)= → Start? → End? → Step? → tabell ---- */
+const ESTABLE={ph:'f',ed:newEd(),ri:0,fresh:false,sel:0,col:0,rows:[],err:null,
+  enter(){this.ph='f';this.err=null;this.ed=newEd(clone(st.funcs.f||[]))},
+  ask(i){this.ph='rng';this.ri=i;this.ed=newEd(clone(st.tbl[['start','end','step'][i]]));this.fresh=true},
+  key(k){
+    if(this.err){if(['ac','left','right'].includes(k))this.err=null;return}
+    if(this.ph==='f'||this.ph==='g'){
+      if(k==='exe'){const f=this.ed.root.length?clone(this.ed.root):null;if(this.ph==='f'){if(!f)return;st.funcs.f=f;if(st.tblg){this.ph='g';this.ed=newEd(clone(st.funcs.g||[]));return}}else st.funcs.g=f;this.ask(0);return}
+      if(k==='ac'){this.ed=newEd();return}
+      editKey(this.ed,k);return}
+    if(this.ph==='rng'){
+      if(k==='exe'){if(!this.ed.root.length)return;try{evalArr(this.ed.root)}catch(e){this.err=e instanceof CErr?e.cm:'Math ERROR';return}
+        st.tbl[['start','end','step'][this.ri]]=clone(this.ed.root);if(this.ri<2){this.ask(this.ri+1);return}this.build();return}
+      if(k==='ac'){this.ed=newEd();this.fresh=false;return}
+      if(this.fresh&&editable(k)){this.ed=newEd();this.fresh=false}else if(['left','right','del'].includes(k))this.fresh=false;
+      editKey(this.ed,k);return}
+    const n=this.rows.length,g=st.tblg&&st.funcs.g;
+    if(k==='ac'){this.enter();return}
+    if(k==='up')this.sel=Math.max(0,this.sel-1);else if(k==='down')this.sel=Math.min(n-1,this.sel+1);
+    else if(k==='left')this.col=Math.max(0,this.col-1);else if(k==='right')this.col=Math.min(g?2:1,this.col+1)},
+  build(){try{const[a,b,c]=['start','end','step'].map(nm=>evalArr(st.tbl[nm]));const fa=fl(a),fb=fl(b),fc=fl(c);
+      if(fc<=0||fb<fa)throw new CErr('Range ERROR');const cnt=Math.floor((fb-fa)/fc+1e-9)+1;if(cnt>(st.tblg?20:30))throw new CErr('Range ERROR');
+      this.rows=[];let x=a;for(let i=0;i<cnt;i++){const r={x};for(const nm of['f','g'])if(st.funcs[nm]&&(nm==='f'||st.tblg)){try{r[nm]=evalArr(st.funcs[nm],{x})}catch(e){r[nm]='ERROR'}}this.rows.push(r);x=add(x,c)}
+      this.ph='tbl';this.sel=0;this.col=0}catch(e){this.err=e instanceof CErr?e.cm:'Math ERROR'}},
+  html(){if(this.err)return errH(this.err);
+    if(this.ph==='f'||this.ph==='g')return`<div class="in">${this.ph}(X)=${rArr(this.ed.root,this.ed,false)}</div>`;
+    if(this.ph==='rng')return`<div class="in">${['Start?','End?','Step?'][this.ri]}</div><div class="in">${rArr(this.ed.root,this.ed,false)}</div>`;
+    const g=st.tblg&&st.funcs.g,t=Math.max(0,this.sel-2);
+    let h=`<table class="se es3"><tr><th class="i"></th><th class="c">X</th><th class="c">f(X)</th>${g?'<th class="c">g(X)</th>':''}<th class="rest"></th></tr>`;
+    for(let i=t;i<Math.min(t+3,this.rows.length);i++){const r=this.rows[i],v=[r.x,r.f,r.g].slice(0,g?3:2);h+=`<tr><td class="i">${i+1}</td>${v.map((c,ci)=>`<td class="c${i===this.sel&&ci===this.col?' on':''}">${c==null?'':shortN(c)}</td>`).join('')}<td class="rest"></td></tr>`}
+    const r=this.rows[this.sel],c=r?[r.x,r.f,r.g][this.col]:null;
+    return h+`</table><div class="bl">${c==null?'':c==='ERROR'?'ERROR':fmtDec(fl(c))}</div>`}};
+
+/* ---- ES-tastene: [id, tekst på tasten, SHIFT (gul), ALPHA (rød)] og hva de gjør ---- */
+const ESA={ // p = vanlig, s = SHIFT, a = ALPHA
+  mode:{p:'mode',s:'setup'},invk:{p:'inv',s:'fact!'},abs:{p:'abs'},cube:{p:'cube',a:'colon'},
+  frac:{p:'frac',s:'mixed'},sqrt:{p:'sqrt',s:'cbrt'},sq:{p:'sq'},pow:{p:'pow',s:'root'},logk:{p:'log',s:'pow10'},lnk:{p:'ln',s:'epow'},
+  negk:{p:'neg',a:'vA'},dmsk:{p:'dms',s:'pfact',a:'vB'},hyp:{p:'hyp',a:'vC'},sin:{p:'sin',s:'asin',a:'vD'},cos:{p:'cos',s:'acos',a:'vE'},tan:{p:'tan',s:'atan',a:'vF'},
+  rcl:{p:'rcl',s:'sto'},eng:{p:'eng',s:'engl'},lp:{p:'lp',s:'pct'},rp:{p:'rp',s:'comma',a:'vX'},sd:{p:'sd',s:'abcdc',a:'vY'},mplus:{p:'mplus',s:'mminus',a:'vM'},
+  '9':{p:'9',s:'clr'},del:{p:'del',s:'ins'},ac:{p:'ac',s:'off'},mul:{p:'mul',s:'nPr'},div:{p:'div',s:'nCr'},'1':{p:'1',s:'statmenu'},add:{p:'add',s:'pol'},sub:{p:'sub',s:'rec'},
+  '0':{p:'0',s:'rnd'},dot:{p:'dot',s:'ran',a:'ranint'},e10:{p:'e10',s:'pi',a:'econst'},ans:{p:'ans',s:'drg'}};
+const ESL={shift:'SHIFT',alpha:'ALPHA',mode:'MODE',on:'ON',up:'▲',down:'▼',left:'◀',right:'▶',abs:'Abs',cube:'x³',invk:'x⁻¹',logb:'log■□',frac:'brøk',sqrt:'√',sq:'x²',pow:'xⁿ',logk:'log',lnk:'ln',negk:'(−)',dmsk:'°′″',hyp:'hyp',sin:'sin',cos:'cos',tan:'tan',rcl:'RCL',eng:'ENG',lp:'(',rp:')',sd:'S⇔D',mplus:'M+',del:'DEL',ac:'AC',mul:'×',div:'÷',add:'+',sub:'−',dot:'.',e10:'×10ˣ',ans:'Ans',exe:'='};
+const ESSL={mode:'SETUP',invk:'x!',frac:'blandet tall',sqrt:'∛',pow:'ⁿ√',logk:'10ˣ',lnk:'eˣ',dmsk:'FACT',sin:'sin⁻¹',cos:'cos⁻¹',tan:'tan⁻¹',rcl:'STO',eng:'←',lp:'%',rp:',',sd:'a b/c ⇔ d/c',mplus:'M−','9':'CLR',del:'INS',ac:'OFF',mul:'nPr',div:'nCr','1':'STAT',add:'Pol',sub:'Rec','0':'Rnd',dot:'Ran#',e10:'π',ans:'DRG▶'};
+const ESAL={cube:':',negk:'A',dmsk:'B',hyp:'C',sin:'D',cos:'E',tan:'F',rp:'X',sd:'Y',mplus:'M',dot:'RanInt',e10:'e'};
+function toastT(txt,hold){const t=$('#toast');t.textContent=txt;t.classList.add('on');clearTimeout(tT);if(!hold)tT=setTimeout(()=>t.classList.remove('on'),1300)}
+function pressES(id){
+  flash(id);
+  if(id==='shift'||id==='alpha'){logKey(id);if(st.on){if(id==='shift'){st.shift=!st.shift;st.alpha=false}else{st.alpha=!st.alpha;st.shift=false}}
+    if(st.shift)toastT('SHIFT – velg en gul funksjon',true);else if(st.alpha)toastT('ALPHA – velg en rød bokstav',true);else $('#toast').classList.remove('on');render();return}
+  const A=ESA[id]||{};
+  if((st.sto||st.rcl)&&st.on){const which=st.sto?'sto':'rcl';st.sto=st.rcl=st.shift=st.alpha=false;logKey(id,A.a&&/^v[A-FXYM]$/.test(A.a)?A.a.slice(1):null);
+    if(A.a&&/^v[A-FXYM]$/.test(A.a))esStoRcl(which,A.a.slice(1));render();return}
+  let act=A.p??id,lab=null,via=null;
+  if(st.shift&&A.s){act=A.s;lab=ESSL[id];via='SHIFT'}else if(st.alpha&&A.a){act=A.a;lab=ESAL[id];via='ALPHA'}
+  st.shift=st.alpha=false;logKey(id,lab);toastT(lab?`${via} + ${lf(id)} = ${lab}`:lf(id));
+  if(!st.on){if(id==='on')st.on=true;render();return}
+  if(st.hyp&&['sin','cos','tan','asin','acos','atan'].includes(act))act+='h';
+  if(act!=='hyp')st.hyp=false;
+  esAct(act);render()}
+function esStoRcl(which,v){const nm=v==='X'?'x':v==='Y'?'y':v,C=CALC,t=top();
+  if(!(t===CALC||(t===ESSTAT&&ESSTAT.ph==='calc'))||C.err)return;
+  if(which==='rcl'){st.stack.push({msg:true,key(k){popScr();if(k!=='ac'&&k!=='exe')esAct(k)},html(){return`<div class="in">${v}=</div><div class="out">${valH(st.vars[nm],'std')}</div>`}});return}
+  if(C.show){st.hist.push({expr:[{v:'Ans'},{v:'→'+nm}],v:st.hist[C.hi].v});C.hi=st.hist.length-1}
+  else if(C.ed.root.length){C.ed.root.push({v:'→'+nm});if(!C.exe())return}
+  else{st.hist.push({expr:[{v:'Ans'},{v:'→'+nm}],v:st.ans});C.hi=st.hist.length-1;C.show=true}
+  st.vars[nm]=st.hist[C.hi].v;C.fmt='std'}
+function esCalcKey(k){const C=CALC;
+  if(!['sd','abcdc','pfact','eng','engl','mplus','mminus','dms'].includes(k))return false;
+  if(k==='dms'&&!C.show)return false;
+  if(C.err)return true;
+  if(k==='mplus'||k==='mminus'){if(!C.show&&!C.exe())return true;const v=st.hist[C.hi].v;st.vars.M=k==='mplus'?add(st.vars.M,v):sub(st.vars.M,v);return true}
+  if(!C.show){if(!C.exe())return true;if(k==='sd'){C.fmt='dec';return true}}
+  else if(k==='sd'){C.fmt=C.fmt==='dec'?'std':'dec';return true}
+  if(k==='abcdc')C.fmt=C.fmt==='mix'?'imp':'mix';
+  if(k==='pfact')C.fmt='pf';
+  if(k==='eng'||k==='engl')C.fmt='eng';
+  if(k==='dms')C.fmt=C.fmt==='dms'?'std':'dms';
+  return true}
+function esAct(k){const t=top();
+  switch(k){
+    case'on':case'ins':case'colon':return;
+    case'off':st.on=false;return;
+    case'mode':st.stack=[st.stack[0]];pushMenu(esModeMenu());return;
+    case'setup':if(!t.o?.setup)pushMenu(esSetup());return;
+    case'clr':pushMenu(esClr());return;
+    case'hyp':st.hyp=true;return;
+    case'pol':case'rec':pushMsg('Pol og Rec er ikke<br>med i emulatoren');return;
+    case'drg':pushMsg('DRG▶ er ikke<br>med i emulatoren');return;
+    case'sto':st.sto=true;return;
+    case'rcl':st.rcl=true;return;
+    case'statmenu':if(st.stack[0]===ESSTAT&&!t.menu&&!t.msg)pushMenu(ESSTAT.statMenu());return}
+  if((t===CALC||(t===ESSTAT&&ESSTAT.ph==='calc'))&&esCalcKey(k))return;
+  t.key(k)}
+function statusES(){const t=top(),b=(on,s)=>on?`<span>${s}</span>`:'';let s='';
+  s+=st.shift?'<b class="iv">S</b>':'';s+=st.alpha?'<b class="iv">A</b>':'';
+  s+=b(!isZ(st.vars.M),'M')+b(st.sto,'STO')+b(st.rcl,'RCL')+b(st.stack[0]===ESSTAT,'STAT');
+  s+=`<b class="iv">${st.angle}</b>`+b(st.nf.t==='fix','FIX')+b(st.nf.t==='sci','SCI')+b(st.io==='math'||st.io==='dec','Math');
+  let r='';const c=t===CALC||(t===ESSTAT&&ESSTAT.ph==='calc');if(c&&CALC.show&&!CALC.err){if(CALC.hi>0)r+='▲';if(CALC.hi<st.hist.length-1)r+='▼'}
+  return`<div class="sbar"><div>${s}</div><div>${r}</div></div>`}
+const CWBRAND=$('.brand').innerHTML;
+function buildES(){
+  $('.brand').innerHTML='<div class="esb"><b>CASINO</b><span>fx-82ES PLUS</span></div><div class="esn"><i>NATURAL-V.P.A.M.</i><small>2nd edition</small></div>';
+  const T=[ // id, tekst, klasse, x, y, etikett over
+    ['shift','','er',48,50,'<span class="y">SHIFT</span>'],['alpha','','er',98,50,'<span class="p">ALPHA</span>'],
+    ['mode','','er',274,50,'MODE <span class="y">SETUP</span>'],['on','','er',326,50,'ON'],
+    ['up',SV.up,'ep',186,28,''],['down',SV.dn,'ep',186,102,''],['left',SV.lt,'ep',150,65,''],['right',SV.rt,'ep',222,65,''],
+    ['abs','Abs','ef',46,128,''],['cube','<span class="tx">x</span><sup>3</sup>','ef',102,128,'<span class="p">:</span>'],
+    ['invk','<span class="tx">x</span><sup>−1</sup>','ef',268,128,'<span class="y"><i>x</i>!</span>'],['logb','<span style="font-size:14px">log'+BF+BX+'</span>','ef',324,128,'']];
+  let h='<div class="esdp"></div>';
+  for(const[id,face,cls,x,y,lab]of T){if(lab)h+=`<span class="kl esk" style="left:${x}px;top:${y-(cls==='er'?32:27)}px">${lab}</span>`;h+=`<button class="k ${cls}" data-k="${id}" aria-label="${lf(id)}" style="left:${x}px;top:${y}px"><span>${face}</span></button>`}
+  $('#ctl').innerHTML=h;
+  const tx=s=>`<span class="tx">${s}</span>`;
+  const G6=[
+    ['frac',SV.frac,'<span>'+BF+BX+'/'+BX+'</span>',''],['sqrt','√'+BF,'<sup>3</sup>√'+BF,''],['sq',tx('x')+'<sup>2</sup>','',''],['pow',tx('x')+'<sup>'+BF+'</sup>','<sup>'+BF+'</sup>√'+BX,''],['logk','log','10<sup>'+BF+'</sup>',''],['lnk','ln','<i>e</i><sup>'+BF+'</sup>',''],
+    ['negk','(−)','','A'],['dmsk','°′″','FACT','B'],['hyp','hyp','','C'],['sin','sin','sin<sup>−1</sup>','D'],['cos','cos','cos<sup>−1</sup>','E'],['tan','tan','tan<sup>−1</sup>','F'],
+    ['rcl','RCL','STO',''],['eng','ENG','←',''],['lp','(','%',''],['rp',')',',','X'],['sd','S⇔D','a<sup>b</sup>/<sub>c</sub>⇔<sup>d</sup>/<sub>c</sub>','Y'],['mplus','M+','M−','M']];
+  const G5=[
+    ['7','7','',''],['8','8','',''],['9','9','CLR',''],['del','DEL','INS',''],['ac','AC','OFF',''],
+    ['4','4','',''],['5','5','',''],['6','6','',''],['mul','×','nPr',''],['div','÷','nCr',''],
+    ['1','1','<span class="br">STAT</span>',''],['2','2','',''],['3','3','',''],['add','+','Pol',''],['sub','−','Rec',''],
+    ['0','0','Rnd',''],['dot','•','Ran#','RanInt'],['e10','×10'+'<sup>'+tx('x')+'</sup>','π','<i>e</i>'],['ans','Ans','DRG▸',''],['exe','=','','']];
+  const cell=([id,face,s,a],cls)=>`<div class="cell"><div class="esl${(s+a).replace(/<[^>]+>/g,'').length>6&&a?' sm':''}"><span class="y">${s}</span><span class="p">${a}</span></div><button class="k ${cls}${id==='del'||id==='ac'?' eg':''}" data-k="${id}" aria-label="${lf(id)}"><span>${face}</span></button></div>`;
+  $('#g6').innerHTML=G6.map(r=>cell(r,'ef')).join('');
+  $('#g5').innerHTML=G5.map(r=>cell(r,'en')).join('');
+}
+
 
 function build(){
+  $('#calc').classList.toggle('es',isES());if(isES()){buildES();return}
+  $('.brand').innerHTML=CWBRAND;
   const c=$('#ctl');let h=`<div class="dpx" style="left:138px;top:73px;width:148px;height:34px"></div><div class="dpx" style="left:195px;top:23px;width:34px;height:132px"></div>`;
   for(const[id,face,lab,x,y,cls]of TOPK){if(lab)h+=`<span class="kl${id==='shift'?' sb':''}" style="left:${x}px;top:${y-(cls.includes('tiny')?27:30)}px">${lab}</span>`;h+=`<button class="k ${cls}" data-k="${id}" aria-label="${lf(id)}" style="left:${x}px;top:${y}px"><span>${face}</span></button>`}
   h+=`<div class="pg"><button class="k" data-k="pgup" aria-label="side opp" style="top:0">${SV.pu}</button><button class="k" data-k="pgdn" aria-label="side ned" style="top:43px">${SV.pd}</button></div>`;
@@ -830,7 +1148,7 @@ function clearLog(){seq=[];start=null;logEl.innerHTML='<p class="empty">Tastetry
 function logKey(id,sk){
   if(!seq.length){logEl.innerHTML='';start={app:st.stack[0],angle:st.angle,io:st.io,nf:{...st.nf},fr:st.fr,dm:st.dm,ds:st.ds}}
   seq.push(id);
-  const d=document.createElement('span');d.className='chip new'+(id==='shift'?' s':/^[0-9]$|^dot$/.test(id)?' n':'');
+  const d=document.createElement('span');d.className='chip new'+(id==='alpha'?' al':id==='shift'?' s':/^[0-9]$|^dot$/.test(id)?' n':'');
   if(sk){d.textContent=LS[sk]??sk;const sm=document.createElement('small');sm.textContent='('+lf(id)+')';d.append(sm)}else d.textContent=lf(id);
   logEl.append(d);
   if(['exe','ac'].includes(id)&&!sk){const b=document.createElement('span');b.className='brk';logEl.append(b)}
@@ -842,7 +1160,7 @@ function flash(id){document.querySelectorAll(`[data-k="${id}"]`).forEach(b=>{b.c
 
 function press(id){
   const before=setJSON();
-  try{press0(id)}finally{if(!timer&&setJSON()!==before)saveSet()}
+  try{if(isES())pressES(id);else press0(id)}finally{if(!timer&&setJSON()!==before)saveSet()}
 }
 function press0(id){
   flash(id);
@@ -860,11 +1178,11 @@ function press0(id){
   else top().key(k);
   render();
 }
-function statusH(){const t=top();let s='';if(st.shift)s+='<b class="iv">S</b>';s+=`<b class="iv">${st.angle}</b>`;
+function statusH(){if(isES())return statusES();const t=top();let s='';if(st.shift)s+='<b class="iv">S</b>';s+=`<b class="iv">${st.angle}</b>`;
   if(st.nf.t==='fix')s+='<span>FIX</span>';if(st.nf.t==='sci')s+='<span>SCI</span>';
   let r='';if(t===CALC&&CALC.show&&!CALC.err){if(CALC.hi>0)r+='▲';if(CALC.hi<st.hist.length-1)r+='▼'}
   return`<div class="sbar"><div>${s}</div><div>${r}<span class="bat"></span></div></div>`}
-function render(){$('#calc').classList.toggle('shon',st.shift&&st.on);const l=$('#lcd');if(!st.on){l.innerHTML='';l.classList.add('off');return}l.classList.remove('off');l.classList.toggle('sm',st.font==='s');l.style.setProperty('--op',(0.46+st.ct*0.06).toFixed(2));
+function render(){$('#calc').classList.toggle('shon',st.shift&&st.on);$('#calc').classList.toggle('alon',st.alpha&&st.on);const l=$('#lcd');if(!st.on){l.innerHTML='';l.classList.add('off');return}l.classList.remove('off');l.classList.toggle('sm',st.font==='s');l.style.setProperty('--op',(0.46+st.ct*0.06).toFixed(2));
   let body;try{body=top().html()}catch(e){console.error(e);body=errH('Math ERROR')}
   l.innerHTML=statusH()+`<div class="scr">${body}</div>`}
 
@@ -922,6 +1240,49 @@ const EX=[ // [navn, taster, gruppe, forklaring]
   ['Verditabell',D('right right ok func ok 2 x add 1 exe tools ok ac 0 exe ac 5 exe ac 1 exe right down down'),'Statistikk og funksjoner','f(x) = 2x + 1'],
   ['Funksjonsverdi',D('ok func down down ok 0 dot 5 x sq sub 2 x add 3 exe func ok 6 rp exe'),'Statistikk og funksjoner','f(6) for 0,5x² − 2x + 3']];
 
+const EXES=[ // samme temaer, tastene på fx-82ES PLUS
+  ['Desimalsvar som standard',D('shift mode 1 2 frac 3 down 4 right exe'),'Innstillinger','SETUP → MthIO → LineO – 3/4 blir 0,75'],
+  ['Små tall uten tierpotens',D('1 div 2 0 0 exe sd shift mode 8 2 1 div 2 0 0 exe sd'),'Innstillinger','SETUP → Norm 2 – 0,005 i stedet for 5×10⁻³'],
+  ['Avrunde til to desimaler',D('shift mode 6 2 2 div 3 exe sd'),'Innstillinger','SETUP → Fix 2'],
+  ['Slå av avrunding (FIX)',D('2 div 3 exe sd shift mode 8 1 2 div 3 exe sd'),'Innstillinger','Står det FIX i displayet? Velg Norm 1',{nf:{t:'fix',n:2}}],
+  ['Svar som blandet tall',D('shift mode down 1 frac 1 1 down 4 right exe'),'Innstillinger','SETUP ▼ → ab/c'],
+  ['Komma som desimaltegn',D('shift mode down 5 2 1 dot 2 5 mul 2 exe sd'),'Innstillinger','SETUP ▼ → Disp → Comma'],
+  ['Nullstille innstillingene',D('shift 9 1 exe ac'),'Innstillinger','SHIFT 9 (CLR) → Setup'],
+  ['Legge sammen brøker',D('frac 3 down 4 right add frac 2 down 5 right exe sd'),'Tall og brøk','3/4 + 2/5, så desimal med S⇔D'],
+  ['Brøkdel av en mengde',D('frac 3 down 5 right mul 2 4 0 exe'),'Tall og brøk','3/5 av 240'],
+  ['Blandet tall',D('shift frac 2 right 1 right 3 right mul frac 3 down 4 right exe shift sd'),'Tall og brøk','2 1/3 · 3/4, svar som blandet tall'],
+  ['Kvadratrot',D('sqrt 7 2 right exe sd'),'Tall og brøk','√72 eksakt og som desimal'],
+  ['Regne med standardform',D('3 dot 2 e10 5 right mul 4 e10 7 right exe'),'Tall og brøk','3,2·10⁵ · 4·10⁷'],
+  ['Standardform til vanlig tall',D('4 dot 5 e10 4 right exe'),'Tall og brøk','4,5·10⁴'],
+  ['Bruke Ans',D('1 2 5 0 mul 0 dot 8 exe sub 1 5 0 exe'),'Tall og brøk','1250 · 0,8, så − 150'],
+  ['Timer og minutter',D('2 dot 7 5 exe dmsk'),'Tall og brøk','2,75 t = 2 t 45 min med °′″'],
+  ['Prosent av et tall',D('8 4 0 mul 1 5 shift lp exe'),'Prosent og vekst','15 % av 840 med SHIFT ('],
+  ['Prosentvis endring',D('frac 5 2 0 sub 4 0 0 down 4 0 0 right mul 1 0 0 exe'),'Prosent og vekst','Fra 400 til 520'],
+  ['Pris uten mva',D('frac 1 2 5 0 down 1 dot 2 5 right exe'),'Prosent og vekst','1250 kr med 25 % mva'],
+  ['Flere prosentendringer',D('8 9 9 mul 1 dot 2 mul 0 dot 8 5 exe sd'),'Prosent og vekst','899 · 1,2 · 0,85'],
+  ['Vekst over flere år',D('8 4 0 mul 1 dot 1 5 pow 3 right exe sd'),'Prosent og vekst','840 · 1,15³'],
+  ['Renters rente',D('2 5 0 0 0 mul 1 dot 0 3 5 pow 1 0 right exe'),'Prosent og vekst','25 000 · 1,035¹⁰'],
+  ['Finne vekstfaktoren',D('shift pow 5 right frac 5 2 0 down 4 0 0 right right exe sub 1 exe'),'Prosent og vekst','Fra 400 til 520 på 5 år'],
+  ['Verdifall i tabell',D('mode 3 3 0 0 0 0 0 mul 0 dot 8 5 pow alpha rp right exe 1 exe 5 exe 1 exe right down down down down'),'Prosent og vekst','300 000 · 0,85ˣ, X = 1–5'],
+  ['Regne med π',D('shift e10 mul 6 sq exe sd'),'Geometri og trigonometri','π · 6², eksakt svar og så desimal'],
+  ['Rot av en sum',D('sqrt 9 sq add 1 2 sq right exe'),'Geometri og trigonometri','√(9² + 12²) – alt under rottegnet'],
+  ['Svaret blir et rotuttrykk',D('sqrt 5 sq add 8 sq right exe sd'),'Geometri og trigonometri','√89 – trykk S⇔D for desimaltall'],
+  ['Sjekk at vinkelmålet er grader',D('shift mode 3'),'Geometri og trigonometri','SETUP → Deg (D i displayet)'],
+  ['sin, cos og tan av en vinkel',D('sin 6 5 rp exe cos 6 5 rp exe tan 6 5 rp exe'),'Geometri og trigonometri','sin 65°, cos 65° og tan 65°'],
+  ['Gange med sin',D('1 4 dot 7 mul sin 4 9 rp exe'),'Geometri og trigonometri','14,7 · sin 49°'],
+  ['Dele på sin',D('frac 2 0 0 0 down sin 1 6 rp right exe'),'Geometri og trigonometri','2000 / sin 16° med brøkstrek'],
+  ['Vinkel fra et forholdstall',D('shift sin 0 dot 7 5 5 rp exe'),'Geometri og trigonometri','sin⁻¹(0,755)'],
+  ['Vinkel fra en brøk',D('shift tan frac 2 dot 5 down 3 dot 5 right rp exe'),'Geometri og trigonometri','tan⁻¹(2,5 / 3,5)'],
+  ['Vinkel i grader og minutter',D('shift tan 0 dot 7 5 rp exe dmsk'),'Geometri og trigonometri','tan⁻¹(0,75), så °′″'],
+  ['Svaret blir √3/2?',D('sin 6 0 rp exe sd'),'Geometri og trigonometri','sin 60°: trykk S⇔D for desimaltall'],
+  ['Gjennomsnitt',D('mode 2 1 4 exe 7 exe 5 exe 9 exe 5 exe 6 exe ac shift 1 4 2 exe'),'Statistikk og funksjoner','STAT → 1-VAR, SHIFT 1 → Var → x̄'],
+  ['Standardavvik',D('mode 2 1 1 2 exe 1 5 exe 9 exe 1 8 exe 1 1 exe ac shift 1 4 3 exe shift 1 4 4 exe'),'Statistikk og funksjoner','σx og sx'],
+  ['Frekvenstabell',D('shift mode down 3 1 mode 2 1 1 exe 2 exe 3 exe 4 exe right up up up up 5 exe 8 exe 4 exe 3 exe ac shift 1 4 2 exe'),'Statistikk og funksjoner','SETUP ▼ → STAT → Frequency ON'],
+  ['Lineær regresjon',D('mode 2 2 1 exe 2 exe 3 exe 4 exe 5 exe right up up up up up 3 dot 1 exe 4 dot 9 exe 7 dot 2 exe 8 dot 8 exe 1 1 dot 1 exe ac shift 1 5 1 exe shift 1 5 2 exe'),'Statistikk og funksjoner','A+BX, SHIFT 1 → Reg → A og B'],
+  ['Verditabell',D('mode 3 2 alpha rp add 1 exe 0 exe 5 exe 1 exe right down down'),'Statistikk og funksjoner','f(X) = 2X + 1'],
+  ['Funksjonsverdi',D('6 shift rcl rp 0 dot 5 alpha rp sq sub 2 alpha rp add 3 exe'),'Statistikk og funksjoner','Lagre 6 i X med STO, så 0,5X² − 2X + 3']];
+const exl=()=>isES()?EXES:EX;
+
 /* ================= oppkobling ================= */
 build();resetAll();loadSet();render();
 $('#calc').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b)return;e.preventDefault();if(timer)stopPlay();press(b.dataset.k)});
@@ -930,7 +1291,9 @@ const KB={'.':'dot',',':'dot','+':'add','-':'sub','*':'mul','/':'div',':':'div',
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.closest('input,select,textarea'))return;
   if(e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;
   if(e.key==='p'||e.key==='P'){e.preventDefault();setClean(!document.body.classList.contains('clean'));return}
-  const k=/^[0-9]$/.test(e.key)?e.key:KB[e.key];if(!k)return;e.preventDefault();if(timer)stopPlay();press(k)});
+  let k=/^[0-9]$/.test(e.key)?e.key:KB[e.key];if(isES()){if(e.key==='m'||e.key==='M')k='mode';else if(e.key==='y'||e.key==='Y')k='alpha';else if(k in ESKB)k=ESKB[k]}if(!k)return;e.preventDefault();if(timer)stopPlay();
+  if(Array.isArray(k))k.forEach(press);else press(k)});
+const ESKB={format:'sd',ok:'exe',home:'mode',settings:['shift','mode'],var:null,func:null,catalog:null,tools:null,back:null,pgup:'up',pgdn:'down',x:['alpha','rp'],logb:'logb'};
 $('#reset').onclick=()=>{stopPlay();resetAll();saveSet();st.on=true;render()};
 /* automatisk skalering: kalkulatoren krymper til den får plass, men blir aldri større enn Største størrelse-glidebryteren */
 function fit(){
@@ -951,10 +1314,11 @@ new MutationObserver(refit).observe(document.body,{attributes:true,attributeFilt
 if(window.ResizeObserver)new ResizeObserver(refit).observe($('.wrap'));
 addEventListener('pageshow',refit);addEventListener('orientationchange',()=>setTimeout(refit,300));
 try{document.fonts.ready.then(refit)}catch(x){}
-const GR=[...new Set(EX.map(x=>x[2]))];let gSel=GR[0];try{const g=localStorage.getItem('fx82grp');if(GR.includes(g))gSel=g}catch(x){}
+let GR=[...new Set(EX.map(x=>x[2]))];let gSel=GR[0];try{const g=localStorage.getItem('fx82grp');if(GR.includes(g))gSel=g}catch(x){}
 function demoList(){
+  GR=[...new Set(exl().map(x=>x[2]))];if(!GR.includes(gSel))gSel=GR[0];
   $('#cats').innerHTML=GR.map(g=>`<button class="cat" role="tab" aria-selected="${g===gSel}">${g}</button>`).join('');
-  $('#dl').innerHTML=EX.map((x,i)=>x[2]===gSel?`<button class="dr" data-i="${i}"><b>${x[0]}</b><small>${x[3]}</small><i aria-hidden="true">▶</i></button>`:'').join('');
+  $('#dl').innerHTML=exl().map((x,i)=>x[2]===gSel?`<button class="dr" data-i="${i}"><b>${x[0]}</b><small>${x[3]}</small><i aria-hidden="true">▶</i></button>`:'').join('');
 }
 demoList();
 $('#cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;gSel=b.textContent;try{localStorage.setItem('fx82grp',gSel)}catch(x){}demoList()};
@@ -969,11 +1333,20 @@ function whenVisible(fn){
   waitObs=new IntersectionObserver(es=>{if(es.some(e=>e.intersectionRatio>=0.85||e.intersectionRect.height>=vh*0.85)){waitObs.disconnect();waitObs=null;setTimeout(fn,250)}},{threshold:[0.5,0.7,0.85,1]});
   waitObs.observe(c);
 }
-$('#dl').onclick=e=>{const b=e.target.closest('.dr');if(!b)return;stopPlay();document.querySelectorAll('.dr.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const ex=EX[+b.dataset.i],keys=ex[1],fra=ex[4]?{app:CALC,angle:'D',io:'math',fr:'d/c',dm:'.',ds:false,nf:{t:'norm',n:1},...ex[4]}:null;whenVisible(()=>{if(b.classList.contains('on'))play(keys,fra);b.classList.add('on')})};
+$('#dl').onclick=e=>{const b=e.target.closest('.dr');if(!b)return;stopPlay();document.querySelectorAll('.dr.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const ex=exl()[+b.dataset.i],keys=ex[1],fra=ex[4]?{app:CALC,angle:'D',io:'math',fr:'d/c',dm:'.',ds:false,nf:{t:'norm',n:1},...ex[4]}:null;whenVisible(()=>{if(b.classList.contains('on'))play(keys,fra);b.classList.add('on')})};
 $('#replay').onclick=()=>{if(!seq.length)return;play(seq.slice(),start)};
 $('#stop').onclick=stopPlay;
 const setClean=on=>document.body.classList.toggle('clean',on);
 $('#cleanBtn').onclick=()=>setClean(true);$('#showPanel').onclick=()=>{setClean(false);if(innerWidth<=900)setTimeout(()=>$('.side').scrollIntoView({behavior:'smooth'}),60)};
+/* Valg av kalkulator: fx-82CW eller fx-82ES PLUS. Huskes på enheten. */
+function setModel(m,save){stopPlay();st.model=m;if(save){try{localStorage.setItem('fx82model',m)}catch(x){}}
+  build();resetAll();loadSet();clearLog();demoList();st.on=true;
+  $('#footTxt').textContent=`Etterligning av Casio ${m==='es'?'fx-82ES PLUS':'fx-82CW'} laget for undervisning. Ikke Casios egen programvare, og små detaljer kan avvike.`;
+  document.title=m==='es'?'fx-82ES PLUS-emulator':'fx-82CW-emulator';render();refit()}
+function openPick(){document.querySelectorAll('.pkb button').forEach(b=>b.classList.toggle('on',b.dataset.m===st.model));$('#pick').hidden=false;const on=$('.pkb button.on');if(on)setTimeout(()=>on.focus(),30)}
+$('#pick').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;$('#pick').hidden=true;setModel(b.dataset.m,true)};
+$('#pickBtn').onclick=openPick;
+{let m=null;try{m=localStorage.getItem('fx82model')}catch(x){}if(m==='es'||m==='cw')setModel(m,false);else openPick()}
 /* Åpner alltid med bare kalkulatoren */
 setClean(true);try{localStorage.removeItem('fx82clean')}catch(x){}
 /* Hold skjermen våken mens kalkulatoren er i bruk. Slipper etter like lang tid uten tastetrykk
@@ -990,7 +1363,7 @@ document.addEventListener('pointerdown',vaaken,{passive:true});
 document.addEventListener('keydown',vaaken);
 vaaken();
 fit();
-window.__emu={press,st,resetAll,lcd:()=>$('#lcd').innerText};
+window.__emu={press,st,resetAll,setModel,lcd:()=>$('#lcd').innerText};
 }
 
 /* Installerbar app / virker uten nett (bare når siden ligger på GitHub Pages e.l., ikke som lokal fil) */

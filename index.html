@@ -75,7 +75,8 @@ kbd{font:600 13px Geist,system-ui,sans-serif;border:1px solid var(--line);border
 .clean .side,.clean #exitRec{display:none!important}
 .clean .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;height:100vh;height:100dvh;min-height:0;padding:10px;overflow:hidden}
 .clean .wrap{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(14px,calc(env(safe-area-inset-bottom) + 8px)) max(10px,env(safe-area-inset-left))}
-@media (display-mode:standalone) and (pointer:coarse),(display-mode:fullscreen) and (pointer:coarse){.clean .wrap{padding-bottom:max(34px,calc(env(safe-area-inset-bottom) + 10px))}}
+@media (display-mode:standalone) and (pointer:coarse),(display-mode:fullscreen) and (pointer:coarse){.clean .wrap{padding-bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px))}}
+.clean .wrap{height:var(--vh,100dvh)}
 html:has(body.clean),body.clean{overflow:hidden;height:100%;overscroll-behavior:none}
 #showPanel{position:absolute;right:22px;top:36px;display:none;opacity:.55;transition:opacity .2s;min-height:30px;font-size:12px;padding:0 10px;z-index:2;background:transparent;color:#c3c7ce;border-color:#4a4d53}#showPanel:hover,#showPanel:focus-visible{opacity:1}
 .clean #showPanel{display:block}
@@ -1317,8 +1318,8 @@ function fit(){
   const px=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),py=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),gap=parseFloat(cs.columnGap)||0;
   let aw=w.clientWidth-px;
   if(!b.contains('clean')&&innerWidth>900)aw-=gap+(b.contains('rec')?300:340);
-  const vv=window.visualViewport?visualViewport.height:innerHeight;const ah=(b.contains('clean')?Math.min(w.clientHeight||vv,vv):vv)-py;
-  const z=Math.max(0.3,Math.min(1.6,aw/r.width,(matchMedia('(pointer:coarse)').matches?0.96:0.98)*ah/r.height));
+  const vv=Math.min(innerHeight,window.visualViewport?visualViewport.height:innerHeight);document.documentElement.style.setProperty('--vh',vv+'px');const ah=(b.contains('clean')?Math.min(w.clientHeight||vv,vv):vv)-py;
+  const z=Math.max(0.3,Math.min(1.6,aw/r.width,0.985*ah/r.height));
   c.style.setProperty('--z',z.toFixed(3));
 }
 let fitRaf;const refit=()=>{cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fit)};

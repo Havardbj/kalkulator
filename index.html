@@ -1315,7 +1315,7 @@ function fit(){
   const px=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),py=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),gap=parseFloat(cs.columnGap)||0;
   let aw=w.clientWidth-px;
   if(!b.contains('clean')&&innerWidth>900)aw-=gap+(b.contains('rec')?300:340);
-  const ah=(b.contains('clean')?w.clientHeight:(window.visualViewport?visualViewport.height:innerHeight))-py;
+  const vv=window.visualViewport?visualViewport.height:innerHeight;const ah=(b.contains('clean')?Math.min(w.clientHeight||vv,vv):vv)-py;
   const z=Math.max(0.3,Math.min(1.6,aw/r.width,0.98*ah/r.height));
   c.style.setProperty('--z',z.toFixed(3));
 }
@@ -1354,9 +1354,9 @@ $('#cleanBtn').onclick=()=>setClean(true);$('#showPanel').onclick=()=>{setClean(
 function setModel(m,save){stopPlay();st.model=m;if(save){try{localStorage.setItem('fx82model',m)}catch(x){}}
   build();resetAll();loadSet();clearLog();demoList();st.on=true;
   $('#footTxt').textContent=`Etterligning av Casio ${m==='es'?'fx-82ES PLUS':'fx-82CW'} laget for undervisning. Ikke Casios egen programvare, og små detaljer kan avvike.`;
-  document.title=m==='es'?'fx-82ES PLUS-emulator':'fx-82CW-emulator';render();refit()}
+  document.title=m==='es'?'fx-82ES PLUS-emulator':'fx-82CW-emulator';render();refit();setTimeout(refit,150);setTimeout(refit,600)}
 function openPick(){let sv=null;try{sv=localStorage.getItem('fx82model')}catch(x){}document.querySelectorAll('.pkb button').forEach(b=>b.classList.toggle('on',!!sv&&b.dataset.m===st.model));$('#pick').hidden=false;const on=$('.pkb button.on');if(on)setTimeout(()=>on.focus(),30)}
-$('#pick').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;$('#pick').hidden=true;setModel(b.dataset.m,true)};
+$('#pick').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;$('#pick').hidden=true;scrollTo(0,0);setModel(b.dataset.m,true)};
 $('#pickBtn').onclick=openPick;$('#pickTop').onclick=openPick;
 {let m=null;try{m=localStorage.getItem('fx82model')}catch(x){}if(m==='es'||m==='cw')setModel(m,false);else openPick()}
 /* Åpner alltid med bare kalkulatoren */

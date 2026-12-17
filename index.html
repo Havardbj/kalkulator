@@ -1390,5 +1390,31 @@ if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.a
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!harK){harK=true;return}if(lastet)return;lastet=true;location.reload()});
 }
 </script>
+<script>
+/* Julelys – vises ut 2026 */
+(function(){
+  if(new Date()>=new Date(2027,0,1))return;
+  const cols=['#e23b4e','#4caf6a','#f0a43a','#2f8fe0'];
+  const st=document.createElement('style');
+  st.textContent=`#julelys{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0);height:34px;z-index:50;pointer-events:none;overflow:hidden}
+#julelys svg{display:block;width:100%;height:34px}
+#julelys .pa{animation:jl 2.4s ease-in-out infinite}
+@keyframes jl{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){#julelys .pa{animation:none}}`;
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.id='julelys';d.setAttribute('aria-hidden','true');
+  document.body.appendChild(d);
+  function draw(){
+    const W=Math.max(320,innerWidth),sp=56,n=Math.ceil(W/sp)+1;let path='M0 4',bulbs='';
+    for(let i=0;i<n;i++){const x=i*sp;path+=` Q${x+sp/2} 16 ${x+sp} 4`;
+      const bx=x+sp/2,by=10,c=cols[i%4],dl=((i*0.37)%2.4).toFixed(2);
+      bulbs+=`<g transform="translate(${bx} ${by})"><rect x="-3" y="0" width="6" height="4" rx="1" fill="#6b7078"/>`+
+      `<g class="pa" style="animation-delay:-${dl}s"><ellipse cx="0" cy="12" rx="9" ry="12" fill="${c}" opacity=".28"/>`+
+      `<ellipse cx="0" cy="11" rx="5" ry="7.5" fill="${c}"/><ellipse cx="-1.6" cy="8.5" rx="1.4" ry="2.4" fill="#fff" opacity=".55"/></g></g>`;}
+    d.innerHTML=`<svg viewBox="0 0 ${W} 34" preserveAspectRatio="xMinYMin slice"><path d="${path}" fill="none" stroke="#5b6068" stroke-width="1.6"/>${bulbs}</svg>`;
+  }
+  draw();addEventListener('resize',draw);
+})();
+</script>
 </body>
 </html>
